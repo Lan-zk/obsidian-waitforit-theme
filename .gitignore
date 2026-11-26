@@ -10,8 +10,9 @@ node_modules/
 .env
 .env.local
 
-# Offline harness screenshots / temp outputs
+# Offline harness screenshots / temp outputs & staged release bundles
 harness/output/
+dist/
 
 # Obsidian test-vault transient workspace state
 test-vault/.obsidian/workspace.json
