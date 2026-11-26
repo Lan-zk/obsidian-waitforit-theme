@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Round 1 — 主题核心视觉决策对比板 (ELI5)</title>
+<style>
+  /* 真实加载两个参考仓库的原始字体与纹理 */
+  @font-face {
+    font-family: "Newsreader";
+    src: url("../repos/waitforit-theme/assets/fonts/newsreader-latin-var.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("../repos/waitforit-theme/assets/fonts/newsreader-italic-latin-var.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("../repos/waitforit-theme/assets/fonts/commit-mono-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("../repos/waitforit-theme/assets/fonts/commit-mono-700-latin.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Noto Serif SC Local";
+    src: url("../repos/waitforit-theme/assets/fonts/og/noto-serif-sc-400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "ET Book";
+    src: url("../repos/tufte-css/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "ET Book";
+    src: url("../repos/tufte-css/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "ET Book";
+    src: url("../repos/tufte-css/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  :root {
+    --paper: #faf9f6;
+    --paper-tufte: #fffff8;
+    --outer-meadow: #edebe4;
+    --sidebar-fill: #f0eee9;
+    --ink: #353431;
+    --muted: rgba(25, 24, 22, 0.58);
+    --faint: rgba(25, 24, 22, 0.32);
+    --hairline: rgba(39, 37, 34, 0.18);
+    --card-bg: #ffffff;
+    --page-bg: #f3f1ec;
+    --badge-bg: #353431;
+    --badge-fg: #faf9f6;
+
+    /* 矿物淡墨语义色 (OKLCH 低色度 c≈0.07) */
+    --mineral-warn: oklch(0.58 0.085 55);
+    --mineral-warn-bg: oklch(0.95 0.022 65);
+    --mineral-tip: oklch(0.52 0.07 165);
+    --mineral-hl: oklch(0.92 0.055 88);
+    --mineral-del: oklch(0.55 0.09 28);
+
+    --serif-wf: "Newsreader", "Noto Serif SC Local", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --serif-tufte: "ET Book", "Noto Serif SC Local", "Noto Serif SC", "Songti SC", Palatino, Georgia, serif;
+    --mono-wf: "Commit Mono", "Sarasa Mono SC", "SFMono-Regular", Menlo, monospace;
+    --sans-sys: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+  }
+
+  html[data-mode="night"] {
+    --paper: #2e2d2b;
+    --paper-tufte: #1c1b1a;
+    --outer-meadow: #222320;
+    --sidebar-fill: #252422;
+    --ink: rgba(240, 240, 240, 0.86);
+    --muted: rgba(240, 240, 240, 0.56);
+    --faint: rgba(240, 240, 240, 0.28);
+    --hairline: rgba(244, 242, 238, 0.18);
+    --card-bg: #292826;
+    --page-bg: #1f1e1c;
+    --badge-bg: #f0efe9;
+    --badge-fg: #22211f;
+
+    --mineral-warn: oklch(0.76 0.08 65);
+    --mineral-warn-bg: oklch(0.33 0.025 60);
+    --mineral-tip: oklch(0.75 0.07 165);
+    --mineral-hl: oklch(0.40 0.055 85);
+    --mineral-del: oklch(0.72 0.09 28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 40px 80px;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--sans-sys);
+    line-height: 1.5;
+    transition: background 0.35s ease, color 0.35s ease;
+  }
+
+  .topbar {
+    max-width: 1240px;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topbar h1 {
+    font-family: var(--serif-wf);
+    font-weight: 400;
+    font-size: 26px;
+    margin: 0;
+  }
+  .topbar p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .mode-btn {
+    font-family: var(--mono-wf);
+    font-size: 13px;
+    padding: 8px 14px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+  }
+
+  .section {
+    max-width: 1240px;
+    margin: 0 auto 48px;
+    padding: 28px 30px 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .q-tag {
+    font-family: var(--mono-wf);
+    font-size: 12px;
+    padding: 2px 8px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    letter-spacing: 0.04em;
+  }
+  .sec-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .sec-eli5 {
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+  .choice {
+    border: 1px solid var(--hairline);
+    background: var(--page-bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .choice.rec {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+  .choice-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+  }
+  .choice-label {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .rec-pill {
+    font-family: var(--mono-wf);
+    font-size: 11px;
+    padding: 2px 7px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+  .visual-stage {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .caption {
+    padding: 10px 16px 13px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--paper);
+  }
+  .caption strong { color: var(--ink); }
+
+  /* ======== Q1 Visuals ======== */
+  .q1-stack {
+    height: 180px;
+    position: relative;
+    border: 1px solid var(--hairline);
+    overflow: hidden;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .meadow-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 74% 110% at 50% 46%, var(--paper) 46%, transparent 95%),
+      linear-gradient(180deg, transparent 52%, rgba(110, 124, 102, 0.22) 78%, rgba(86, 108, 98, 0.34) 100%);
+  }
+  .stream-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    opacity: 0.45;
+  }
+  .mini-sheet {
+    position: relative;
+    z-index: 2;
+    width: 78%;
+    padding: 14px 16px;
+    font-family: var(--serif-wf);
+    font-size: 14px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .mini-sidenote {
+    font-size: 11px;
+    color: var(--muted);
+    border-left: 1px solid var(--hairline);
+    padding-left: 8px;
+  }
+  .mini-footnote-bottom {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline);
+    font-size: 11px;
+    color: var(--muted);
+    grid-column: 1 / -1;
+  }
+
+  /* ======== Q2 Workspace Mockups ======== */
+  .obs-win {
+    height: 225px;
+    border: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    grid-template-rows: 26px 1fr 20px;
+    font-size: 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* A: Continuous Sheet */
+  .obs-a {
+    background:
+      radial-gradient(ellipse 80% 120% at 55% 48%, var(--paper) 55%, var(--outer-meadow) 100%);
+  }
+  .obs-a .w-top {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    font-family: var(--mono-wf);
+    font-size: 10px;
+    color: var(--faint);
+    text-transform: uppercase;
+  }
+  .obs-a .w-side {
+    padding: 12px 10px;
+    border-right: 1px solid var(--hairline);
+    font-family: var(--mono-wf);
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .obs-a .w-main {
+    padding: 16px 22px;
+    font-family: var(--serif-wf);
+  }
+  .obs-a .w-bot {
+    grid-column: 1 / -1;
+    padding: 0 12px;
+    font-family: var(--mono-wf);
+    font-size: 9px;
+    color: var(--faint);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  /* B: Framed Sheet */
+  .obs-b {
+    background: var(--outer-meadow);
+    padding: 8px;
+    gap: 8px;
+    grid-template-rows: 1fr;
+    grid-template-columns: 86px 1fr;
+  }
+  .obs-b .w-side {
+    padding: 10px 6px;
+    font-family: var(--mono-wf);
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .obs-b .w-sheet {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 18px 20px;
+    font-family: var(--serif-wf);
+  }
+
+  /* C: Classic Split */
+  .obs-c {
+    background: var(--paper);
+  }
+  .obs-c .w-top {
+    grid-column: 1 / -1;
+    background: var(--sidebar-fill);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 10px;
+  }
+  .obs-c .tab-pill {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-bottom: none;
+    padding: 3px 8px;
+  }
+  .obs-c .w-side {
+    background: var(--sidebar-fill);
+    border-right: 1px solid var(--hairline);
+    padding: 10px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .obs-c .w-main {
+    padding: 16px 20px;
+    font-family: var(--serif-wf);
+  }
+  .obs-c .w-bot {
+    grid-column: 1 / -1;
+    background: var(--sidebar-fill);
+    border-top: 1px solid var(--hairline);
+    padding: 0 10px;
+    font-size: 9px;
+    color: var(--muted);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .w-h1 { font-size: 16px; font-style: italic; margin-bottom: 6px; color: var(--ink); }
+  .w-p { font-size: 12px; line-height: 1.55; color: var(--ink); }
+
+  /* ======== Q3 Typography Voice ======== */
+  .type-specimen {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 18px 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ui-bar-mono {
+    font-family: var(--mono-wf);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+  }
+  .ui-bar-sans {
+    font-family: var(--sans-sys);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+  }
+  .spec-h2 {
+    margin: 2px 0 0;
+    font-size: 21px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+  }
+  .spec-p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+  .spec-code {
+    margin-top: auto;
+    padding: 7px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .f-wf { font-family: var(--serif-wf); }
+  .f-tufte { font-family: var(--serif-tufte); }
+  .f-mono { font-family: var(--mono-wf); }
+
+  /* ======== Q4 Page & Margin Geometry ======== */
+  .geo-box {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    height: 195px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+  }
+  .geo-label {
+    font-family: var(--mono-wf);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .pane-mock {
+    border: 1px dashed var(--hairline);
+    height: 68px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: rgba(127,127,127,0.03);
+  }
+  .prose-bar {
+    height: 44px;
+    background: rgba(53, 52, 49, 0.12);
+    border-left: 2px solid var(--ink);
+    padding: 6px 8px;
+    font-family: var(--serif-wf);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+  }
+  html[data-mode="night"] .prose-bar { background: rgba(255,255,255,0.10); }
+  .note-bar {
+    height: 34px;
+    border-left: 1px solid var(--muted);
+    padding: 4px 7px;
+    font-family: var(--serif-wf);
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+  }
+  .empty-margin {
+    font-family: var(--mono-wf);
+    font-size: 9.5px;
+    color: var(--faint);
+    margin-left: 12px;
+  }
+
+  /* ======== Q5 Color Purity ======== */
+  .color-sample {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 18px 22px;
+    font-family: var(--serif-wf);
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wf-link {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.15em;
+  }
+  .hl-mineral {
+    background: var(--mineral-hl);
+    padding: 0 3px;
+  }
+  .hl-mono {
+    background: rgba(127,127,127,0.16);
+    border-bottom: 1px solid var(--ink);
+    padding: 0 3px;
+  }
+  .callout-mineral {
+    padding: 10px 14px;
+    border-left: 2px solid var(--mineral-warn);
+    background: var(--mineral-warn-bg);
+    font-size: 13.5px;
+  }
+  .callout-mineral .co-t {
+    font-family: var(--mono-wf);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--mineral-warn);
+    margin-bottom: 3px;
+  }
+  .callout-mono {
+    padding: 10px 14px;
+    border-left: 3px double var(--ink);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13.5px;
+  }
+  .callout-mono .co-t {
+    font-family: var(--mono-wf);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .diff-box {
+    font-family: var(--mono-wf);
+    font-size: 11.5px;
+    padding: 6px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>自研 Obsidian 主题 · 第一轮视觉决策板（ELI5）</h1>
+    <p>所有字体与纸墨颜色均为真实渲染（直接加载了仓库内的 Newsreader、Commit Mono 与 ET Book）</p>
+  </div>
+  <button class="mode-btn" onclick="toggleMode()" id="modeBtn">🌙 切换夜色纸面 (Night)</button>
+</header>
+
+<!-- Q1 -->
+<section class="section" id="sec-q1">
+  <div class="sec-head">
+    <span class="q-tag">Q1 · 交付形态</span>
+    <h2 class="sec-title">只做一张“静态信纸”，还是“静态信纸 + 可选窗外微风插件”？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：Obsidian 规定主题里不准写代码。草地溪流动画和自动搬运 `[^1]` 脚注需要一个小插件帮忙。</p>
+  <div class="grid-2">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">方案 A：双轨制（纯主题独立可用 + 二期伴生小插件）</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="q1-stack">
+          <div class="meadow-bg"></div>
+          <svg class="stream-svg" viewBox="0 0 400 80" preserveAspectRatio="none">
+            <path d="M260,0 C240,28 310,48 220,80 L320,80 C370,48 290,26 285,0 Z" fill="currentColor" opacity="0.18"/>
+            <path d="M40,80 Q44,54 52,48 M68,80 Q74,50 82,44 M110,80 Q115,58 122,52 M350,80 Q356,52 365,45" stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.35"/>
+          </svg>
+          <div class="mini-sheet">
+            <div>不装插件时是干净暖纸；装上伴生插件后，纸边透出微风草地，且标准 <code>[^1]</code> 自动变右边注¹。</div>
+            <div class="mini-sidenote">1. 自动从文末搬来对齐的边注，导出博客仍是标准 Markdown。</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>体验：</strong>主题商店直接合规上架；想要极致氛围和 <code>[^1]</code> 边注时再开伴生插件。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">方案 B：纯 CSS 单文件到底（绝不写伴生插件）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="q1-stack">
+          <div class="mini-sheet">
+            <div>永远只有静态纸光与噪点。旁注必须用 <code>&gt; [!margin]</code> 手写块；标准 <code>[^1]</code> 只能留在最底下。</div>
+            <div class="mini-sidenote"><code>[!margin]</code> 手写旁注块仍可用</div>
+            <div class="mini-footnote-bottom">1. 标准 [^1] 脚注只能固定躺在文章末尾</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>体验：</strong>维护最省心（只有一个 CSS 文件），但永远没有微风草地与自动脚注对齐。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section class="section" id="sec-q2">
+  <div class="sec-head">
+    <span class="q-tag">Q2 · 窗口骨架</span>
+    <h2 class="sec-title">打开 Obsidian 时，左侧目录和中间正文怎么摆？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：同样是纸墨风，桌面端整个窗口像“一整张大纸”、“桌垫上放一张白纸”，还是“常规软件左灰右白”？</p>
+  <div class="grid-3">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. 无界单纸页 + 悬停裸字栏</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="obs-win obs-a">
+          <div class="w-top"><span>✦ NOTES</span><span>MENU</span></div>
+          <div class="w-side">
+            <span>01-essays/</span>
+            <span style="color:var(--ink)">· quiet-waters</span>
+            <span>· on-margins</span>
+            <span>02-projects/</span>
+          </div>
+          <div class="w-main">
+            <div class="w-h1">Beside Quiet Waters</div>
+            <div class="w-p">他使我躺卧在青草地上，领我在可安歇的水边。整扇窗口像同一页安静铺开的纸。</div>
+          </div>
+          <div class="w-bot">428 WORDS · UTF-8</div>
+        </div>
+      </div>
+      <div class="caption"><strong>最还原 waitforit：</strong>零卡片框、零阴影，仅靠 1px 发丝线与留白呼吸，顶底栏平时淡出。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 直角信纸框浮于底景</span>
+      </div>
+      <div class="visual-stage">
+        <div class="obs-win obs-b">
+          <div class="w-side">
+            <span>01-essays/</span>
+            <span style="color:var(--ink)">· quiet-waters</span>
+            <span>· on-margins</span>
+            <span>02-projects/</span>
+          </div>
+          <div class="w-sheet">
+            <div class="w-h1">Beside Quiet Waters</div>
+            <div class="w-p">中间正文是一张有 1px 细边、0 圆角的独立信纸，左边目录透明浮在底景上。</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>边界更分明：</strong>类似 Border 的 Paper-like，分屏时每一篇笔记是一张独立方纸片。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">C. 传统左灰右白软件分栏</span>
+      </div>
+      <div class="visual-stage">
+        <div class="obs-win obs-c">
+          <div class="w-top"><span class="tab-pill">quiet-waters.md ×</span><span>+</span></div>
+          <div class="w-side">
+            <span>📁 01-essays</span>
+            <span style="color:var(--ink)">📄 quiet-waters</span>
+            <span>📄 on-margins</span>
+          </div>
+          <div class="w-main">
+            <div class="w-h1">Beside Quiet Waters</div>
+            <div class="w-p">保留常规笔记软件的灰底侧边栏与常驻标签栏，只把正文换成纸墨风。</div>
+          </div>
+          <div class="w-bot">1 LN, 1 COL</div>
+        </div>
+      </div>
+      <div class="caption"><strong>最保守：</strong>上手零陌生感，但会冲淡 waitforit“不像软件像书页”的气质。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q3 -->
+<section class="section" id="sec-q3">
+  <div class="sec-head">
+    <span class="q-tag">Q3 · 字体声部</span>
+    <h2 class="sec-title">谁来念正文（人声），谁来当菜单按钮（机器声）？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：仔细看下面三张真字卡的英文斜体、数字 `1854` 和顶部菜单气质的差别。</p>
+  <div class="grid-3">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. Newsreader + Commit Mono</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="type-specimen">
+          <div class="ui-bar-mono"><span>ESSAYS / 2026-11-26</span><span>#TUFTE ✦</span></div>
+          <h3 class="spec-h2 f-wf">Beautiful Evidence in 1854</h3>
+          <p class="spec-p f-wf">He leads me beside <em>quiet waters</em>. 他使我躺卧在青草地上，中英混排干净利落、现代温润。</p>
+          <div class="spec-code f-mono">const veil = "paper & ink";</div>
+        </div>
+      </div>
+      <div class="caption"><strong>waitforit 原配双声部：</strong>正文现代文学感强，所有界面控件统一用打字机等宽体（可附赠开关切 ET Book）。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. ET Book + 系统无衬线 UI</span>
+      </div>
+      <div class="visual-stage">
+        <div class="type-specimen" style="background: var(--paper-tufte);">
+          <div class="ui-bar-sans"><span>Essays / Nov 26, 2026</span><span>#tufte</span></div>
+          <h3 class="spec-h2 f-tufte">Beautiful Evidence in 1854</h3>
+          <p class="spec-p f-tufte">He leads me beside <em>quiet waters</em>. 他使我躺卧在青草地上，笔触更古典，像纸质学术专著。</p>
+          <div class="spec-code f-mono">const veil = "classic book";</div>
+        </div>
+      </div>
+      <div class="caption"><strong>Tufte 原教旨：</strong>文艺复兴铅字味（斜体弯曲度大），界面则是普通清爽无衬线体。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">C. ET Book + Commit Mono</span>
+      </div>
+      <div class="visual-stage">
+        <div class="type-specimen">
+          <div class="ui-bar-mono"><span>ESSAYS / 2026-11-26</span><span>#HYBRID ✦</span></div>
+          <h3 class="spec-h2 f-tufte">Beautiful Evidence in 1854</h3>
+          <p class="spec-p f-tufte">He leads me beside <em>quiet waters</em>. 他使我躺卧在青草地上，古典铅字配冷峻等宽控件。</p>
+          <div class="spec-code f-mono">const veil = "old + machine";</div>
+        </div>
+      </div>
+      <div class="caption"><strong>混搭碰撞：</strong>古典正文 + 机器感界面，反差更强烈。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q4 -->
+<section class="section" id="sec-q4">
+  <div class="sec-head">
+    <span class="q-tag">Q4 · 版心与边注道</span>
+    <h2 class="sec-title">没有写边注的时候，正文应该站中间还是偏左边？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：Tufte 习惯永远把右边空出来写批注；waitforit 习惯把文章摆在正中间纸光里。</p>
+  <div class="grid-3">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. 聪明让位（自适应双模）</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="geo-box">
+          <div class="geo-label">普通笔记（稳居正中纸光）</div>
+          <div class="pane-mock" style="justify-content: center;">
+            <div class="prose-bar" style="width: 58%;">正文居中 740px</div>
+          </div>
+          <div class="geo-label">有边注 / 标记 tufte（自动左移开道）</div>
+          <div class="pane-mock" style="justify-content: flex-start; gap: 10px; padding-left: 16px;">
+            <div class="prose-bar" style="width: 54%;">正文列</div>
+            <div class="note-bar" style="width: 34%;">右侧边注道</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>两全其美：</strong>日常短记居中对称；写长文加边注时自动变身 Tufte 双轨（窄分屏自动收起）。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 永远左偏（纯正 Tufte 页）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="geo-box">
+          <div class="geo-label">普通笔记（右边依然留白 38%）</div>
+          <div class="pane-mock" style="justify-content: flex-start; padding-left: 16px;">
+            <div class="prose-bar" style="width: 54%;">正文永远靠左</div>
+            <span class="empty-margin">← 大片静谧留白 →</span>
+          </div>
+          <div class="geo-label">有边注（直接填入右侧留白）</div>
+          <div class="pane-mock" style="justify-content: flex-start; gap: 10px; padding-left: 16px;">
+            <div class="prose-bar" style="width: 54%;">正文永远靠左</div>
+            <div class="note-bar" style="width: 34%;">右侧边注道</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>性格最强烈：</strong>所有宽屏笔记都有书籍天头地脚般的不对称大留白，永远不跳动。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">C. 永远居中（余量硬塞边注）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="geo-box">
+          <div class="geo-label">普通笔记</div>
+          <div class="pane-mock" style="justify-content: center;">
+            <div class="prose-bar" style="width: 58%;">正文死守正中央</div>
+          </div>
+          <div class="geo-label">有边注（只剩窄边可塞，易挤压）</div>
+          <div class="pane-mock" style="justify-content: center;">
+            <div class="prose-bar" style="width: 58%; margin-left: 20%;">正文死守正中央</div>
+            <div class="note-bar" style="width: 20%; margin-left: 6px;">窄注</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>受限明显：</strong>一旦打开左侧目录栏，右边空白就不够放下完整边注了。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q5 -->
+<section class="section" id="sec-q5">
+  <div class="sec-head">
+    <span class="q-tag">Q5 · 色彩纯度</span>
+    <h2 class="sec-title">遇到警告框、荧光笔高亮和代码，允许出现淡淡的彩墨吗？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：链接和按钮已经确定 100% 不涂蓝紫色；但记笔记时的“重点高亮”和“警告标注”要不要带一点点古籍淡彩？</p>
+  <div class="grid-2">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. 纯纸墨底座 + 极低饱和“矿物淡墨”语义色</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="color-sample">
+          <div>日常正文与 <a href="#sec-q5" class="wf-link">双链笔记链接</a> 严守纯墨色，只有在标记 <span class="hl-mineral">核心命题高亮</span> 时浮现暖缃色淡墨。</div>
+          <div class="callout-mineral">
+            <div class="co-t">[!warning] 边界条件提醒</div>
+            <div>用低饱和赭石/朱砂色（OKLCH 色度 ≤ 0.08）区分警告与错误，像宣纸上的旧印泥，绝不刺眼。</div>
+          </div>
+          <div class="diff-box">
+            <span style="color: var(--mineral-del);">- const noisyAccent = "#7852ee";</span><br/>
+            <span style="color: var(--mineral-tip);">+ const mineralInk  = "calm & clear";</span>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>兼顾美感与实用：</strong>平时看是纯黑白纸书；看复杂笔记/代码对比时一眼能分清重点与报错。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 100% 绝对零彩色（纯粹黑白灰苦行）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="color-sample">
+          <div>日常正文与 <a href="#sec-q5" class="wf-link">双链笔记链接</a> 为纯墨色，<span class="hl-mono">核心命题高亮</span> 也只用浅灰底纹加细下划线表达。</div>
+          <div class="callout-mono">
+            <div class="co-t">[!warning] 边界条件提醒</div>
+            <div>彻底消灭红黄绿蓝，所有标注框仅靠双竖线、虚线与标题文字区分语义。</div>
+          </div>
+          <div class="diff-box">
+            <span style="color: var(--muted); text-decoration: line-through;">- const noisyAccent = "#7852ee";</span><br/>
+            <span style="color: var(--ink);">+ const pureMono    = "strictly ink";</span>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>极致纯粹（类墨水屏）：</strong>完全复刻 waitforit 零第三色铁律，但重度审阅代码/多色批注时信息密度稍弱。</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleMode() {
+    const html = document.documentElement;
+    const btn = document.getElementById('modeBtn');
+    if (html.getAttribute('data-mode') === 'night') {
+      html.setAttribute('data-mode', 'day');
+      btn.textContent = '🌙 切换夜色纸面 (Night)';
+    } else {
+      html.setAttribute('data-mode', 'night');
+      btn.textContent = '☀️ 切换白昼纸面 (Day)';
+    }
+  }
+</script>
+</body>
+</html>

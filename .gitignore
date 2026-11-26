@@ -1,0 +1,19 @@
+# Reference repositories (local clones, never committed)
+repos/
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+
+# Build intermediates (generated Base64 SCSS modules if regenerated, local logs)
+*.log
+.env
+.env.local
+
+# Offline harness screenshots / temp outputs
+harness/output/
+
+# Obsidian test-vault transient workspace state
+test-vault/.obsidian/workspace.json
+test-vault/.obsidian/workspace-mobile.json
+test-vault/.obsidian/cache

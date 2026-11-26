@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="day">
+<head>
+<meta charset="UTF-8" />
+<title>Round 2 — Tufte 细节与中文排版视觉对比板 (ELI5)</title>
+<style>
+  @font-face {
+    font-family: "ET Book";
+    src: url("../repos/tufte-css/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "ET Book";
+    src: url("../repos/tufte-css/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "ET Book";
+    src: url("../repos/tufte-css/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("../repos/waitforit-theme/assets/fonts/commit-mono-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Noto Serif SC Local";
+    src: url("../repos/waitforit-theme/assets/fonts/og/noto-serif-sc-400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  :root {
+    --paper: #faf9f6;
+    --outer-meadow: #e4e6df;
+    --ink: #353431;
+    --muted: rgba(25, 24, 22, 0.58);
+    --faint: rgba(25, 24, 22, 0.30);
+    --hairline: rgba(39, 37, 34, 0.18);
+    --card-bg: #ffffff;
+    --page-bg: #f3f1ec;
+    --badge-bg: #353431;
+    --badge-fg: #faf9f6;
+
+    --serif-tufte: "ET Book", "Noto Serif SC Local", "Songti SC", "STSong", Georgia, serif;
+    --serif-kaiti: "ET Book", "Kaiti SC", "STKaiti", "LXGW WenKai", "KaiTi", serif;
+    --sans-ui: "Gill Sans", "Gill Sans MT", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    --mono-code: "Commit Mono", "SFMono-Regular", Menlo, monospace;
+  }
+
+  html[data-mode="night"] {
+    --paper: #2e2d2b;
+    --outer-meadow: #20231f;
+    --ink: rgba(240, 240, 240, 0.86);
+    --muted: rgba(240, 240, 240, 0.56);
+    --faint: rgba(240, 240, 240, 0.28);
+    --hairline: rgba(244, 242, 238, 0.18);
+    --card-bg: #292826;
+    --page-bg: #1f1e1c;
+    --badge-bg: #f0efe9;
+    --badge-fg: #22211f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 36px 60px;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--sans-ui);
+    line-height: 1.5;
+  }
+
+  .topbar {
+    max-width: 1240px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topbar h1 { font-family: var(--serif-tufte); font-weight: 400; font-size: 25px; margin: 0; }
+  .topbar p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+  .mode-btn {
+    font-size: 13px;
+    padding: 7px 14px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+  }
+
+  .section {
+    max-width: 1240px;
+    margin: 0 auto 40px;
+    padding: 26px 28px 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+  }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 5px; }
+  .q-tag {
+    font-family: var(--mono-code);
+    font-size: 12px;
+    padding: 2px 8px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+  .sec-title { font-size: 20px; font-weight: 600; margin: 0; }
+  .sec-eli5 { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+  .choice {
+    border: 1px solid var(--hairline);
+    background: var(--page-bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .choice.rec { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .choice-head {
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+  }
+  .choice-label { font-weight: 600; font-size: 14.5px; }
+  .rec-pill {
+    font-family: var(--mono-code);
+    font-size: 11px;
+    padding: 2px 7px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+  .visual-stage {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .caption {
+    padding: 10px 15px 12px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--paper);
+  }
+  .caption strong { color: var(--ink); }
+
+  /* ======== Q7 Chinese Italic & H2/H3 ======== */
+  .zh-card {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 18px 20px;
+    font-family: var(--serif-tufte);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .zh-h2-kaiti {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 400;
+    font-family: var(--serif-kaiti);
+    font-style: italic;
+    font-synthesis: none;
+  }
+  .zh-h2-upright {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 400;
+    font-style: italic;
+    font-synthesis: none;
+  }
+  .zh-h2-fake {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 400;
+    font-style: italic;
+    font-synthesis: style;
+  }
+  .zh-p { margin: 0; font-size: 15.5px; line-height: 1.68; }
+  .em-kaiti {
+    font-family: var(--serif-kaiti);
+    font-style: italic;
+    font-synthesis: none;
+  }
+  .em-dot {
+    font-style: italic;
+    font-synthesis: none;
+    text-emphasis: filled sesame var(--muted);
+    -webkit-text-emphasis: filled sesame var(--muted);
+    text-emphasis-position: under right;
+    -webkit-text-emphasis-position: under right;
+  }
+  .em-fake {
+    font-style: italic;
+    font-synthesis: style;
+  }
+
+  /* ======== Q8 Asymmetric Veil + Meadow ======== */
+  .veil-demo {
+    height: 185px;
+    border: 1px solid var(--hairline);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    padding: 20px 24px;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .veil-shifted {
+    background:
+      radial-gradient(ellipse 68% 125% at 34% 48%, var(--paper) 48%, rgba(250,249,246,0.72) 72%, transparent 98%),
+      linear-gradient(165deg, var(--outer-meadow) 0%, rgba(122, 138, 116, 0.30) 100%);
+  }
+  html[data-mode="night"] .veil-shifted {
+    background:
+      radial-gradient(ellipse 68% 125% at 34% 48%, var(--paper) 48%, rgba(46,45,43,0.72) 72%, transparent 98%),
+      linear-gradient(165deg, var(--outer-meadow) 0%, rgba(72, 88, 76, 0.28) 100%);
+  }
+  .veil-wide {
+    background:
+      radial-gradient(ellipse 92% 130% at 50% 48%, var(--paper) 68%, transparent 99%),
+      linear-gradient(165deg, var(--outer-meadow) 0%, rgba(122, 138, 116, 0.30) 100%);
+  }
+  html[data-mode="night"] .veil-wide {
+    background:
+      radial-gradient(ellipse 92% 130% at 50% 48%, var(--paper) 68%, transparent 99%),
+      linear-gradient(165deg, var(--outer-meadow) 0%, rgba(72, 88, 76, 0.28) 100%);
+  }
+  .v-main {
+    width: 55%;
+    font-family: var(--serif-tufte);
+    font-size: 13.5px;
+    line-height: 1.6;
+    z-index: 2;
+  }
+  .v-margin {
+    width: 38%;
+    font-family: var(--serif-tufte);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    z-index: 2;
+    padding-top: 18px;
+  }
+  .grass-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    font-family: var(--mono-code);
+    font-size: 10px;
+    color: var(--muted);
+    opacity: 0.75;
+  }
+
+  /* ======== Q9 Mobile / Narrow Collapse ======== */
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .phone-mock {
+    width: 310px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 16px 18px;
+    font-family: var(--serif-tufte);
+    font-size: 14px;
+    line-height: 1.62;
+  }
+  .sn-badge {
+    font-size: 11px;
+    vertical-align: super;
+    padding: 0 3px;
+    border-bottom: 1px dotted var(--muted);
+    cursor: pointer;
+  }
+  .sn-drawer {
+    margin: 8px 0 10px 10px;
+    padding: 8px 12px;
+    border-left: 1px solid var(--hairline);
+    font-size: 12.5px;
+    color: var(--muted);
+    background: rgba(127,127,127,0.04);
+  }
+  .sn-always {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-left: 2px solid var(--hairline);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ======== Q10 Links, H4 & Tables ======== */
+  .detail-sheet {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 18px 22px;
+    font-family: var(--serif-tufte);
+    font-size: 14.5px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lnk-wiki {
+    color: inherit;
+    text-decoration: underline solid;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.15em;
+  }
+  .lnk-ext {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.15em;
+  }
+  .lnk-new {
+    color: var(--muted);
+    text-decoration: underline dashed;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.15em;
+  }
+  .lnk-uniform {
+    color: inherit;
+    text-decoration: underline solid;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.14em;
+  }
+  .booktabs {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans-ui);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .booktabs th {
+    text-align: left;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .booktabs td { padding: 4px 8px; color: var(--muted); }
+  .h4-runin {
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>Waitforit · 第二轮细节决策板（Tufte 排版落地 & 中文化细节）</h1>
+    <p>基于第一轮已定方案：双轨制 + 无界单纸页 + ET Book 体系 + 永远左偏边注道 + 矿物淡墨</p>
+  </div>
+  <button class="mode-btn" onclick="toggleMode()" id="modeBtn">🌙 切换夜色纸面 (Night)</button>
+</header>
+
+<!-- Q7 -->
+<section class="section" id="sec-q7">
+  <div class="sec-head">
+    <span class="q-tag">Q7 · 中文斜体难题</span>
+    <h2 class="sec-title">Tufte 的二级标题（H2/H3）和强调（*em*）都是斜体，但中文字体没有真斜体，怎么排？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：英文 ET Book 斜体很美，但汉字一旦被浏览器强行歪斜 15° 就会变丑（看右卡 C）。</p>
+  <div class="grid-3">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. 西文真斜体 + 中文自动切「楷体」</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="zh-card">
+          <h3 class="zh-h2-kaiti">Chapter 2 · 论边栏留白的秩序</h3>
+          <p class="zh-p">在 <em>Beautiful Evidence</em> 一书中，Tufte 认为 <em class="em-kaiti">克制的层级胜过繁琐的符号</em>，这恰如古籍批注。</p>
+        </div>
+      </div>
+      <div class="caption"><strong>中西合璧印刷传统：</strong>通过 <code>unicode-range</code> 让英文走 ET Book 斜体，汉字自动切正体楷书（如霞鹜文楷/系统楷体），零歪斜！</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 汉字保持端正宋体 + 行内着重号</span>
+      </div>
+      <div class="visual-stage">
+        <div class="zh-card">
+          <h3 class="zh-h2-upright">Chapter 2 · 论边栏留白的秩序</h3>
+          <p class="zh-p">在 <em>Beautiful Evidence</em> 一书中，Tufte 认为 <em class="em-dot">克制的层级胜过繁琐的符号</em>，这恰如古籍批注。</p>
+        </div>
+      </div>
+      <div class="caption"><strong>极简统一字体：</strong>不引入楷体；标题汉字端正宋体（仅英文斜），正文 <code>*强调*</code> 用传统字下着重号点明。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">C. 放任浏览器机械推斜汉字（反例）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="zh-card">
+          <h3 class="zh-h2-fake">Chapter 2 · 论边栏留白的秩序</h3>
+          <p class="zh-p">在 <em>Beautiful Evidence</em> 一书中，Tufte 认为 <em class="em-fake">克制的层级胜过繁琐的符号</em>，这恰如古籍批注。</p>
+        </div>
+      </div>
+      <div class="caption"><strong>违背 Tufte 铁律：</strong>汉字被强行几何扭曲，重心倾倒、笔画发虚。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q8 -->
+<section class="section" id="sec-q8">
+  <div class="sec-head">
+    <span class="q-tag">Q8 · 偏心纸光与草地</span>
+    <h2 class="sec-title">正文永远靠左之后，底下的「纸光遮罩（Veil）」光心跟着往左移吗？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：右边那 38% 的大留白，你希望它“微微透出窗外草地呼吸感”，还是“跟正文一样白得严严实实”？</p>
+  <div class="grid-2">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. 偏心纸光（光心左移至 36%，右侧留白微透草地）</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="veil-demo veil-shifted">
+          <div class="v-main">
+            <div style="font-style:italic; font-size:17px; margin-bottom:6px;">On Quiet Margins</div>
+            左侧正文底下是 98.5% 浓度的实心暖纸，阅读绝对清晰；往右过渡到留白区时纸光柔和变薄。
+          </div>
+          <div class="v-margin">1. 右侧边注道保留约 75% 纸光托底，字依然清楚，但余光能感受到底下的微风草地与溪流。</div>
+          <span class="grass-hint">≈ 右下角微透草地溪流 ≈</span>
+        </div>
+      </div>
+      <div class="caption"><strong>神来之笔：</strong>把“Tufte 右侧大留白”刚好变成了“欣赏底层草地溪流的取景窗”！（分屏窄于 920px 时自动收起留白防挤）</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 满铺宽纸光（左右全都严实盖住，仅最边缘透景）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="veil-demo veil-wide">
+          <div class="v-main">
+            <div style="font-style:italic; font-size:17px; margin-bottom:6px;">On Quiet Margins</div>
+            把纸光椭圆拉宽到 90%，不管正文还是右边注道，底下都是几乎不透底的纯色纸面。
+          </div>
+          <div class="v-margin">1. 边注与正文背景完全一致，但开启伴生插件后几乎看不见草地溪流了。</div>
+        </div>
+      </div>
+      <div class="caption"><strong>更像实体厚白卡纸：</strong>对比度最稳，但二期 WebGL2 草地只有在超宽显示器最边角才露出一丝丝。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q9 -->
+<section class="section" id="sec-q9">
+  <div class="sec-head">
+    <span class="q-tag">Q9 · 窄屏与手机端边注</span>
+    <h2 class="sec-title">在手机上（或桌面双栏分屏变窄时），放不下右边注道了，边注怎么变？</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：屏幕窄的时候，边注是“平时藏进小圆圈里点一下才展开”，还是“直接摊在两段话中间”？</p>
+  <div class="grid-2">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. Tufte 原生折叠（默认收为 ¹ / ⊕，点按才在行间展开）</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="phone-wrap">
+          <div class="phone-mock">
+            正文思路一气呵成不被打断<span class="sn-badge">1</span>。读者想看细节时轻点数字，下方才滑出抽屉：
+            <div class="sn-drawer">1. 点击后才展开的边注内容，再点一下收起。无编号旁注显示为 ⊕ 按钮。</div>
+            下一段正文紧接着继续往下走……
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>原汁原味 Tufte 手机体验：</strong>长边注不会把手机正文切得支离破碎。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 窄屏全部自动摊开为缩进小字块（无需点击）</span>
+      </div>
+      <div class="visual-stage">
+        <div class="phone-wrap">
+          <div class="phone-mock">
+            正文写到这里附了一条旁注：
+            <div class="sn-always">1. 不用点，窄屏下所有边注直接变成两段话中间的缩进灰字常驻显示。</div>
+            下一段正文从这里继续……
+          </div>
+        </div>
+      </div>
+      <div class="caption"><strong>一目了然免点击：</strong>适合短旁注，但如果一段话有 3 条长文献引用，正文会被冲散。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q10 -->
+<section class="section" id="sec-q10">
+  <div class="sec-head">
+    <span class="q-tag">Q10 · 双链语义与表格</span>
+    <h2 class="sec-title">不用蓝紫色，怎么一眼分清「库内双链 / 外部网页 / 未创建笔记」？外加 H4 与三线表</h2>
+  </div>
+  <p class="sec-eli5">一句话人话：Obsidian 里有三种链接，全长一样会分不清点出去是开笔记还是跳浏览器。</p>
+  <div class="grid-2">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">A. 线型暗语区分 + H4 小型大写 + 学术三线表</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage">
+        <div class="detail-sheet">
+          <div>
+            读到 <span class="lnk-wiki">库内已有笔记</span>（细实线），对比 <span class="lnk-ext">外部参考网页 ↗</span>（点状线+微标），以及还没写的 <span class="lnk-new">待建空白笔记</span>（淡墨虚线）。
+          </div>
+          <div>
+            <span class="h4-runin">H4 · Fourth Level Head</span> — 超过三级的标题不放大字号，改用小型大写字母（Small Caps）温和收束。
+          </div>
+          <table class="booktabs">
+            <thead><tr><th>Metric (Sans UI)</th><th>1854</th><th>2026</th></tr></thead>
+            <tbody>
+              <tr><td>Ink-to-Data Ratio</td><td>0.92</td><td>0.96</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="caption"><strong>既有 Tufte 书卷气又懂双链笔记：</strong>零彩色却能秒懂三种链接状态；表格用无竖线三线表 + 等宽对齐数字。</div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">B. 极简无差别下划线 + 衬线普通网格表</span>
+      </div>
+      <div class="visual-stage">
+        <div class="detail-sheet">
+          <div>
+            不管 <span class="lnk-uniform">库内已有笔记</span>、<span class="lnk-uniform">外部参考网页</span> 还是 <span class="lnk-uniform" style="opacity:0.65">待建空白笔记</span>，全部用同一种细实线下划线。
+          </div>
+          <div style="font-style: italic; font-size: 15px;">H4 四级标题继续沿用普通斜体</div>
+          <table class="booktabs" style="font-family: var(--serif-tufte); border: 1px solid var(--hairline);">
+            <thead><tr><th style="border:1px solid var(--hairline)">Metric (Serif)</th><th style="border:1px solid var(--hairline)">1854</th><th style="border:1px solid var(--hairline)">2026</th></tr></thead>
+            <tbody>
+              <tr><td style="border:1px solid var(--hairline)">Ink-to-Data</td><td style="border:1px solid var(--hairline)">0.92</td><td style="border:1px solid var(--hairline)">0.96</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="caption"><strong>视觉最单一：</strong>完全不区分内外链，表格保留常规方格线与衬线体。</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleMode() {
+    const html = document.documentElement;
+    const btn = document.getElementById('modeBtn');
+    if (html.getAttribute('data-mode') === 'night') {
+      html.setAttribute('data-mode', 'day');
+      btn.textContent = '🌙 切换夜色纸面 (Night)';
+    } else {
+      html.setAttribute('data-mode', 'night');
+      btn.textContent = '☀️ 切换白昼纸面 (Day)';
+    }
+  }
+</script>
+</body>
+</html>
