@@ -10,7 +10,9 @@
     "dev": "node scripts/build.mjs --watch",
     "lint": "stylelint \"theme.css\" --max-warnings 0 && node scripts/check-budget.mjs",
     "lint:self-test": "node scripts/check-budget.mjs --self-test",
-    "check": "npm run build && npm run lint"
+    "test": "node scripts/test-styles.mjs",
+    "shots": "node scripts/shots.mjs",
+    "check": "npm run build && npm run lint && npm run test"
   },
   "devDependencies": {
     "chokidar": "^5.0.0",

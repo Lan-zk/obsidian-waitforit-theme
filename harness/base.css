@@ -1,0 +1,212 @@
+/*
+ * Minimal structural harness baseline (clean-room, zero Obsidian proprietary CSS).
+ * Wires standard Obsidian CSS custom properties onto representative DOM nodes so
+ * theme.css variable mappings and component selectors can be asserted offline.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  font-family: var(--font-interface-theme, system-ui, sans-serif);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: var(--background-primary);
+}
+
+body.is-left-sidedock-collapsed .workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.is-left-sidedock-collapsed .mod-left-split {
+  display: none;
+}
+
+.mod-left-split {
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--background-modifier-border);
+  padding: 16px 12px;
+}
+
+.tree-item-self {
+  padding: 4px 8px;
+  color: var(--text-muted);
+  border-radius: var(--radius-s, 4px);
+  font-size: 13.5px;
+}
+
+.tree-item-self.is-active {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover, transparent);
+}
+
+.workspace-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workspace-tab-header-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 38px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+.workspace-tab-header {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-s, 4px);
+}
+
+.workspace-tab-header.is-active {
+  color: var(--text-normal);
+}
+
+.workspace-leaf,
+.workspace-leaf-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.view-header {
+  padding: 8px 32px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.view-content {
+  flex: 1;
+  padding: 24px 40px 72px;
+}
+
+.markdown-reading-view,
+.markdown-preview-view {
+  font-family: var(--font-text-theme, serif);
+  color: var(--text-normal);
+  line-height: var(--line-height-normal, 1.7);
+}
+
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: var(--file-line-width, 720px);
+  margin-inline: auto;
+}
+
+.inline-title {
+  font-size: var(--inline-title-size, 2.1rem);
+  font-weight: var(--inline-title-weight, 400);
+  margin: 0 0 1rem;
+}
+
+.markdown-rendered h1 {
+  font-size: var(--h1-size, 2rem);
+  font-weight: var(--h1-weight, 600);
+  font-style: var(--h1-style, normal);
+}
+
+.markdown-rendered h2 {
+  font-size: var(--h2-size, 1.5rem);
+  font-weight: var(--h2-weight, 600);
+  font-style: var(--h2-style, normal);
+}
+
+.markdown-rendered h3 {
+  font-size: var(--h3-size, 1.22rem);
+  font-weight: var(--h3-weight, 600);
+  font-style: var(--h3-style, normal);
+}
+
+.markdown-rendered a.internal-link {
+  color: var(--link-color);
+  text-decoration-line: var(--link-decoration, underline);
+  text-decoration-thickness: var(--link-decoration-thickness, 1px);
+}
+
+.markdown-rendered a.internal-link.is-unresolved {
+  color: var(--link-unresolved-color, var(--text-muted));
+}
+
+.markdown-rendered a.external-link {
+  color: var(--link-external-color);
+  text-decoration-line: var(--link-external-decoration, underline);
+}
+
+.markdown-rendered code {
+  font-family: var(--font-monospace-theme, monospace);
+  font-size: 0.875em;
+}
+
+.callout {
+  margin: 1rem 0;
+  padding: 12px 16px;
+  border-radius: var(--callout-radius, 4px);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary-alt);
+}
+
+/* Floating / overlay surfaces for solid-background assertions */
+.wf-harness-overlays {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.wf-harness-overlays[hidden] {
+  display: none;
+}
+
+.modal,
+.prompt {
+  background-color: var(--modal-background, var(--background-primary));
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--modal-radius, var(--radius-l, 8px));
+  padding: 16px 20px;
+  min-width: 240px;
+}
+
+.popover.hover-popover {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 6px);
+  padding: 12px 16px;
+  min-width: 220px;
+}
+
+.menu {
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--menu-radius, 6px);
+  padding: 6px;
+  min-width: 180px;
+}

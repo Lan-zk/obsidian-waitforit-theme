@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waitforit — Offline Specimen Harness</title>
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body class="theme-light mod-macos is-focused">
+  <div class="app-container">
+    <div class="horizontal-main-container">
+      <div class="workspace">
+        <aside class="workspace-split mod-horizontal mod-left-split">
+          <div class="workspace-tabs">
+            <div class="workspace-leaf">
+              <div class="workspace-leaf-content" data-type="file-explorer">
+                <div class="nav-files-container">
+                  <div class="tree-item"><div class="tree-item-self is-active">00-specimen / typography.md</div></div>
+                  <div class="tree-item"><div class="tree-item-self">00-specimen / links.md</div></div>
+                  <div class="tree-item"><div class="tree-item-self">00-specimen / colors.md</div></div>
+                  <div class="tree-item"><div class="tree-item-self">10-stress / margin-10.md</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="workspace-split mod-vertical mod-root">
+          <div class="workspace-tabs mod-active">
+            <div class="workspace-tab-header-container">
+              <div class="workspace-tab-header is-active"><span class="workspace-tab-header-inner-title">typography</span></div>
+              <div class="workspace-tab-header"><span class="workspace-tab-header-inner-title">marginalia</span></div>
+              <div class="workspace-tab-header"><span class="workspace-tab-header-inner-title">colors</span></div>
+            </div>
+
+            <div class="workspace-tab-container">
+              <div class="workspace-leaf mod-active">
+                <div class="workspace-leaf-content" data-type="markdown">
+                  <div class="view-header">
+                    <div class="view-header-title-container">
+                      <div class="view-header-title">00-specimen / typography</div>
+                    </div>
+                  </div>
+
+                  <div class="view-content">
+                    <div class="markdown-reading-view">
+                      <div class="markdown-preview-view markdown-rendered is-readable-line-width">
+                        <div class="markdown-preview-sizer markdown-preview-section">
+                          <div class="inline-title">Paper, Ink, and Quiet Marginalia</div>
+
+                          <h1>一、纸与墨的秩序 · The Tufte Handout</h1>
+                          <p id="prose-sample">
+                            Edward Tufte 在 <em>Beautiful Evidence</em> 中指出，良好的书页排版不靠边框与卡片堆砌，而靠版心比例、字阶声部与边注呼吸感。中文正文与 Latin 衬线混排时，“引号”——破折号……省略号，以及 <em>中文强调楷体与 <strong>楷体加粗</strong></em> 都应当温和端正。
+                          </p>
+
+                          <h2>二、声部与链接 · Voices &amp; Links</h2>
+                          <p id="links-sample">
+                            阅读时通过线型而非刺眼蓝色区分语义：<a href="#internal" class="internal-link">内部笔记双链</a>、<a href="https://obsidian.md" class="external-link">外部参考资料</a>、以及尚未创建的 <a href="#missing" class="internal-link is-unresolved">未来草稿节点</a>。行内代码如 <code>font-synthesis-style: none</code> 采用等宽声部。
+                          </p>
+
+                          <h3>三、矿物墨彩 · Mineral Ink Highlights</h3>
+                          <p id="highlight-sample">
+                            在克制的纸墨双色之上，仅允许低色度矿物墨用于语义标记：<mark>重点批注高亮文本</mark> 与搜索命中项 <span class="search-result-file-matched-text">关键词定位</span>。
+                          </p>
+
+                          <h4>Section IV · Small Caps Heading</h4>
+                          <h5>Section V · Minor Subheading</h5>
+                          <h6>Section VI · Deep Caption</h6>
+
+                          <div class="callout" data-callout="note">
+                            <div class="callout-title"><div class="callout-title-inner">Note · 读书札记</div></div>
+                            <div class="callout-content"><p>静水流深，不设多余外框与阴影。</p></div>
+                          </div>
+
+                          <div class="callout" data-callout="warning">
+                            <div class="callout-title"><div class="callout-title-inner">Warning · 矿物赭墨</div></div>
+                            <div class="callout-content"><p>低色度赭黄与朱砂墨，不刺眼。</p></div>
+                          </div>
+
+                          <section class="wf-harness-overlays" id="overlay-probes">
+                            <div class="modal" id="probe-modal">
+                              <strong>Settings Modal</strong>
+                              <p style="margin: 6px 0 0; color: var(--text-muted);">实底不透字保护</p>
+                            </div>
+                            <div class="popover hover-popover" id="probe-popover">
+                              <strong>Hover Popover</strong>
+                              <p style="margin: 6px 0 0; color: var(--text-muted);">悬停预览实底</p>
+                            </div>
+                            <div class="menu" id="probe-menu">
+                              <div class="menu-item">打开边注探针</div>
+                              <div class="menu-item">切换日夜纸墨</div>
+                            </div>
+                          </section>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("theme") === "dark") {
+      document.body.classList.remove("theme-light");
+      document.body.classList.add("theme-dark");
+    }
+    if (params.get("sidebar") === "closed") {
+      document.body.classList.add("is-left-sidedock-collapsed");
+    }
+    if (params.get("overlays") === "hidden") {
+      document.getElementById("overlay-probes").hidden = true;
+    }
+  </script>
+</body>
+</html>
