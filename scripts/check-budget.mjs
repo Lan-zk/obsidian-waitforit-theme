@@ -1,0 +1,164 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import stylelint from "stylelint";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export const BUDGETS = {
+  maxThemeBytes: 250 * 1024, // 250 KB hard cap (including Base64 Latin font subsets)
+  maxHasCount: 8,            // <= 8 :has() selectors across entire theme
+  maxStyleSettings: 35,      // <= 35 Style Settings controls
+};
+
+const DEPRECATED_OBS_VARS_RE =
+  /--(?:background-primary-alt-rgb|background-primary-rgb|background-secondary-alt-rgb|background-secondary-rgb|text-normal-rgb|interactive-accent-rgb|accent-[hsl])\b/g;
+
+const FORBIDDEN_MONO_OVERRIDE_RE = /--mono-(?:0|100)\s*:/g;
+
+function stripComments(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, "");
+}
+
+export function checkCssBudget(css, { styleSettingsRaw = "" } = {}) {
+  const errors = [];
+  const bytes = Buffer.byteLength(css, "utf8");
+
+  if (bytes > BUDGETS.maxThemeBytes) {
+    errors.push(
+      `[budget] theme.css size ${(bytes / 1024).toFixed(2)} KB exceeds ${BUDGETS.maxThemeBytes / 1024} KB limit`
+    );
+  }
+
+  const code = stripComments(css);
+
+  // 1. Zero !important
+  const importantMatches = code.match(/!important\b/gi) ?? [];
+  if (importantMatches.length > 0) {
+    errors.push(`[budget] found ${importantMatches.length} !important declaration(s); expected 0`);
+  }
+
+  // 2. Zero external or file/relative URLs (only data: allowed)
+  const urlRe = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gi;
+  let urlMatch;
+  while ((urlMatch = urlRe.exec(code)) !== null) {
+    const target = urlMatch[2].trim();
+    if (!target.startsWith("data:")) {
+      errors.push(`[budget] disallowed non-data url(): url("${target}")`);
+    }
+  }
+
+  // 3. :has() count <= 8 and no broad root/body :has()
+  const hasMatches = code.match(/:has\s*\(/g) ?? [];
+  if (hasMatches.length > BUDGETS.maxHasCount) {
+    errors.push(
+      `[budget] :has() count ${hasMatches.length} exceeds limit ${BUDGETS.maxHasCount}`
+    );
+  }
+  if (/(?:^|[\s,;}])(?:body|html|:root)\s*:has\s*\(/m.test(code)) {
+    errors.push("[budget] broad root/body :has() selector is forbidden");
+  }
+
+  // 4. Deprecated Obsidian RGB/HSL variables
+  const deprecatedMatches = code.match(DEPRECATED_OBS_VARS_RE) ?? [];
+  if (deprecatedMatches.length > 0) {
+    errors.push(
+      `[budget] deprecated Obsidian RGB/HSL variable(s) used: ${[...new Set(deprecatedMatches)].join(", ")}`
+    );
+  }
+
+  // 5. Forbidden --mono-0 / --mono-100 overrides
+  const monoMatches = code.match(FORBIDDEN_MONO_OVERRIDE_RE) ?? [];
+  if (monoMatches.length > 0) {
+    errors.push("[budget] overriding --mono-0 or --mono-100 is forbidden by Obsidian guidelines");
+  }
+
+  // 6. Style Settings item count <= 35
+  if (styleSettingsRaw) {
+    const settingsBlockMatch = styleSettingsRaw.match(/\/\*\s*@settings([\s\S]*?)\*\//);
+    if (settingsBlockMatch) {
+      const idMatches = settingsBlockMatch[1].match(/^\s*-\s+id\s*:/gm) ?? [];
+      if (idMatches.length > BUDGETS.maxStyleSettings) {
+        errors.push(
+          `[budget] Style Settings count ${idMatches.length} exceeds limit ${BUDGETS.maxStyleSettings}`
+        );
+      }
+    }
+  }
+
+  return { bytes, hasCount: hasMatches.length, errors };
+}
+
+async function runSelfTest() {
+  const cases = [
+    {
+      name: "!important declaration",
+      css: ".theme-light { --wf-paper: #faf9f6 !important; }\n",
+    },
+    {
+      name: "external https url()",
+      css: ".theme-light { background-image: url(\"https://example.com/grain.png\"); }\n",
+    },
+    {
+      name: "named CSS color",
+      css: ".theme-light { color: white; }\n",
+    },
+    {
+      name: "unannotated :has() selector",
+      css: ".cm-callout:has(> .callout) { margin: 0; }\n",
+    },
+    {
+      name: "broad body:has() selector",
+      css: "/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- test */\nbody:has(.cm-gutters) { margin: 0; }\n",
+    },
+    {
+      name: "deprecated --interactive-accent-rgb variable",
+      css: ".theme-light { color: rgba(var(--interactive-accent-rgb), 0.2); }\n",
+    },
+    {
+      name: "forbidden --mono-0 override",
+      css: ".theme-light { --mono-0: #000000; }\n",
+    },
+  ];
+
+  for (const tc of cases) {
+    const lintRes = await stylelint.lint({
+      code: tc.css,
+      configFile: path.join(ROOT, "stylelint.config.mjs"),
+      maxWarnings: 0,
+    });
+    const lintFailed = lintRes.errored || (lintRes.results[0]?.warnings?.length ?? 0) > 0;
+    const budgetRes = checkCssBudget(tc.css);
+    const budgetFailed = budgetRes.errors.length > 0;
+
+    if (!lintFailed && !budgetFailed) {
+      throw new Error(`[self-test] FAILED to block violation case: ${tc.name}`);
+    }
+  }
+  console.log(`[lint:self-test] all ${cases.length} intentional violation cases were blocked`);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  if (process.argv.includes("--self-test")) {
+    await runSelfTest();
+    process.exit(0);
+  }
+
+  const themePath = path.join(ROOT, "theme.css");
+  const styleSettingsPath = path.join(ROOT, "src", "style-settings.css");
+  const css = fs.readFileSync(themePath, "utf8");
+  const styleSettingsRaw = fs.existsSync(styleSettingsPath)
+    ? fs.readFileSync(styleSettingsPath, "utf8")
+    : "";
+
+  const res = checkCssBudget(css, { styleSettingsRaw });
+  if (res.errors.length > 0) {
+    for (const err of res.errors) console.error(err);
+    process.exit(1);
+  }
+
+  console.log(
+    `[budget] OK — ${(res.bytes / 1024).toFixed(2)} KB / ${BUDGETS.maxThemeBytes / 1024} KB, :has() = ${res.hasCount}/${BUDGETS.maxHasCount}`
+  );
+}
