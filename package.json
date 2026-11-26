@@ -1,0 +1,19 @@
+{
+  "name": "obsidian-waitforit-theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Waitforit — Tufte marginalia typography and paper-and-ink austerity for Obsidian",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "check": "npm run build"
+  },
+  "devDependencies": {
+    "chokidar": "^5.0.0",
+    "sass": "^1.85.0",
+    "stylelint": "^17.0.0",
+    "stylelint-config-obsidianmd": "^0.1.0"
+  }
+}

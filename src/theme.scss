@@ -1,0 +1,13 @@
+@layer wf.tokens, wf.surfaces, wf.workspace, wf.prose, wf.blocks, wf.integrations, wf.utilities;
+
+@layer wf.tokens {
+  .theme-light {
+    --wf-paper: #faf9f6;
+    --background-primary: var(--wf-paper);
+  }
+
+  .theme-dark {
+    --wf-paper: #262523;
+    --background-primary: var(--wf-paper);
+  }
+}
