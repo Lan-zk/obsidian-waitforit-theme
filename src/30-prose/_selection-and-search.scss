@@ -1,0 +1,30 @@
+/*
+ * 30-prose/_selection-and-search.scss
+ * Soft ink wash selection, Mineral Ink ==highlight==, and search match underline.
+ */
+@layer wf.prose {
+  ::selection {
+    background-color: var(--text-selection);
+    color: inherit;
+  }
+
+  mark,
+  .markdown-rendered mark,
+  .cm-s-obsidian span.cm-highlight {
+    background-color: var(--text-highlight-bg);
+    color: var(--text-normal);
+    border-radius: 0;
+    padding-inline: 0.14em;
+  }
+
+  .search-result-file-matched-text,
+  .markdown-rendered .search-highlight > div,
+  .cm-s-obsidian span.cm-formatting-highlight,
+  .cm-s-obsidian .cm-searchMatch {
+    background-color: var(--wf-search-match-bg);
+    color: var(--text-normal);
+    border-bottom: 1px solid var(--wf-search-match-line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

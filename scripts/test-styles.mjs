@@ -55,6 +55,9 @@ function collectTokensAndSurfaces() {
   const modalEl = document.getElementById("probe-modal");
   const popoverEl = document.getElementById("probe-popover");
   const menuEl = document.getElementById("probe-menu");
+  const calloutEl = document.querySelector(".callout");
+  const markEl = document.querySelector("mark");
+  const searchMatchEl = document.querySelector(".search-result-file-matched-text");
 
   const paperBg = bodyCs.backgroundColor;
   const secondaryBg = getComputedStyle(navSplitEl).backgroundColor;
@@ -63,7 +66,16 @@ function collectTokensAndSurfaces() {
 
   const modalBg = parseColorToRgba(getComputedStyle(modalEl).backgroundColor);
   const popoverBg = parseColorToRgba(getComputedStyle(popoverEl).backgroundColor);
-  const menuCs = getComputedStyle(menuEl);
+
+  const mineralNames = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink"];
+  const mineralVars = {};
+  for (const name of mineralNames) {
+    mineralVars[name] = bodyCs.getPropertyValue(`--color-${name}`).trim();
+  }
+
+  const markBg = parseColorToRgba(getComputedStyle(markEl).backgroundColor);
+  const searchCs = getComputedStyle(searchMatchEl);
+  const searchBg = parseColorToRgba(searchCs.backgroundColor);
 
   return {
     paper: bodyCs.getPropertyValue("--wf-paper").trim(),
@@ -74,7 +86,13 @@ function collectTokensAndSurfaces() {
     popoverAlpha: popoverBg.a,
     modalRadius: getComputedStyle(modalEl).borderTopLeftRadius,
     popoverRadius: getComputedStyle(popoverEl).borderTopLeftRadius,
-    menuRadius: menuCs.borderTopLeftRadius,
+    calloutRadius: getComputedStyle(calloutEl).borderTopLeftRadius,
+    menuRadius: getComputedStyle(menuEl).borderTopLeftRadius,
+    mineralVars,
+    selectionToken: bodyCs.getPropertyValue("--text-selection").trim(),
+    markBg,
+    searchBg,
+    searchBorderBottomWidth: searchCs.borderBottomWidth,
   };
 }
 
@@ -104,8 +122,36 @@ await withChrome(async ({ openPage }) => {
     assert.equal(data.modalAlpha, 1, `[${mode}] modal background must be strictly opaque (alpha=1)`);
     assert.equal(data.popoverAlpha, 1, `[${mode}] hover popover background must be strictly opaque (alpha=1)`);
 
+    // Zero-radius discipline except 4px floating menus
+    assert.equal(data.modalRadius, "0px", `[${mode}] modal radius must be 0px`);
+    assert.equal(data.popoverRadius, "0px", `[${mode}] popover radius must be 0px`);
+    assert.equal(data.calloutRadius, "0px", `[${mode}] callout radius must be 0px`);
+    assert.equal(data.menuRadius, "4px", `[${mode}] floating menu radius must be 4px`);
+
+    // Mineral Ink OKLCH chroma <= 0.08
+    for (const [name, raw] of Object.entries(data.mineralVars)) {
+      const m = raw.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+(?:deg)?)\s*\)$/);
+      assert.ok(m, `[${mode}] --color-${name} ("${raw}") must be an oklch(L C H) color`);
+      const chroma = Number(m[2]);
+      assert.ok(
+        chroma <= 0.08,
+        `[${mode}] --color-${name} chroma ${chroma} exceeds 0.08 Mineral Ink limit`
+      );
+    }
+
+    // Highlight & search match assertions
+    assert.ok(data.selectionToken.length > 0, `[${mode}] --text-selection must be set`);
+    assert.ok(data.markBg.a > 0 && data.markBg.a < 0.5, `[${mode}] mark highlight should be a translucent Mineral Ink wash`);
+    assert.notEqual(
+      `${data.markBg.r},${data.markBg.g},${data.markBg.b}`,
+      "255,255,0",
+      `[${mode}] mark must not use browser default neon yellow`
+    );
+    assert.ok(data.searchBg.a > 0 && data.searchBg.a < 0.5, `[${mode}] search match should be a translucent ochre wash`);
+    assert.equal(data.searchBorderBottomWidth, "1px", `[${mode}] search match must have 1px bottom underline`);
+
     console.log(
-      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, muted=${data.mutedOnPaperContrast.toFixed(2)}:1 (sec ${data.mutedOnSecondaryContrast.toFixed(2)}:1), modalAlpha=${data.modalAlpha}`
+      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, muted=${data.mutedOnPaperContrast.toFixed(2)}:1, radii=0px/menu=4px, mineral<=0.08 OK`
     );
   }
 
