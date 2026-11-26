@@ -1,0 +1,24 @@
+/*
+ * 20-workspace/_modals-menus.scss
+ * Solid opaque protection for modals, prompts, and hover popovers.
+ * Context/floating menus are the sole surface permitted 4px radius and subtle backdrop scrim.
+ */
+@layer wf.workspace {
+  .modal,
+  .prompt,
+  .popover,
+  .hover-popover,
+  .suggestion-container {
+    background-color: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: none;
+  }
+
+  .menu {
+    background-color: var(--wf-menu-scrim);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--menu-radius, 4px);
+    box-shadow: var(--wf-menu-shadow);
+    backdrop-filter: blur(12px);
+  }
+}

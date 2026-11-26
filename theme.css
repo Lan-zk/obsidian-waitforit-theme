@@ -5,14 +5,125 @@
  */
 
 @layer wf.tokens, wf.surfaces, wf.workspace, wf.prose, wf.blocks, wf.integrations, wf.utilities;
+/*
+ * 00-tokens/_primitives.scss
+ * Foundational paper, ink, hairline, and motion primitives.
+ */
 @layer wf.tokens {
+  @property --wf-veil-rgb {
+    syntax: "<number>+";
+    inherits: true;
+    initial-value: 250 249 246;
+  }
+  body {
+    --wf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --wf-motion-hover: 160ms;
+    --wf-motion-chrome: 240ms;
+    --wf-motion-theme: 900ms;
+    --wf-focus-width: 1px;
+    --wf-focus-offset: 3px;
+  }
   .theme-light {
+    color-scheme: light;
     --wf-paper: #faf9f6;
-    --background-primary: var(--wf-paper);
+    --wf-ink: #353431;
+    --wf-muted-ink: rgb(25 24 22 / 0.64);
+    --wf-faint-ink: rgb(25 24 22 / 0.38);
+    --wf-hairline: rgb(39 37 34 / 0.16);
+    --wf-veil-rgb: 250 249 246;
+    --wf-meadow-tint: #ecebe4;
+    --wf-menu-scrim: rgb(250 249 246 / 0.96);
+    --wf-menu-shadow: 0 8px 24px rgb(25 24 22 / 0.08);
   }
   .theme-dark {
+    color-scheme: dark;
     --wf-paper: #262523;
+    --wf-ink: rgb(238 236 231 / 0.86);
+    --wf-muted-ink: rgb(238 236 231 / 0.58);
+    --wf-faint-ink: rgb(238 236 231 / 0.36);
+    --wf-hairline: rgb(244 242 238 / 0.15);
+    --wf-veil-rgb: 38 37 35;
+    --wf-meadow-tint: #1d1e1b;
+    --wf-menu-scrim: rgb(34 33 31 / 0.94);
+    --wf-menu-shadow: 0 12px 32px rgb(0 0 0 / 0.42);
+  }
+}
+/*
+ * 00-tokens/_obsidian-map.scss
+ * Maps Waitforit paper-and-ink primitives to Obsidian 1.14+ CSS variables.
+ * Keeps --background-primary strictly opaque to protect modals and popovers.
+ */
+@layer wf.tokens {
+  .theme-light {
     --background-primary: var(--wf-paper);
+    --background-primary-alt: color-mix(in oklch, var(--wf-ink) 3%, var(--wf-paper));
+    --background-secondary: color-mix(in oklch, var(--wf-ink) 4%, var(--wf-paper));
+    --background-secondary-alt: color-mix(in oklch, var(--wf-ink) 6%, var(--wf-paper));
+    --background-modifier-hover: color-mix(in oklch, var(--wf-ink) 6%, transparent);
+    --background-modifier-active-hover: color-mix(in oklch, var(--wf-ink) 10%, transparent);
+    --background-modifier-border: var(--wf-hairline);
+    --background-modifier-border-hover: color-mix(in oklch, var(--wf-ink) 28%, transparent);
+    --background-modifier-border-focus: var(--wf-ink);
+    --background-modifier-form-field: var(--wf-paper);
+    --text-normal: var(--wf-ink);
+    --text-muted: var(--wf-muted-ink);
+    --text-faint: var(--wf-faint-ink);
+    --text-on-accent: var(--wf-paper);
+    --text-on-accent-inverted: var(--wf-ink);
+    --interactive-normal: var(--wf-paper);
+    --interactive-hover: color-mix(in oklch, var(--wf-ink) 5%, var(--wf-paper));
+    --interactive-accent: var(--wf-ink);
+    --interactive-accent-hover: color-mix(in oklch, var(--wf-ink) 86%, var(--wf-paper));
+    --modal-background: var(--wf-paper);
+    --modal-border-color: var(--wf-hairline);
+    --prompt-border-color: var(--wf-hairline);
+  }
+  .theme-dark {
+    --background-primary: var(--wf-paper);
+    --background-primary-alt: color-mix(in oklch, #ffffff 4%, var(--wf-paper));
+    --background-secondary: color-mix(in oklch, #000000 12%, var(--wf-paper));
+    --background-secondary-alt: color-mix(in oklch, #000000 18%, var(--wf-paper));
+    --background-modifier-hover: color-mix(in oklch, #ffffff 6%, transparent);
+    --background-modifier-active-hover: color-mix(in oklch, #ffffff 10%, transparent);
+    --background-modifier-border: var(--wf-hairline);
+    --background-modifier-border-hover: color-mix(in oklch, #ffffff 28%, transparent);
+    --background-modifier-border-focus: rgb(238 236 231 / 0.90);
+    --background-modifier-form-field: var(--wf-paper);
+    --text-normal: var(--wf-ink);
+    --text-muted: var(--wf-muted-ink);
+    --text-faint: var(--wf-faint-ink);
+    --text-on-accent: var(--wf-paper);
+    --text-on-accent-inverted: var(--wf-ink);
+    --interactive-normal: var(--wf-paper);
+    --interactive-hover: color-mix(in oklch, #ffffff 6%, var(--wf-paper));
+    --interactive-accent: rgb(238 236 231 / 0.90);
+    --interactive-accent-hover: #eeece7;
+    --modal-background: var(--wf-paper);
+    --modal-border-color: var(--wf-hairline);
+    --prompt-border-color: var(--wf-hairline);
+  }
+}
+/*
+ * 20-workspace/_modals-menus.scss
+ * Solid opaque protection for modals, prompts, and hover popovers.
+ * Context/floating menus are the sole surface permitted 4px radius and subtle backdrop scrim.
+ */
+@layer wf.workspace {
+  .modal,
+  .prompt,
+  .popover,
+  .hover-popover,
+  .suggestion-container {
+    background-color: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: none;
+  }
+  .menu {
+    background-color: var(--wf-menu-scrim);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--menu-radius, 4px);
+    box-shadow: var(--wf-menu-shadow);
+    backdrop-filter: blur(12px);
   }
 }
 
