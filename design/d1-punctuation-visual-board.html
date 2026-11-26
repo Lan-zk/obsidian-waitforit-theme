@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="day">
+<head>
+<meta charset="UTF-8" />
+<title>D-1 决策板 — 中英共享标点归属与混排呼吸感 (ELI5)</title>
+<style>
+  /* Option C: Full ET Book (claims U+2014, U+2018-2019, U+201C-201D, U+2026) */
+  @font-face {
+    font-family: "ET Book Full";
+    src: url("../repos/tufte-css/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "ET Book Full";
+    src: url("../repos/tufte-css/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* Option A: ET Book yields all shared CJK/Latin punctuation (“ ” ‘ ’ — … ·) to CJK Songti */
+  @font-face {
+    font-family: "ET Book CJKFirst";
+    src: url("../repos/tufte-css/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    unicode-range: U+0000-00B6, U+00B8-024F, U+1E00-1EFF, U+2000-2013, U+2015-2017, U+201A-201B, U+201E-2025, U+2027-206F;
+  }
+  @font-face {
+    font-family: "ET Book CJKFirst";
+    src: url("../repos/tufte-css/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    unicode-range: U+0000-00B6, U+00B8-024F, U+1E00-1EFF, U+2000-2013, U+2015-2017, U+201A-201B, U+201E-2025, U+2027-206F;
+  }
+
+  /* Option B: Hybrid — ET Book keeps curly quotes (“ ” ‘ ’), yields dash (—) and ellipsis (…) to CJK Songti */
+  @font-face {
+    font-family: "ET Book Hybrid";
+    src: url("../repos/tufte-css/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-2013, U+2015-2025, U+2027-206F;
+  }
+  @font-face {
+    font-family: "ET Book Hybrid";
+    src: url("../repos/tufte-css/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-2013, U+2015-2025, U+2027-206F;
+  }
+
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("../repos/waitforit-theme/assets/fonts/commit-mono-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Noto Serif SC Local";
+    src: url("../repos/waitforit-theme/assets/fonts/og/noto-serif-sc-400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  :root {
+    --paper: #faf9f6;
+    --ink: #353431;
+    --muted: rgb(25 24 22 / 0.62);
+    --faint: rgb(25 24 22 / 0.28);
+    --hairline: rgb(39 37 34 / 0.16);
+    --card-bg: #ffffff;
+    --page-bg: #f1efe9;
+    --badge-bg: #353431;
+    --badge-fg: #faf9f6;
+    --warn-ink: oklch(52% 0.075 28deg);
+    --ok-ink: oklch(50% 0.062 155deg);
+    --ochre-bg: color-mix(in oklch, oklch(64% 0.068 85deg) 16%, transparent);
+
+    --cjk-song: "Noto Serif SC Local", "Songti SC", "Source Han Serif SC", serif;
+    --sans-ui: "Gill Sans", -apple-system, "PingFang SC", sans-serif;
+    --mono-code: "Commit Mono", Menlo, monospace;
+
+    --stack-a: "ET Book CJKFirst", var(--cjk-song);
+    --stack-b: "ET Book Hybrid", var(--cjk-song);
+    --stack-c: "ET Book Full", var(--cjk-song);
+  }
+
+  html[data-mode="night"] {
+    --paper: #262523;
+    --ink: rgb(238 236 231 / 0.86);
+    --muted: rgb(238 236 231 / 0.58);
+    --faint: rgb(238 236 231 / 0.24);
+    --hairline: rgb(244 242 238 / 0.15);
+    --card-bg: #2b2a27;
+    --page-bg: #1d1c1a;
+    --badge-bg: #eeece7;
+    --badge-fg: #262523;
+    --warn-ink: oklch(72% 0.072 28deg);
+    --ok-ink: oklch(72% 0.058 155deg);
+    --ochre-bg: color-mix(in oklch, oklch(78% 0.065 85deg) 18%, transparent);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 36px 56px;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--sans-ui);
+    line-height: 1.55;
+    font-synthesis-style: none;
+  }
+
+  .topbar {
+    max-width: 1260px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-title {
+    font-family: var(--mono-code);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .mode-btn {
+    font-family: var(--mono-code);
+    font-size: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--hairline);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .section {
+    max-width: 1260px;
+    margin: 0 auto 32px;
+    padding: 26px 28px 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+  }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .q-tag {
+    font-family: var(--mono-code);
+    font-size: 12px;
+    padding: 2px 8px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+  .sec-title { font-size: 20px; font-weight: 600; margin: 0; }
+  .sec-eli5 { margin: 0 0 22px; font-size: 14px; color: var(--muted); max-width: 980px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+  .choice {
+    border: 1px solid var(--hairline);
+    background: var(--page-bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .choice.rec { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .choice-head {
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+  }
+  .choice-label { font-weight: 600; font-size: 14.5px; }
+  .rec-pill {
+    font-family: var(--mono-code);
+    font-size: 11px;
+    padding: 2px 7px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+  .visual-stage {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Magnified glyph loupe */
+  .loupe-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .loupe-box {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 10px 6px 8px;
+    text-align: center;
+  }
+  .loupe-glyph {
+    font-size: 21px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    white-space: nowrap;
+    position: relative;
+  }
+  .loupe-label {
+    font-family: var(--mono-code);
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Real prose sheet */
+  .prose-sheet {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    padding: 15px 17px;
+    font-size: 15.5px;
+    line-height: 1.72;
+    flex: 1;
+  }
+  .prose-sheet p { margin: 0 0 10px; }
+  .prose-sheet p:last-child { margin-bottom: 0; }
+  .prose-tag {
+    display: inline-block;
+    font-family: var(--mono-code);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .spot {
+    background: var(--ochre-bg);
+    padding: 0 2px;
+  }
+
+  .caption {
+    padding: 11px 15px 13px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--paper);
+  }
+  .caption strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">WAITFORIT v0.1.0 · DECISION BOARD D-1</div>
+  <button class="mode-btn" onclick="document.documentElement.dataset.mode = document.documentElement.dataset.mode === 'day' ? 'night' : 'day'">切换白昼 / 夜色 (Day / Night)</button>
+</div>
+
+<section class="section" id="sec-d1">
+  <div class="sec-head">
+    <span class="q-tag">D-1 · 中英共享标点归属</span>
+    <h2 class="sec-title">“引号” ——破折号 ……省略号：默认归中文字体画，还是归西文 ET Book 画？</h2>
+  </div>
+  <p class="sec-eli5">
+    一句话人话：<code>“ ”</code>、<code>—</code>、<code>…</code> 在中英文里共用同一个编码。英文字体 <code>ET Book</code> 排在第一顺位，默认会“抢走”它们并画成细窄低矮的西文符号。我们用 <code>unicode-range</code> 做了三种真实渲染方案（未选方案可在 1.0 Style Settings 里一键切换）：
+  </p>
+
+  <div class="grid-3">
+    <!-- D1-A -->
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">D1-A · 中文标点优先</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage" style="font-family: var(--stack-a);">
+        <div class="loupe-row">
+          <div class="loupe-box">
+            <div class="loupe-glyph">“书页”</div>
+            <div class="loupe-label">全角留白引号</div>
+          </div>
+          <div class="loupe-box">
+            <div class="loupe-glyph">纸——墨</div>
+            <div class="loupe-label">居中双破折号</div>
+          </div>
+          <div class="loupe-box">
+            <div class="loupe-glyph">静……深</div>
+            <div class="loupe-label">六点居中省略</div>
+          </div>
+        </div>
+
+        <div class="prose-sheet">
+          <div class="prose-tag">中文混排段落</div>
+          <p>
+            Tufte 曾说：<span class="spot">“</span>高于一切的，是展示数据本身<span class="spot">”</span><span class="spot">——</span>除去边框与装饰后，纸面才真正安静下来<span class="spot">……</span>
+          </p>
+          <div class="prose-tag">纯英文段落影响</div>
+          <p style="font-size: 14.5px;">
+            As Tufte wrote, <span class="spot">“</span>Above all else show the data<span class="spot">”</span> <span class="spot">—</span> quiet ink on warm paper<span class="spot">…</span>
+          </p>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>适合中文为主的笔记库：</strong>中文引号、破折号、省略号全部居中端正；代价是英文弯引号旁会多一点中文全角呼吸留白。
+      </div>
+    </div>
+
+    <!-- D1-B -->
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">D1-B · 折中混搭（窄引号 + 中文破折/省略）</span>
+      </div>
+      <div class="visual-stage" style="font-family: var(--stack-b);">
+        <div class="loupe-row">
+          <div class="loupe-box">
+            <div class="loupe-glyph">“书页”</div>
+            <div class="loupe-label">ET Book 紧凑引号</div>
+          </div>
+          <div class="loupe-box">
+            <div class="loupe-glyph">纸——墨</div>
+            <div class="loupe-label">居中双破折号</div>
+          </div>
+          <div class="loupe-box">
+            <div class="loupe-glyph">静……深</div>
+            <div class="loupe-label">六点居中省略</div>
+          </div>
+        </div>
+
+        <div class="prose-sheet">
+          <div class="prose-tag">中文混排段落</div>
+          <p>
+            Tufte 曾说：<span class="spot">“</span>高于一切的，是展示数据本身<span class="spot">”</span><span class="spot">——</span>除去边框与装饰后，纸面才真正安静下来<span class="spot">……</span>
+          </p>
+          <div class="prose-tag">纯英文段落影响</div>
+          <p style="font-size: 14.5px;">
+            As Tufte wrote, <span class="spot">“</span>Above all else show the data<span class="spot">”</span> <span class="spot">—</span> quiet ink on warm paper<span class="spot">…</span>
+          </p>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>适合中英对半的现代混排：</strong>英文保留原味窄弯引号，同时修复了中文里最难看的“破折号变短横、省略号掉底线”两大硬伤。
+      </div>
+    </div>
+
+    <!-- D1-C -->
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">D1-C · 西文标点优先（原味 ET Book）</span>
+      </div>
+      <div class="visual-stage" style="font-family: var(--stack-c);">
+        <div class="loupe-row">
+          <div class="loupe-box">
+            <div class="loupe-glyph">“书页”</div>
+            <div class="loupe-label">ET Book 窄引号</div>
+          </div>
+          <div class="loupe-box">
+            <div class="loupe-glyph">纸——墨</div>
+            <div class="loupe-label">西文双窄横</div>
+          </div>
+          <div class="loupe-box">
+            <div class="loupe-glyph">静……深</div>
+            <div class="loupe-label">贴基线底点</div>
+          </div>
+        </div>
+
+        <div class="prose-sheet">
+          <div class="prose-tag">中文混排段落</div>
+          <p>
+            Tufte 曾说：<span class="spot">“</span>高于一切的，是展示数据本身<span class="spot">”</span><span class="spot">——</span>除去边框与装饰后，纸面才真正安静下来<span class="spot">……</span>
+          </p>
+          <div class="prose-tag">纯英文段落影响</div>
+          <p style="font-size: 14.5px;">
+            As Tufte wrote, <span class="spot">“</span>Above all else show the data<span class="spot">”</span> <span class="spot">—</span> quiet ink on warm paper<span class="spot">…</span>
+          </p>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>适合纯英文为主的笔记库：</strong>英文 100% 经典 Bembo 标点，但中文里的 <code>……</code> 会掉在行底、<code>——</code> 偏矮偏窄（如果平时中文直角引号用 <code>「」</code> 则无引号问题）。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sec-d1b">
+  <div class="sec-head">
+    <span class="q-tag">D-1b · 中西文间距与连续标点挤压</span>
+    <h2 class="sec-title">不敲空格写“在Obsidian里用Tufte排版”，要不要由 CSS 自动撑开 1/8 字宽呼吸留白？</h2>
+  </div>
+  <p class="sec-eli5">
+    一句话人话：Obsidian 基于现代 Chromium，现已原生支持 <code>text-autospace: normal</code>（不改 Markdown 原文，只在渲染时自动在中英文/数字间留出精致微距）和 <code>text-spacing-trim: normal</code>（连续全角标点如 <code>《“书名”》</code> 自动挤压多余空白）：
+  </p>
+
+  <div class="grid-2">
+    <div class="choice rec">
+      <div class="choice-head">
+        <span class="choice-label">D1b-A · 默认开启自动间距 + 标点挤压</span>
+        <span class="rec-pill">推荐 ★</span>
+      </div>
+      <div class="visual-stage" style="font-family: var(--stack-a);">
+        <div class="prose-sheet" style="text-autospace: normal; text-spacing-trim: normal;">
+          <div class="prose-tag">原文未敲空格（CSS 自动微距 + 标点挤压）</div>
+          <p>
+            在Obsidian 1.14里结合Tufte的边注体系与24fps动态风景，重读《“纸墨排版”札记》（第2版），无需手动敲空格也清爽匀称。
+          </p>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>零侵入纯渲染增强：</strong>不污染笔记源码；如果原文已经敲了空格，浏览器不会重复加宽（Style Settings 可关）。
+      </div>
+    </div>
+
+    <div class="choice">
+      <div class="choice-head">
+        <span class="choice-label">D1b-B · 默认保持原始字距（完全按源码空格）</span>
+      </div>
+      <div class="visual-stage" style="font-family: var(--stack-a);">
+        <div class="prose-sheet" style="text-autospace: no-autospace; text-spacing-trim: space-all;">
+          <div class="prose-tag">原文未敲空格（浏览器原始紧贴渲染）</div>
+          <p>
+            在Obsidian 1.14里结合Tufte的边注体系与24fps动态风景，重读《“纸墨排版”札记》（第2版），全角标点连续出现时各自占满一格。
+          </p>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>严格忠于字面：</strong>只有自己敲了空格的地方才有间距，连续全角标点保持等宽方格。
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
