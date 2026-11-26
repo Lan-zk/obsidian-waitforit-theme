@@ -53,7 +53,11 @@ function buildHeader(manifest) {
     "/*!",
     ` * ${manifest.name} v${manifest.version}`,
     ` * Author: ${manifest.author} (${manifest.authorUrl ?? ""})`,
-    " * License: MIT (see LICENSE and CREDITS.md for bundled font licenses)",
+    " * Theme Code License: MIT (see LICENSE)",
+    " * Bundled Fonts:",
+    " *   - ET Book: Copyright (c) 2015-2016 Edward Tufte & Adam Schwartz (MIT License)",
+    " *   - Commit Mono: Copyright (c) 2023 Eigil Nikolajsen (SIL Open Font License 1.1)",
+    " *   See CREDITS.md and LICENSES/ for full license texts.",
     " */",
   ].join("\n");
 }
@@ -64,7 +68,8 @@ export function buildOnce() {
   const header = buildHeader(manifest);
 
   const embeddedAssetsPath = path.join(ROOT, "src", "00-tokens", "_assets-embedded.scss");
-  if (!fs.existsSync(embeddedAssetsPath)) {
+  const embeddedFontsPath = path.join(ROOT, "src", "00-tokens", "_fonts-embedded.scss");
+  if (!fs.existsSync(embeddedAssetsPath) || !fs.existsSync(embeddedFontsPath)) {
     encodeAssets();
   }
 
