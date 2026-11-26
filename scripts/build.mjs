@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as sass from "sass";
+import { encodeAssets } from "./encode-assets.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST_PATH = path.join(ROOT, "manifest.json");
@@ -61,6 +62,11 @@ export function buildOnce() {
   const t0 = performance.now();
   const manifest = validateManifest();
   const header = buildHeader(manifest);
+
+  const embeddedAssetsPath = path.join(ROOT, "src", "00-tokens", "_assets-embedded.scss");
+  if (!fs.existsSync(embeddedAssetsPath)) {
+    encodeAssets();
+  }
 
   const compiled = sass.compile(SCSS_ENTRY, {
     style: "expanded",

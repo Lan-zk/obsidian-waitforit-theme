@@ -38,20 +38,22 @@ function collectTokensAndSurfaces() {
     return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
   }
 
-  function contrastRatio(fgStr, bgStr) {
-    const bg = parseColorToRgba(bgStr);
-    const fg = compositeOver(parseColorToRgba(fgStr), bg);
+  function contrastRatioRgba(fgRgba, bgOpaqueRgba) {
+    const fg = compositeOver(fgRgba, bgOpaqueRgba);
     const l1 = relLuminance(fg);
-    const l2 = relLuminance(bg);
+    const l2 = relLuminance(bgOpaqueRgba);
     const lighter = Math.max(l1, l2);
     const darker = Math.min(l1, l2);
     return (lighter + 0.05) / (darker + 0.05);
   }
 
   const bodyCs = getComputedStyle(document.body);
+  const appCs = getComputedStyle(document.querySelector(".app-container"));
   const proseCs = getComputedStyle(document.getElementById("prose-sample"));
   const navMutedEl = document.querySelector(".tree-item-self:not(.is-active)");
   const navSplitEl = document.querySelector(".mod-left-split");
+  const leafEl = document.querySelector('.workspace-leaf-content[data-type="markdown"]');
+  const workspaceEl = document.querySelector(".workspace");
   const modalEl = document.getElementById("probe-modal");
   const popoverEl = document.getElementById("probe-popover");
   const menuEl = document.getElementById("probe-menu");
@@ -59,13 +61,19 @@ function collectTokensAndSurfaces() {
   const markEl = document.querySelector("mark");
   const searchMatchEl = document.querySelector(".search-result-file-matched-text");
 
-  const paperBg = bodyCs.backgroundColor;
-  const secondaryBg = getComputedStyle(navSplitEl).backgroundColor;
-  const proseColor = proseCs.color;
-  const mutedColor = getComputedStyle(navMutedEl).color;
+  const paperBg = parseColorToRgba(bodyCs.backgroundColor);
+  const appBg = parseColorToRgba(appCs.backgroundColor);
+  const navRawBg = parseColorToRgba(getComputedStyle(navSplitEl).backgroundColor);
+  const navEffectiveBg = compositeOver(navRawBg, appBg);
+
+  const proseColor = parseColorToRgba(proseCs.color);
+  const mutedColor = parseColorToRgba(getComputedStyle(navMutedEl).color);
 
   const modalBg = parseColorToRgba(getComputedStyle(modalEl).backgroundColor);
   const popoverBg = parseColorToRgba(getComputedStyle(popoverEl).backgroundColor);
+
+  const leafBeforeCs = getComputedStyle(leafEl, "::before");
+  const workspaceAfterCs = getComputedStyle(workspaceEl, "::after");
 
   const mineralNames = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink"];
   const mineralVars = {};
@@ -79,9 +87,9 @@ function collectTokensAndSurfaces() {
 
   return {
     paper: bodyCs.getPropertyValue("--wf-paper").trim(),
-    proseContrast: contrastRatio(proseColor, paperBg),
-    mutedOnPaperContrast: contrastRatio(mutedColor, paperBg),
-    mutedOnSecondaryContrast: contrastRatio(mutedColor, secondaryBg),
+    proseContrast: contrastRatioRgba(proseColor, paperBg),
+    mutedOnPaperContrast: contrastRatioRgba(mutedColor, paperBg),
+    mutedOnSecondaryContrast: contrastRatioRgba(mutedColor, navEffectiveBg),
     modalAlpha: modalBg.a,
     popoverAlpha: popoverBg.a,
     modalRadius: getComputedStyle(modalEl).borderTopLeftRadius,
@@ -93,6 +101,11 @@ function collectTokensAndSurfaces() {
     markBg,
     searchBg,
     searchBorderBottomWidth: searchCs.borderBottomWidth,
+    veilBgImage: leafBeforeCs.backgroundImage,
+    veilPointerEvents: leafBeforeCs.pointerEvents,
+    grainBgImage: workspaceAfterCs.backgroundImage,
+    grainPointerEvents: workspaceAfterCs.pointerEvents,
+    grainBgSize: workspaceAfterCs.backgroundSize,
   };
 }
 
@@ -150,8 +163,21 @@ await withChrome(async ({ openPage }) => {
     assert.ok(data.searchBg.a > 0 && data.searchBg.a < 0.5, `[${mode}] search match should be a translucent ochre wash`);
     assert.equal(data.searchBorderBottomWidth, "1px", `[${mode}] search match must have 1px bottom underline`);
 
+    // Veil and grain surface assertions
+    assert.ok(
+      data.veilBgImage.includes("radial-gradient"),
+      `[${mode}] markdown leaf ::before must render radial Veil gradient`
+    );
+    assert.equal(data.veilPointerEvents, "none", `[${mode}] Veil pseudo-element must not intercept pointer events`);
+    assert.ok(
+      data.grainBgImage.startsWith('url("data:image/png;base64,'),
+      `[${mode}] workspace ::after grain must use an inline data:image/png URI`
+    );
+    assert.equal(data.grainPointerEvents, "none", `[${mode}] grain pseudo-element must not intercept pointer events`);
+    assert.ok(data.grainBgSize.startsWith("120px"), `[${mode}] grain tile size must be 120px`);
+
     console.log(
-      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, muted=${data.mutedOnPaperContrast.toFixed(2)}:1, radii=0px/menu=4px, mineral<=0.08 OK`
+      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, muted=${data.mutedOnPaperContrast.toFixed(2)}:1, veil+grain OK`
     );
   }
 

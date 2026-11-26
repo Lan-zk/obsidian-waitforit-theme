@@ -15,12 +15,13 @@ export default {
     "custom-property-pattern": null,
     "keyframes-name-pattern": null,
 
-    // Dart Sass expanded output strips blank lines between rules/at-rules
+    // Dart Sass expanded output strips blank lines and simple attribute quotes
     "at-rule-empty-line-before": null,
     "rule-empty-line-before": null,
     "comment-empty-line-before": null,
     "custom-property-empty-line-before": null,
     "declaration-empty-line-before": null,
+    "selector-attribute-quotes": null,
 
     // Modern CSS color functions (rgb(var(--wf-veil-rgb) / ...), oklch(), rgba() tokens)
     "color-function-notation": null,
