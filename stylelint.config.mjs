@@ -6,6 +6,14 @@ export default {
     "declaration-no-important": true,
     "color-named": "never",
     "property-disallowed-list": ["all"],
+    "plugin/no-unsupported-browser-features": [
+      true,
+      {
+        severity: "warning",
+        browsers: ["electron >= 43"],
+        ignore: ["css-nesting", "css-cascade-layers", "text-decoration"],
+      },
+    ],
 
     // Allow dotted cascade layer namespaces (wf.tokens, wf.prose, ...)
     "layer-name-pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)*$",

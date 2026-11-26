@@ -1,0 +1,64 @@
+/*
+ * 30-prose/_links.scss
+ * Monochrome three-state line semantics:
+ *   - Internal resolved: 1px solid hairline underline
+ *   - External link: 1px dotted underline + subtle ↗ marker
+ *   - Unresolved internal: 1px dashed muted underline
+ */
+@layer wf.prose {
+  .markdown-rendered a.external-link,
+  .cm-s-obsidian span.cm-link,
+  .cm-s-obsidian span.cm-url {
+    color: var(--text-normal);
+    background-image: none;
+    padding-inline-end: 0;
+    text-decoration: underline dotted color-mix(in oklch, var(--wf-ink) 52%, transparent) 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .markdown-rendered a.external-link:hover,
+  .cm-s-obsidian span.cm-link:hover,
+  .cm-s-obsidian span.cm-url:hover {
+    color: var(--text-normal);
+    text-decoration-style: solid;
+    text-decoration-color: var(--wf-ink);
+  }
+
+  .markdown-rendered a.external-link::after {
+    content: "\2009\2197";
+    display: inline-block;
+    font-family: var(--wf-font-ui);
+    font-size: 0.72em;
+    font-style: normal;
+    line-height: 1;
+    color: var(--text-muted);
+    margin-inline-start: 0.06em;
+  }
+
+  .markdown-rendered a.internal-link,
+  .cm-s-obsidian span.cm-hmd-internal-link {
+    color: var(--text-normal);
+    text-decoration: underline solid color-mix(in oklch, var(--wf-ink) 42%, transparent) 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .markdown-rendered a.internal-link:hover,
+  .cm-s-obsidian span.cm-hmd-internal-link:hover {
+    color: var(--text-normal);
+    text-decoration-color: var(--wf-ink);
+  }
+
+  .markdown-rendered a.internal-link.is-unresolved,
+  .cm-s-obsidian span.cm-hmd-internal-link.is-unresolved,
+  .cm-s-obsidian span.cm-hmd-internal-link .is-unresolved {
+    color: var(--text-muted);
+    text-decoration: underline dashed color-mix(in oklch, var(--wf-ink) 36%, transparent) 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .markdown-rendered a.internal-link.is-unresolved:hover,
+  .cm-s-obsidian span.cm-hmd-internal-link.is-unresolved:hover {
+    color: var(--text-normal);
+    text-decoration-color: var(--wf-ink);
+  }
+}

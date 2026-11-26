@@ -103,6 +103,80 @@
   }
 }
 /*
+ * 00-tokens/_typography.scss
+ * Tufte three-voice Latin + Songti/Kaiti CJK font stacks, synthesis rules, and type scale.
+ */
+@layer wf.tokens {
+  body {
+    --wf-font-prose-cjk: "Chill Jinshu Song", "Noto Serif SC", "LXGW Neo ZhiSong", "Songti SC", "Source Han Serif SC", "STSong";
+    --wf-font-kaiti-cjk: "LXGW WenKai Screen", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi";
+    --wf-font-sans-cjk: "Sarasa UI SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI";
+    --wf-font-prose: "ET Book", var(--wf-font-prose-cjk), Georgia, serif;
+    --wf-font-italic: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+    --wf-font-marginalia: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+    --wf-font-ui: "Gill Sans", "Gill Sans Nova", "Optima", "Segoe UI", system-ui, var(--wf-font-sans-cjk), sans-serif;
+    --wf-font-mono: "Commit Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-text-theme: var(--wf-font-prose);
+    --font-interface-theme: var(--wf-font-ui);
+    --font-monospace-theme: var(--wf-font-mono);
+    /* ADR-0003: forbid synthetic oblique slant on CJK, preserve synthetic bold on Kaiti */
+    font-synthesis-style: none;
+    font-synthesis-weight: auto;
+    --line-height-normal: 1.72;
+    --line-height-tight: 1.32;
+    --p-spacing: 1.15rem;
+    /* Tufte heading hierarchy */
+    --inline-title-font: var(--wf-font-prose);
+    --inline-title-size: 2.1rem;
+    --inline-title-weight: 400;
+    --inline-title-style: normal;
+    --inline-title-line-height: 1.25;
+    --h1-font: var(--wf-font-prose);
+    --h1-size: 2rem;
+    --h1-weight: 400;
+    --h1-style: normal;
+    --h1-line-height: 1.28;
+    --h2-font: var(--wf-font-italic);
+    --h2-size: 1.5rem;
+    --h2-weight: 400;
+    --h2-style: italic;
+    --h2-line-height: 1.35;
+    --h3-font: var(--wf-font-italic);
+    --h3-size: 1.22rem;
+    --h3-weight: 400;
+    --h3-style: italic;
+    --h3-line-height: 1.4;
+    --h4-font: var(--wf-font-prose);
+    --h4-size: 1.04rem;
+    --h4-weight: 400;
+    --h4-style: normal;
+    --h4-variant: small-caps;
+    --h5-font: var(--wf-font-prose);
+    --h5-size: 0.95rem;
+    --h5-weight: 400;
+    --h5-style: normal;
+    --h5-variant: small-caps;
+    --h6-font: var(--wf-font-prose);
+    --h6-size: 0.88rem;
+    --h6-weight: 400;
+    --h6-style: normal;
+    --h6-variant: small-caps;
+    --h6-color: var(--text-muted);
+    /* Monochrome link tokens */
+    --link-color: var(--text-normal);
+    --link-color-hover: var(--text-normal);
+    --link-external-color: var(--text-normal);
+    --link-external-color-hover: var(--text-normal);
+    --link-unresolved-color: var(--text-muted);
+    --link-unresolved-opacity: 1;
+    --link-decoration: underline;
+    --link-decoration-hover: underline;
+    --link-external-decoration: underline;
+    --link-external-decoration-hover: underline;
+    --link-decoration-thickness: 1px;
+  }
+}
+/*
  * 00-tokens/_obsidian-map.scss
  * Maps Waitforit paper-and-ink primitives to Obsidian 1.14+ CSS variables.
  * Keeps --background-primary strictly opaque to protect modals and popovers.
@@ -347,6 +421,161 @@
     border-radius: var(--menu-radius, 4px);
     box-shadow: var(--wf-menu-shadow);
     backdrop-filter: blur(12px);
+  }
+}
+/*
+ * 30-prose/_headings-rhythm.scss
+ * Tufte H1-H6 hierarchy, upright CJK Kaiti emphasis, CJK-Latin autospace, and code voice.
+ */
+@layer wf.prose {
+  .markdown-rendered,
+  .markdown-source-view.mod-cm6 .cm-scroller {
+    font-family: var(--font-text-theme);
+    line-height: var(--line-height-normal);
+    text-autospace: normal;
+    text-spacing-trim: space-first;
+  }
+  body.wf-no-autospace .markdown-rendered,
+  body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+  }
+  .inline-title {
+    font-family: var(--inline-title-font);
+    font-size: var(--inline-title-size);
+    font-weight: var(--inline-title-weight);
+    font-style: var(--inline-title-style);
+    line-height: var(--inline-title-line-height);
+    letter-spacing: -0.005em;
+  }
+  .markdown-rendered h1,
+  .HyperMD-header-1 {
+    font-family: var(--h1-font);
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    font-style: normal;
+    line-height: var(--h1-line-height);
+  }
+  .markdown-rendered h2,
+  .HyperMD-header-2 {
+    font-family: var(--h2-font);
+    font-size: var(--h2-size);
+    font-weight: var(--h2-weight);
+    font-style: italic;
+    line-height: var(--h2-line-height);
+  }
+  .markdown-rendered h3,
+  .HyperMD-header-3 {
+    font-family: var(--h3-font);
+    font-size: var(--h3-size);
+    font-weight: var(--h3-weight);
+    font-style: italic;
+    line-height: var(--h3-line-height);
+  }
+  .markdown-rendered h4,
+  .HyperMD-header-4 {
+    font-family: var(--h4-font);
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    font-style: normal;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.04em;
+  }
+  .markdown-rendered h5,
+  .HyperMD-header-5 {
+    font-family: var(--h5-font);
+    font-size: var(--h5-size);
+    font-weight: var(--h5-weight);
+    font-style: normal;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.05em;
+  }
+  .markdown-rendered h6,
+  .HyperMD-header-6 {
+    font-family: var(--h6-font);
+    font-size: var(--h6-size);
+    font-weight: var(--h6-weight);
+    font-style: normal;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--h6-color);
+  }
+  /* Latin true ET Book Italic + CJK upright Kaiti (zero synthetic slant) */
+  .markdown-rendered em,
+  .markdown-rendered i,
+  .markdown-rendered cite,
+  .cm-s-obsidian span.cm-em {
+    font-family: var(--wf-font-italic);
+    font-style: italic;
+  }
+  .markdown-rendered strong,
+  .markdown-rendered b,
+  .cm-s-obsidian span.cm-strong {
+    font-weight: 700;
+  }
+  /* Quiet monospace Markdown formatting tokens in Live Preview */
+  .cm-s-obsidian span.cm-formatting {
+    font-family: var(--wf-font-mono);
+    font-style: normal;
+    color: var(--text-faint);
+  }
+}
+/*
+ * 30-prose/_links.scss
+ * Monochrome three-state line semantics:
+ *   - Internal resolved: 1px solid hairline underline
+ *   - External link: 1px dotted underline + subtle ↗ marker
+ *   - Unresolved internal: 1px dashed muted underline
+ */
+@layer wf.prose {
+  .markdown-rendered a.external-link,
+  .cm-s-obsidian span.cm-link,
+  .cm-s-obsidian span.cm-url {
+    color: var(--text-normal);
+    background-image: none;
+    padding-inline-end: 0;
+    text-decoration: underline dotted color-mix(in oklch, var(--wf-ink) 52%, transparent) 1px;
+    text-underline-offset: 0.2em;
+  }
+  .markdown-rendered a.external-link:hover,
+  .cm-s-obsidian span.cm-link:hover,
+  .cm-s-obsidian span.cm-url:hover {
+    color: var(--text-normal);
+    text-decoration-style: solid;
+    text-decoration-color: var(--wf-ink);
+  }
+  .markdown-rendered a.external-link::after {
+    content: " ↗";
+    display: inline-block;
+    font-family: var(--wf-font-ui);
+    font-size: 0.72em;
+    font-style: normal;
+    line-height: 1;
+    color: var(--text-muted);
+    margin-inline-start: 0.06em;
+  }
+  .markdown-rendered a.internal-link,
+  .cm-s-obsidian span.cm-hmd-internal-link {
+    color: var(--text-normal);
+    text-decoration: underline solid color-mix(in oklch, var(--wf-ink) 42%, transparent) 1px;
+    text-underline-offset: 0.2em;
+  }
+  .markdown-rendered a.internal-link:hover,
+  .cm-s-obsidian span.cm-hmd-internal-link:hover {
+    color: var(--text-normal);
+    text-decoration-color: var(--wf-ink);
+  }
+  .markdown-rendered a.internal-link.is-unresolved,
+  .cm-s-obsidian span.cm-hmd-internal-link.is-unresolved,
+  .cm-s-obsidian span.cm-hmd-internal-link .is-unresolved {
+    color: var(--text-muted);
+    text-decoration: underline dashed color-mix(in oklch, var(--wf-ink) 36%, transparent) 1px;
+    text-underline-offset: 0.2em;
+  }
+  .markdown-rendered a.internal-link.is-unresolved:hover,
+  .cm-s-obsidian span.cm-hmd-internal-link.is-unresolved:hover {
+    color: var(--text-normal);
+    text-decoration-color: var(--wf-ink);
   }
 }
 /*

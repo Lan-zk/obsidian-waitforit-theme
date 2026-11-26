@@ -49,7 +49,28 @@ function collectTokensAndSurfaces() {
 
   const bodyCs = getComputedStyle(document.body);
   const appCs = getComputedStyle(document.querySelector(".app-container"));
-  const proseCs = getComputedStyle(document.getElementById("prose-sample"));
+  const renderedCs = getComputedStyle(document.querySelector(".markdown-rendered"));
+  const proseEl = document.getElementById("prose-sample");
+  const proseCs = getComputedStyle(proseEl);
+  const emCs = getComputedStyle(proseEl.querySelector("em"));
+  const kaitiBoldCs = getComputedStyle(proseEl.querySelector("em strong"));
+  const h1Cs = getComputedStyle(document.querySelector(".markdown-rendered h1"));
+  const h2Cs = getComputedStyle(document.querySelector(".markdown-rendered h2"));
+  const h3Cs = getComputedStyle(document.querySelector(".markdown-rendered h3"));
+  const h4Cs = getComputedStyle(document.querySelector(".markdown-rendered h4"));
+  const h5Cs = getComputedStyle(document.querySelector(".markdown-rendered h5"));
+  const h6Cs = getComputedStyle(document.querySelector(".markdown-rendered h6"));
+  const codeCs = getComputedStyle(document.querySelector(".markdown-rendered code"));
+
+  const internalLinkEl = document.querySelector("a.internal-link:not(.is-unresolved)");
+  const externalLinkEl = document.querySelector("a.external-link");
+  const unresolvedLinkEl = document.querySelector("a.internal-link.is-unresolved");
+
+  const internalLinkCs = getComputedStyle(internalLinkEl);
+  const externalLinkCs = getComputedStyle(externalLinkEl);
+  const externalAfterCs = getComputedStyle(externalLinkEl, "::after");
+  const unresolvedLinkCs = getComputedStyle(unresolvedLinkEl);
+
   const navMutedEl = document.querySelector(".tree-item-self:not(.is-active)");
   const navSplitEl = document.querySelector(".mod-left-split");
   const leafEl = document.querySelector('.workspace-leaf-content[data-type="markdown"]');
@@ -106,6 +127,37 @@ function collectTokensAndSurfaces() {
     grainBgImage: workspaceAfterCs.backgroundImage,
     grainPointerEvents: workspaceAfterCs.pointerEvents,
     grainBgSize: workspaceAfterCs.backgroundSize,
+    // Step 9 typography & link assertions
+    fontSynthesisStyle: bodyCs.fontSynthesisStyle,
+    fontSynthesisWeight: bodyCs.fontSynthesisWeight,
+    uiFontFamily: bodyCs.fontFamily,
+    proseFontFamily: proseCs.fontFamily,
+    emFontFamily: emCs.fontFamily,
+    emFontStyle: emCs.fontStyle,
+    kaitiBoldWeight: kaitiBoldCs.fontWeight,
+    codeFontFamily: codeCs.fontFamily,
+    textAutospace: renderedCs.textAutospace,
+    textSpacingTrim: renderedCs.textSpacingTrim,
+    h1Style: h1Cs.fontStyle,
+    h1Weight: h1Cs.fontWeight,
+    h2Style: h2Cs.fontStyle,
+    h2FontFamily: h2Cs.fontFamily,
+    h3Style: h3Cs.fontStyle,
+    h4Caps: h4Cs.fontVariantCaps,
+    h5Caps: h5Cs.fontVariantCaps,
+    h6Caps: h6Cs.fontVariantCaps,
+    internalLinkColor: internalLinkCs.color,
+    internalLinkStyle: internalLinkCs.textDecorationStyle,
+    externalLinkColor: externalLinkCs.color,
+    externalLinkStyle: externalLinkCs.textDecorationStyle,
+    externalAfterContent: externalAfterCs.content,
+    unresolvedLinkStyle: unresolvedLinkCs.textDecorationStyle,
+    proseRawColor: proseCs.color,
+    fontsLoaded: {
+      etBookRoman: document.fonts.check('16px "ET Book"'),
+      etBookItalic: document.fonts.check('italic 16px "ET Book"'),
+      commitMono: document.fonts.check('16px "Commit Mono"'),
+    },
   };
 }
 
@@ -164,20 +216,56 @@ await withChrome(async ({ openPage }) => {
     assert.equal(data.searchBorderBottomWidth, "1px", `[${mode}] search match must have 1px bottom underline`);
 
     // Veil and grain surface assertions
-    assert.ok(
-      data.veilBgImage.includes("radial-gradient"),
-      `[${mode}] markdown leaf ::before must render radial Veil gradient`
-    );
+    assert.ok(data.veilBgImage.includes("radial-gradient"), `[${mode}] markdown leaf ::before must render radial Veil`);
     assert.equal(data.veilPointerEvents, "none", `[${mode}] Veil pseudo-element must not intercept pointer events`);
-    assert.ok(
-      data.grainBgImage.startsWith('url("data:image/png;base64,'),
-      `[${mode}] workspace ::after grain must use an inline data:image/png URI`
-    );
-    assert.equal(data.grainPointerEvents, "none", `[${mode}] grain pseudo-element must not intercept pointer events`);
+    assert.ok(data.grainBgImage.startsWith('url("data:image/png;base64,'), `[${mode}] grain must use inline data URI`);
+    assert.equal(data.grainPointerEvents, "none", `[${mode}] grain must not intercept pointer events`);
     assert.ok(data.grainBgSize.startsWith("120px"), `[${mode}] grain tile size must be 120px`);
 
+    // Typography & synthesis assertions
+    assert.equal(data.fontSynthesisStyle, "none", `[${mode}] font-synthesis-style must be none`);
+    assert.equal(data.fontSynthesisWeight, "auto", `[${mode}] font-synthesis-weight must be auto`);
+    assert.ok(data.fontsLoaded.etBookRoman, `[${mode}] Base64 ET Book Roman must decode in browser`);
+    assert.ok(data.fontsLoaded.etBookItalic, `[${mode}] Base64 ET Book Italic must decode in browser`);
+    assert.ok(data.fontsLoaded.commitMono, `[${mode}] Base64 Commit Mono must decode in browser`);
+
+    assert.ok(
+      data.proseFontFamily.startsWith('"ET Book"') && data.proseFontFamily.includes("Songti SC"),
+      `[${mode}] prose stack must start with ET Book followed by CJK Songti: ${data.proseFontFamily}`
+    );
+    assert.ok(
+      data.emFontFamily.startsWith('"ET Book"') && data.emFontFamily.includes("Kaiti SC"),
+      `[${mode}] emphasis stack must start with ET Book followed by CJK Kaiti: ${data.emFontFamily}`
+    );
+    assert.equal(data.emFontStyle, "italic", `[${mode}] emphasis must set font-style: italic`);
+    assert.equal(data.kaitiBoldWeight, "700", `[${mode}] bold inside Kaiti emphasis must retain weight 700`);
+    assert.ok(data.codeFontFamily.startsWith('"Commit Mono"'), `[${mode}] code must start with Commit Mono`);
+    assert.ok(data.uiFontFamily.startsWith('"Gill Sans"'), `[${mode}] UI stack must start with Gill Sans`);
+
+    // D1b-A CJK-Latin spacing
+    assert.equal(data.textAutospace, "normal", `[${mode}] text-autospace must default to normal`);
+    assert.equal(data.textSpacingTrim, "space-first", `[${mode}] text-spacing-trim must default to space-first`);
+
+    // Heading hierarchy
+    assert.equal(data.h1Style, "normal", `[${mode}] H1 must be upright`);
+    assert.equal(data.h1Weight, "400", `[${mode}] H1 weight must be 400`);
+    assert.equal(data.h2Style, "italic", `[${mode}] H2 must be italic/Kaiti`);
+    assert.ok(data.h2FontFamily.includes("Kaiti SC"), `[${mode}] H2 must map CJK to Kaiti`);
+    assert.equal(data.h3Style, "italic", `[${mode}] H3 must be italic/Kaiti`);
+    assert.equal(data.h4Caps, "small-caps", `[${mode}] H4 must use small-caps`);
+    assert.equal(data.h5Caps, "small-caps", `[${mode}] H5 must use small-caps`);
+    assert.equal(data.h6Caps, "small-caps", `[${mode}] H6 must use small-caps`);
+
+    // Three-state monochrome links
+    assert.equal(data.internalLinkColor, data.proseRawColor, `[${mode}] internal link must match ink color`);
+    assert.equal(data.internalLinkStyle, "solid", `[${mode}] internal link underline must be solid`);
+    assert.equal(data.externalLinkColor, data.proseRawColor, `[${mode}] external link must match ink color`);
+    assert.equal(data.externalLinkStyle, "dotted", `[${mode}] external link underline must be dotted`);
+    assert.ok(data.externalAfterContent.includes("\u2197"), `[${mode}] external link ::after must include ↗`);
+    assert.equal(data.unresolvedLinkStyle, "dashed", `[${mode}] unresolved link underline must be dashed`);
+
     console.log(
-      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, muted=${data.mutedOnPaperContrast.toFixed(2)}:1, veil+grain OK`
+      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, fonts+kaiti+h1..h6+links+autospace OK`
     );
   }
 

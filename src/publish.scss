@@ -1,0 +1,11 @@
+/*
+ * Publish lightweight entry (omits Base64 fonts and desktop app chrome).
+ */
+@use "00-tokens/layers";
+@use "00-tokens/primitives";
+@use "00-tokens/typography";
+@use "00-tokens/obsidian-map";
+@use "00-tokens/mineral-and-radii";
+@use "30-prose/headings-rhythm";
+@use "30-prose/links";
+@use "30-prose/selection-and-search";
