@@ -11,8 +11,8 @@
 
 body {
   --wf-main-width: 41rem;
-  --wf-margin-gap: 2rem;
-  --wf-margin-width: 13.5rem;
+  --wf-margin-gap: 1.75rem;
+  --wf-margin-width: 12.5rem;
 }
 
 /* 1. Permanently centered Main Column */
