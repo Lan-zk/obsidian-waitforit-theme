@@ -1,5 +1,10 @@
 {
   "cssTheme": "Waitforit",
-  "readableLineLength": true,
-  "showViewHeader": true
+  "showViewHeader": true,
+  "theme": "moonstone",
+  "enabledCssSnippets": [
+    "wf-probe-container",
+    "wf-probe-margin"
+  ],
+  "translucency": false
 }

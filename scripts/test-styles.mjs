@@ -270,28 +270,56 @@ await withChrome(async ({ openPage }) => {
     );
   }
 
-  // Probe A + B reading-view geometry sanity check (wide vs narrow container)
+  // Probe A + B reading-view geometry sanity check (strictly centered Main Column + outer right Margin Track)
   const wideProbe = await openPage(PROBE_URL, { width: 1440, height: 800 });
   const wideGeom = await wideProbe.evaluate(() => {
+    const sizer = document.querySelector(".markdown-preview-sizer").getBoundingClientRect();
     const p1 = document.getElementById("main-p1").getBoundingClientRect();
     const m1 = document.getElementById("margin-1").getBoundingClientRect();
     const m2 = document.getElementById("margin-2").getBoundingClientRect();
-    return { p1Right: p1.right, m1Left: m1.left, m1Bottom: m1.bottom, m2Top: m2.top };
+    return {
+      vw: window.innerWidth,
+      sizerLeft: sizer.left,
+      sizerRight: sizer.right,
+      p1Right: p1.right,
+      m1Left: m1.left,
+      m1Right: m1.right,
+      m1Bottom: m1.bottom,
+      m2Top: m2.top,
+    };
   });
   await wideProbe.close();
-  assert.ok(wideGeom.m1Left > wideGeom.p1Right + 20, "Wide probe: margin-1 must sit in right Margin Track");
+  assert.ok(
+    Math.abs(wideGeom.sizerLeft - (wideGeom.vw - wideGeom.sizerRight)) <= 2,
+    `Wide probe: Main Column must stay strictly centered (left=${wideGeom.sizerLeft}, rightGap=${wideGeom.vw - wideGeom.sizerRight})`
+  );
+  assert.ok(wideGeom.m1Left >= wideGeom.p1Right + 24, "Wide probe: margin-1 must sit in natural right Margin Track");
+  assert.ok(wideGeom.m1Right <= wideGeom.vw - 12, "Wide probe: margin-1 must not clip at right viewport edge");
   assert.ok(wideGeom.m2Top >= wideGeom.m1Bottom - 1, "Wide probe: consecutive margin notes must not overlap");
 
-  const narrowProbe = await openPage(PROBE_URL, { width: 800, height: 800 });
+  const narrowProbe = await openPage(PROBE_URL, { width: 960, height: 800 });
   const narrowGeom = await narrowProbe.evaluate(() => {
+    const sizer = document.querySelector(".markdown-preview-sizer").getBoundingClientRect();
     const p1 = document.getElementById("main-p1").getBoundingClientRect();
     const m1 = document.getElementById("margin-1").getBoundingClientRect();
-    return { p1Left: p1.left, m1Left: m1.left, m1Top: m1.top, p1Bottom: p1.bottom };
+    return {
+      vw: window.innerWidth,
+      sizerLeft: sizer.left,
+      sizerRight: sizer.right,
+      p1Left: p1.left,
+      m1Left: m1.left,
+      m1Top: m1.top,
+      p1Bottom: p1.bottom,
+    };
   });
   await narrowProbe.close();
-  assert.ok(Math.abs(narrowGeom.m1Left - narrowGeom.p1Left) < 2, "Narrow probe (<57.5em): margin-1 must collapse inline");
-  assert.ok(narrowGeom.m1Top >= narrowGeom.p1Bottom - 1, "Narrow probe (<57.5em): margin-1 must flow below paragraph");
+  assert.ok(
+    Math.abs(narrowGeom.sizerLeft - (narrowGeom.vw - narrowGeom.sizerRight)) <= 2,
+    "Narrow probe (<74em): Main Column must remain strictly centered"
+  );
+  assert.ok(Math.abs(narrowGeom.m1Left - narrowGeom.p1Left) < 2, "Narrow probe (<74em): margin-1 must collapse inline");
+  assert.ok(narrowGeom.m1Top >= narrowGeom.p1Bottom - 1, "Narrow probe (<74em): margin-1 must flow below paragraph");
 
-  console.log("[test:probes] Reading-view 55/7/38 Margin Track & <57.5em container collapse OK");
+  console.log("[test:probes] Centered Main Column + >=74em outer right Margin Track & <74em collapse OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

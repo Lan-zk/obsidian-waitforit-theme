@@ -357,7 +357,7 @@
   .workspace-split.mod-right-split {
     background-color: rgb(var(--wf-veil-rgb)/0.88);
   }
-  /* Per-leaf radial Veil on markdown leaves (centered in 0.1.0, off-center in 0.2.0) */
+  /* Per-leaf centered radial Veil on markdown leaves */
   .workspace-leaf-content[data-type=markdown] {
     position: relative;
     isolation: isolate;

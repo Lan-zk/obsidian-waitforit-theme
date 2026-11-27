@@ -1,7 +1,7 @@
 /*
- * Waitforit Experimental Probe B (T1-15 / Spike S2)
- * Tests container-type: inline-size on .view-content and em-based breakpoint (57.5em = 920px @ 16px)
- * to check for regressions in CM6 [[ autocomplete popups, table editing, drag-drop, and PDF viewer.
+ * Waitforit Experimental Probe B (T1-15 / Spike S2 — Container Query Collapse)
+ * Tests container-type: inline-size on .view-content and em-based breakpoint (74em = 1184px @ 16px).
+ * When leaf width < 74em, Main Column stays centered while marginalia tuck inline into the prose flow.
  * Enable alongside wf-probe-margin.css during T1-15.
  */
 
@@ -10,14 +10,7 @@
   container-name: wf-leaf;
 }
 
-@container wf-leaf (max-width: 57.49em) {
-  .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
-    width: 100%;
-    max-width: 42rem;
-    padding-inline-end: 0;
-  }
-
+@container wf-leaf (max-width: 73.99em) {
   .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"],
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S2 */
   .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {

@@ -1,25 +1,30 @@
 /*
- * Waitforit Experimental Probe A (T1-14 / Spike S1)
- * Tests 55/7/38 Tufte Margin Track and [data-callout="margin"] float behavior
- * in both Reading View and CodeMirror 6 Live Preview (with edit-state fallback).
+ * Waitforit Experimental Probe A (T1-14 / Spike S1 — Centered Main Column + Outer Marginalia)
+ * Keeps the Main Column (41rem) strictly centered at all times (ADR-0004), while floating
+ * [data-callout="margin"] into the natural right-hand whitespace in Reading View and Live Preview.
  * Not bundled in theme.css for 0.1.0.
  */
 
-/* 1. 92% page width with permanent right 45% lane (7% gap + 38% Margin Track) */
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
-  width: 92%;
-  max-width: 1320px;
-  margin-inline: auto;
-  padding-inline-end: 45%;
+body {
+  --wf-main-width: 41rem;
+  --wf-margin-gap: 2rem;
+  --wf-margin-width: 13.5rem;
 }
 
-/* 2. Reading View: float [!margin] callouts into the right Margin Track */
+/* 1. Permanently centered Main Column */
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+  width: 100%;
+  max-width: var(--wf-main-width);
+  margin-inline: auto;
+}
+
+/* 2. Reading View: float [!margin] into the natural right margin without shifting Main Column */
 .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] {
   float: right;
   clear: right;
-  width: 69.09%;
-  margin-right: -81.82%;
+  width: var(--wf-margin-width);
+  margin-right: calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
   margin-block: 0.2rem 1rem;
   padding: 0;
   border: 0;
@@ -39,8 +44,8 @@
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {
   float: right;
   clear: right;
-  width: 69.09%;
-  margin-right: -81.82%;
+  width: var(--wf-margin-width);
+  margin-right: calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
   margin-block: 0.2rem 1rem;
   z-index: 2;
 }

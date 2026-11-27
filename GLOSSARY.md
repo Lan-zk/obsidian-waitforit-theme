@@ -11,7 +11,7 @@ The continuous warm paper surface that holds navigation and note content togethe
 _Avoid_: Card, pane box, background panel
 
 **Veil**:
-The off-center radial paper-light mask beneath the Sheet, dense under the Main Column for crisp reading and gently thinning across the Margin Track so the underlying Meadow breathes through.
+The centered radial paper-light mask beneath the Sheet, dense under the centered Main Column for crisp reading and gently thinning symmetrically toward both flanks so the underlying Meadow breathes through.
 _Avoid_: Backdrop overlay, dimmer, solid background
 
 **Meadow**:
@@ -29,11 +29,11 @@ _Avoid_: Zen mode, distraction-free mode, hide UI
 ### Page Geometry & Marginalia
 
 **Main Column**:
-The left-anchored primary prose column on wide viewports, paired permanently with the Margin Track to its right.
-_Avoid_: Centered container, editor box, body wrapper
+The permanently centered primary prose column inside each note leaf, maintaining a steady reading measure regardless of whether marginalia are present.
+_Avoid_: Left-shifted column, editor box, body wrapper
 
 **Margin Track**:
-The permanent wide whitespace lane to the right of the Main Column, dedicated to visual breathing room, Sidenotes, Margin Notes, and marginal figures.
+The natural whitespace lane to the right of the centered Main Column on wide leaves, used by Sidenotes, Margin Notes, and marginal figures without displacing the Main Column.
 _Avoid_: Right sidebar, gutter, aside panel
 
 **Sidenote**:
@@ -45,7 +45,7 @@ An unnumbered commentary, citation, or small figure placed in the Margin Track b
 _Avoid_: Callout box, floating card, sidebar widget
 
 **Fullwidth Block**:
-A wide figure, table, or flat card gallery permitted to span across both the Main Column and the Margin Track as a single unbroken band.
+A wide figure, table, or flat card gallery permitted to expand symmetrically beyond the centered Main Column across the page band.
 _Avoid_: Breakout container, wide wrapper, hero section
 
 ### Prose & Ink
