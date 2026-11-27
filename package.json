@@ -1,6 +1,6 @@
 {
   "name": "obsidian-waitforit-theme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Waitforit — Tufte marginalia typography and paper-and-ink austerity for Obsidian",
@@ -9,7 +9,7 @@
     "encode": "node scripts/encode-assets.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
-    "lint": "stylelint \"theme.css\" \"test-vault/.obsidian/snippets/*.css\" --max-warnings 0 && node scripts/check-budget.mjs",
+    "lint": "stylelint \"theme.css\" --max-warnings 0 && node scripts/check-budget.mjs",
     "lint:self-test": "node scripts/check-budget.mjs --self-test",
     "test": "node scripts/test-styles.mjs",
     "shots": "node scripts/shots.mjs",

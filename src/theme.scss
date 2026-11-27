@@ -6,6 +6,10 @@
 @use "00-tokens/assets-embedded";
 @use "10-surfaces/veil-and-grain";
 @use "20-workspace/modals-menus";
+@use "30-prose/tufte-grid";
 @use "30-prose/headings-rhythm";
+@use "30-prose/marginalia";
 @use "30-prose/links";
 @use "30-prose/selection-and-search";
+@use "40-blocks/fullwidth-media";
+@use "60-utilities/cssclasses";

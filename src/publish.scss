@@ -5,6 +5,10 @@
 @use "00-tokens/typography";
 @use "00-tokens/obsidian-map";
 @use "00-tokens/mineral-and-radii";
+@use "30-prose/tufte-grid";
 @use "30-prose/headings-rhythm";
+@use "30-prose/marginalia";
 @use "30-prose/links";
 @use "30-prose/selection-and-search";
+@use "40-blocks/fullwidth-media";
+@use "60-utilities/cssclasses";

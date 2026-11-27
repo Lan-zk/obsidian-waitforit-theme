@@ -2,9 +2,6 @@
   "cssTheme": "Waitforit",
   "showViewHeader": true,
   "theme": "moonstone",
-  "enabledCssSnippets": [
-    "wf-probe-container",
-    "wf-probe-margin"
-  ],
+  "enabledCssSnippets": [],
   "translucency": false
 }

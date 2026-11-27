@@ -1,0 +1,74 @@
+/*
+ * 40-blocks/_fullwidth-media.scss
+ * Symmetric Fullwidth Block breakout around the centered Main Column (ADR-0004),
+ * plus dark-mode media filters (`#invert`, `#blend`).
+ */
+@container wf-leaf (min-width: 50rem) {
+  .markdown-preview-view.is-readable-line-width,
+  .markdown-source-view.mod-cm6.is-readable-line-width {
+    --wf-fullwidth: min(var(--wf-fullwidth-max, 68rem), calc(100cqi - 4rem));
+  }
+
+  /* 1. Per-callout wide breakout: `> [!note|wide]` or `> [!note|full]` */
+  .markdown-preview-view.is-readable-line-width .callout[data-callout-metadata~="wide"],
+  .markdown-preview-view.is-readable-line-width .callout[data-callout-metadata~="full"] {
+    clear: both;
+    position: relative;
+    width: var(--wf-fullwidth);
+    max-width: none;
+    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+  }
+
+  /*
+   * In CM6 Live Preview, Obsidian sets `.cm-content > * { margin: 0 !important }` and
+   * `.cm-content > [contenteditable=false] { contain: paint !important }`. Sizing and
+   * offsetting `.cm-embed-block` itself via `position: relative` + `inset-inline-start`
+   * expands the paint-containment box to `--wf-fullwidth` with zero `!important`.
+   */
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP wide callout */
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"])) {
+    clear: both;
+    position: relative;
+    width: var(--wf-fullwidth);
+    max-width: none;
+    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+  }
+
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout > .markdown-rendered > .callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"]) {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* 2. Per-image `#full` or `|wide` breakout */
+  .markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"], img[src*="#full"], img[alt*="wide"]),
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) {
+    display: block;
+    clear: both;
+    position: relative;
+    width: var(--wf-fullwidth);
+    max-width: none;
+    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+  }
+
+  .markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg),
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg) {
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+
+  /* Nested render isolation for wide callouts & images */
+  :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .cm-embed-block.cm-callout, .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
+    width: 100%;
+    inset-inline-start: 0;
+  }
+}
+
+/* Media helper hashes (`#invert` in dark mode, `#blend` paper multiply) */
+.theme-dark :is(img[src*="#invert"], .image-embed[src*="#invert"] img) {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+.theme-light :is(img[src*="#blend"], .image-embed[src*="#blend"] img) {
+  mix-blend-mode: multiply;
+}

@@ -1,0 +1,9 @@
+{
+	"nodes":[
+		{"id":"card-intro","type":"text","x":-380,"y":-180,"width":320,"height":220,"text":"## Canvas 嵌套隔离验证（T2-09）\n\n右侧卡片嵌入了包含多条边注的 `marginalia.md`。\n\n在白板节点中，所有 `> [!margin]` 与 `.sidenote` 都应老老实实留在卡片内部单列排布，绝不浮出卡片外侧。"},
+		{"id":"card-marginalia-file","type":"file","file":"00-specimen/marginalia.md","x":0,"y":-240,"width":520,"height":480}
+	],
+	"edges":[
+		{"id":"edge-1","fromNode":"card-intro","fromSide":"right","toNode":"card-marginalia-file","toSide":"left"}
+	]
+}

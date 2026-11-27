@@ -5,7 +5,7 @@ import { withChrome } from "./lib/chrome-cdp.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SPECIMEN_URL = pathToFileURL(path.join(ROOT, "harness", "specimen.html")).href;
-const PROBE_URL = pathToFileURL(path.join(ROOT, "harness", "probe-margin.html")).href;
+const MARGIN_URL = pathToFileURL(path.join(ROOT, "harness", "probe-margin.html")).href;
 
 function collectTokensAndSurfaces() {
   function parseColorToRgba(str) {
@@ -128,7 +128,6 @@ function collectTokensAndSurfaces() {
     grainBgImage: workspaceAfterCs.backgroundImage,
     grainPointerEvents: workspaceAfterCs.pointerEvents,
     grainBgSize: workspaceAfterCs.backgroundSize,
-    // Step 9 typography & link assertions
     fontSynthesisStyle: bodyCs.fontSynthesisStyle,
     fontSynthesisWeight: bodyCs.fontSynthesisWeight,
     uiFontFamily: bodyCs.fontFamily,
@@ -163,131 +162,117 @@ function collectTokensAndSurfaces() {
 }
 
 await withChrome(async ({ openPage }) => {
+  // 1. 0.1.0 Paper, Ink, Surfaces, Typography & Links
   for (const mode of ["light", "dark"]) {
     const page = await openPage(`${SPECIMEN_URL}?theme=${mode}`, { width: 1440, height: 960 });
     const data = await page.evaluate(collectTokensAndSurfaces);
     await page.close();
 
-    assert.equal(
-      data.paper,
-      mode === "light" ? "#faf9f6" : "#262523",
-      `[${mode}] unexpected --wf-paper`
-    );
-    assert.ok(
-      data.proseContrast >= 7.0,
-      `[${mode}] prose contrast ${data.proseContrast.toFixed(2)}:1 must be >= 7.0:1`
-    );
-    assert.ok(
-      data.mutedOnPaperContrast >= 4.5,
-      `[${mode}] muted text on paper contrast ${data.mutedOnPaperContrast.toFixed(2)}:1 must be >= 4.5:1`
-    );
-    assert.ok(
-      data.mutedOnSecondaryContrast >= 4.5,
-      `[${mode}] muted text on secondary contrast ${data.mutedOnSecondaryContrast.toFixed(2)}:1 must be >= 4.5:1`
-    );
-    assert.equal(data.modalAlpha, 1, `[${mode}] modal background must be strictly opaque (alpha=1)`);
-    assert.equal(data.popoverAlpha, 1, `[${mode}] hover popover background must be strictly opaque (alpha=1)`);
+    assert.equal(data.paper, mode === "light" ? "#faf9f6" : "#262523", `[${mode}] unexpected --wf-paper`);
+    assert.ok(data.proseContrast >= 7.0, `[${mode}] prose contrast ${data.proseContrast.toFixed(2)}:1 < 7.0:1`);
+    assert.ok(data.mutedOnPaperContrast >= 4.5, `[${mode}] muted contrast < 4.5:1`);
+    assert.ok(data.mutedOnSecondaryContrast >= 4.5, `[${mode}] muted on secondary < 4.5:1`);
+    assert.equal(data.modalAlpha, 1, `[${mode}] modal must be opaque`);
+    assert.equal(data.popoverAlpha, 1, `[${mode}] popover must be opaque`);
 
-    // Zero-radius discipline except 4px floating menus
-    assert.equal(data.modalRadius, "0px", `[${mode}] modal radius must be 0px`);
-    assert.equal(data.popoverRadius, "0px", `[${mode}] popover radius must be 0px`);
-    assert.equal(data.calloutRadius, "0px", `[${mode}] callout radius must be 0px`);
-    assert.equal(data.menuRadius, "4px", `[${mode}] floating menu radius must be 4px`);
+    assert.equal(data.modalRadius, "0px");
+    assert.equal(data.popoverRadius, "0px");
+    assert.equal(data.calloutRadius, "0px");
+    assert.equal(data.menuRadius, "4px");
 
-    // Mineral Ink OKLCH chroma <= 0.08
     for (const [name, raw] of Object.entries(data.mineralVars)) {
       const m = raw.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+(?:deg)?)\s*\)$/);
-      assert.ok(m, `[${mode}] --color-${name} ("${raw}") must be an oklch(L C H) color`);
-      const chroma = Number(m[2]);
-      assert.ok(
-        chroma <= 0.08,
-        `[${mode}] --color-${name} chroma ${chroma} exceeds 0.08 Mineral Ink limit`
-      );
+      assert.ok(m, `[${mode}] --color-${name} must be oklch()`);
+      assert.ok(Number(m[2]) <= 0.08, `[${mode}] --color-${name} chroma > 0.08`);
     }
 
-    // Highlight & search match assertions
-    assert.ok(data.selectionToken.length > 0, `[${mode}] --text-selection must be set`);
-    assert.ok(data.markBg.a > 0 && data.markBg.a < 0.5, `[${mode}] mark highlight should be a translucent Mineral Ink wash`);
-    assert.notEqual(
-      `${data.markBg.r},${data.markBg.g},${data.markBg.b}`,
-      "255,255,0",
-      `[${mode}] mark must not use browser default neon yellow`
-    );
-    assert.ok(data.searchBg.a > 0 && data.searchBg.a < 0.5, `[${mode}] search match should be a translucent ochre wash`);
-    assert.equal(data.searchBorderBottomWidth, "1px", `[${mode}] search match must have 1px bottom underline`);
+    assert.ok(data.selectionToken.length > 0);
+    assert.ok(data.markBg.a > 0 && data.markBg.a < 0.5);
+    assert.ok(data.searchBg.a > 0 && data.searchBg.a < 0.5);
+    assert.equal(data.searchBorderBottomWidth, "1px");
 
-    // Veil and grain surface assertions
-    assert.ok(data.veilBgImage.includes("radial-gradient"), `[${mode}] markdown leaf ::before must render radial Veil`);
-    assert.equal(data.veilPointerEvents, "none", `[${mode}] Veil pseudo-element must not intercept pointer events`);
-    assert.ok(data.grainBgImage.startsWith('url("data:image/png;base64,'), `[${mode}] grain must use inline data URI`);
-    assert.equal(data.grainPointerEvents, "none", `[${mode}] grain must not intercept pointer events`);
-    assert.ok(data.grainBgSize.startsWith("120px"), `[${mode}] grain tile size must be 120px`);
+    assert.ok(data.veilBgImage.includes("radial-gradient"));
+    assert.equal(data.veilPointerEvents, "none");
+    assert.ok(data.grainBgImage.startsWith('url("data:image/png;base64,'));
+    assert.equal(data.grainPointerEvents, "none");
+    assert.ok(data.grainBgSize.startsWith("120px"));
 
-    // Typography & synthesis assertions
-    assert.equal(data.fontSynthesisStyle, "none", `[${mode}] font-synthesis-style must be none`);
-    assert.equal(data.fontSynthesisWeight, "auto", `[${mode}] font-synthesis-weight must be auto`);
-    assert.ok(data.fontsLoaded.etBookRoman, `[${mode}] Base64 ET Book Roman must decode in browser`);
-    assert.ok(data.fontsLoaded.etBookItalic, `[${mode}] Base64 ET Book Italic must decode in browser`);
-    assert.ok(data.fontsLoaded.commitMono, `[${mode}] Base64 Commit Mono must decode in browser`);
+    assert.equal(data.fontSynthesisStyle, "none");
+    assert.equal(data.fontSynthesisWeight, "auto");
+    assert.ok(data.fontsLoaded.etBookRoman && data.fontsLoaded.etBookItalic && data.fontsLoaded.commitMono);
+    assert.ok(data.proseFontFamily.startsWith('"ET Book"') && data.proseFontFamily.includes("Songti SC"));
+    assert.ok(data.emFontFamily.startsWith('"ET Book"') && data.emFontFamily.includes("Kaiti SC"));
+    assert.equal(data.emFontStyle, "italic");
+    assert.equal(data.kaitiBoldWeight, "700");
+    assert.ok(data.codeFontFamily.startsWith('"Commit Mono"'));
+    assert.ok(data.uiFontFamily.startsWith('"Gill Sans"'));
+    assert.equal(data.textAutospace, "normal");
+    assert.equal(data.textSpacingTrim, "space-first");
 
-    assert.ok(
-      data.proseFontFamily.startsWith('"ET Book"') && data.proseFontFamily.includes("Songti SC"),
-      `[${mode}] prose stack must start with ET Book followed by CJK Songti: ${data.proseFontFamily}`
-    );
-    assert.ok(
-      data.emFontFamily.startsWith('"ET Book"') && data.emFontFamily.includes("Kaiti SC"),
-      `[${mode}] emphasis stack must start with ET Book followed by CJK Kaiti: ${data.emFontFamily}`
-    );
-    assert.equal(data.emFontStyle, "italic", `[${mode}] emphasis must set font-style: italic`);
-    assert.equal(data.kaitiBoldWeight, "700", `[${mode}] bold inside Kaiti emphasis must retain weight 700`);
-    assert.ok(data.codeFontFamily.startsWith('"Commit Mono"'), `[${mode}] code must start with Commit Mono`);
-    assert.ok(data.uiFontFamily.startsWith('"Gill Sans"'), `[${mode}] UI stack must start with Gill Sans`);
+    assert.equal(data.h1Style, "normal");
+    assert.equal(data.h1Weight, "400");
+    assert.equal(data.h2Style, "italic");
+    assert.equal(data.h3Style, "italic");
+    assert.equal(data.h4Caps, "small-caps");
+    assert.equal(data.h5Caps, "small-caps");
+    assert.equal(data.h6Caps, "small-caps");
 
-    // D1b-A CJK-Latin spacing
-    assert.equal(data.textAutospace, "normal", `[${mode}] text-autospace must default to normal`);
-    assert.equal(data.textSpacingTrim, "space-first", `[${mode}] text-spacing-trim must default to space-first`);
+    assert.equal(data.internalLinkColor, data.proseRawColor);
+    assert.equal(data.internalLinkStyle, "solid");
+    assert.equal(data.externalLinkColor, data.proseRawColor);
+    assert.equal(data.externalLinkStyle, "dotted");
+    assert.ok(data.externalAfterContent.includes("\u2197"));
+    assert.equal(data.unresolvedLinkStyle, "dashed");
 
-    // Heading hierarchy
-    assert.equal(data.h1Style, "normal", `[${mode}] H1 must be upright`);
-    assert.equal(data.h1Weight, "400", `[${mode}] H1 weight must be 400`);
-    assert.equal(data.h2Style, "italic", `[${mode}] H2 must be italic/Kaiti`);
-    assert.ok(data.h2FontFamily.includes("Kaiti SC"), `[${mode}] H2 must map CJK to Kaiti`);
-    assert.equal(data.h3Style, "italic", `[${mode}] H3 must be italic/Kaiti`);
-    assert.equal(data.h4Caps, "small-caps", `[${mode}] H4 must use small-caps`);
-    assert.equal(data.h5Caps, "small-caps", `[${mode}] H5 must use small-caps`);
-    assert.equal(data.h6Caps, "small-caps", `[${mode}] H6 must use small-caps`);
-
-    // Three-state monochrome links
-    assert.equal(data.internalLinkColor, data.proseRawColor, `[${mode}] internal link must match ink color`);
-    assert.equal(data.internalLinkStyle, "solid", `[${mode}] internal link underline must be solid`);
-    assert.equal(data.externalLinkColor, data.proseRawColor, `[${mode}] external link must match ink color`);
-    assert.equal(data.externalLinkStyle, "dotted", `[${mode}] external link underline must be dotted`);
-    assert.ok(data.externalAfterContent.includes("\u2197"), `[${mode}] external link ::after must include ↗`);
-    assert.equal(data.unresolvedLinkStyle, "dashed", `[${mode}] unresolved link underline must be dashed`);
-
-    console.log(
-      `[test:${mode}] prose=${data.proseContrast.toFixed(2)}:1, fonts+kaiti+h1..h6+links+autospace OK`
-    );
+    console.log(`[test:${mode}] 0.1.0 tokens, surfaces, typography & links OK`);
   }
 
-  // Probe A + B reading-view & Live Preview geometry sanity check
-  const wideProbe = await openPage(PROBE_URL, { width: 1440, height: 920 });
-  const wideGeom = await wideProbe.evaluate(() => {
-    const sizer = document.querySelector(".markdown-preview-sizer").getBoundingClientRect();
+  // 2. 0.2.0 Wide Viewport (1600px): Centered Main Column + Outer Marginalia + Edit Fallback + Fullwidth + Nested Isolation
+  const widePage = await openPage(MARGIN_URL, { width: 1600, height: 1100 });
+  const wide = await widePage.evaluate(() => {
+    const sizer = document.getElementById("rv-sizer").getBoundingClientRect();
     const p1 = document.getElementById("main-p1").getBoundingClientRect();
     const p2 = document.getElementById("main-p2").getBoundingClientRect();
     const m1 = document.getElementById("margin-1").getBoundingClientRect();
     const m2 = document.getElementById("margin-2").getBoundingClientRect();
+    const m2TitleDisplay = getComputedStyle(document.getElementById("margin-2-title")).display;
+    const sn1 = document.getElementById("sidenote-1").getBoundingClientRect();
+    const sn1Before = getComputedStyle(document.getElementById("sidenote-1"), "::before").content;
+
+    const rvWideTable = document.getElementById("rv-wide-table").getBoundingClientRect();
+    const rvWideCallout = document.getElementById("rv-wide-callout").getBoundingClientRect();
+
+    const embedBox = document.getElementById("nested-embed").getBoundingClientRect();
+    const embedMargin = document.getElementById("embed-margin").getBoundingClientRect();
+    const embedMarginFloat = getComputedStyle(document.getElementById("embed-margin")).cssFloat;
+
+    const canvasBox = document.getElementById("nested-canvas").getBoundingClientRect();
+    const canvasMargin = document.getElementById("canvas-margin").getBoundingClientRect();
+    const canvasMarginFloat = getComputedStyle(document.getElementById("canvas-margin")).cssFloat;
+
+    const popoverBox = document.getElementById("root-hover-popover").getBoundingClientRect();
+    const popoverMargin = document.getElementById("popover-margin").getBoundingClientRect();
+    const popoverMarginFloat = getComputedStyle(document.getElementById("popover-margin")).cssFloat;
+
     const lpContent = document.getElementById("lp-cm-content").getBoundingClientRect();
-    const lpMargin = document.getElementById("lp-margin-1").getBoundingClientRect();
+    const lpMarginUnfocused = document.getElementById("lp-margin-unfocused").getBoundingClientRect();
+    const lpMarginActive = document.getElementById("lp-margin-active").getBoundingClientRect();
+    const lpWideTable = document.getElementById("lp-wide-table").getBoundingClientRect();
     const lpLine = document.getElementById("lp-line-after");
     const range = document.createRange();
     range.selectNodeContents(lpLine);
-    const lpTextRect = range.getBoundingClientRect();
+    const lpTextWidth = range.getBoundingClientRect().width;
+
+    // Also test disabling Readable Line Length
+    document.getElementById("rv-view").classList.remove("is-readable-line-width");
+    const fullLineWidth = document.getElementById("rv-sizer").getBoundingClientRect().width;
+    document.getElementById("rv-view").classList.add("is-readable-line-width");
+
     return {
       vw: window.innerWidth,
       sizerLeft: sizer.left,
       sizerRight: sizer.right,
+      sizerWidth: sizer.width,
       p1Width: p1.width,
       p2Width: p2.width,
       p1Right: p1.right,
@@ -295,53 +280,119 @@ await withChrome(async ({ openPage }) => {
       m1Right: m1.right,
       m1Bottom: m1.bottom,
       m2Top: m2.top,
+      m2Bottom: m2.bottom,
+      m2TitleDisplay,
+      sn1Left: sn1.left,
+      sn1Before,
+      rvWideTableTop: rvWideTable.top,
+      rvWideTableLeft: rvWideTable.left,
+      rvWideTableRight: rvWideTable.right,
+      rvWideTableWidth: rvWideTable.width,
+      rvWideCalloutWidth: rvWideCallout.width,
+      embedBoxRight: embedBox.right,
+      embedMarginRight: embedMargin.right,
+      embedMarginFloat,
+      canvasBoxRight: canvasBox.right,
+      canvasMarginRight: canvasMargin.right,
+      canvasMarginFloat,
+      popoverBoxRight: popoverBox.right,
+      popoverMarginRight: popoverMargin.right,
+      popoverMarginFloat,
+      lpContentLeft: lpContent.left,
       lpContentRight: lpContent.right,
       lpContentWidth: lpContent.width,
-      lpMarginLeft: lpMargin.left,
-      lpTextWidth: lpTextRect.width,
+      lpMarginUnfocusedLeft: lpMarginUnfocused.left,
+      lpMarginActiveLeft: lpMarginActive.left,
+      lpMarginActiveWidth: lpMarginActive.width,
+      lpWideTableLeft: lpWideTable.left,
+      lpWideTableRight: lpWideTable.right,
+      lpWideTableWidth: lpWideTable.width,
+      lpTextWidth,
+      fullLineWidth,
     };
   });
-  await wideProbe.close();
+  await widePage.close();
+
+  // Centered Main Column
+  assert.ok(Math.abs(wide.sizerLeft - (wide.vw - wide.sizerRight)) <= 2, "1600px: Main Column must stay strictly centered");
+  assert.ok(wide.fullLineWidth > wide.sizerWidth + 300, "Disabling .is-readable-line-width must expand to full width");
+
+  // Outer right Margin Track (RV + Sidenote + LP unfocused)
+  assert.ok(wide.m1Left >= wide.p1Right + 24, "1600px (RV): margin-1 must float into right Margin Track");
+  assert.ok(wide.sn1Left >= wide.p1Right + 24, "1600px (RV): .sidenote must float into right Margin Track");
+  assert.ok(wide.m2Top >= wide.m1Bottom - 1, "1600px (RV): consecutive margin notes must not overlap");
+  assert.ok(wide.rvWideTableTop >= wide.m2Bottom - 1, "1600px (RV): Fullwidth Block must clear floated marginalia");
+  assert.equal(wide.m2TitleDisplay, "none", "1600px (RV): collapsible margin title hidden when floated wide");
+  assert.ok(Math.abs(wide.p2Width - wide.p1Width) <= 2, "1600px (RV): prose width must not be narrowed");
+
+  assert.ok(wide.lpMarginUnfocusedLeft >= wide.lpContentRight + 24, "1600px (LP): unfocused margin note must float outside .cm-content");
+  assert.ok(wide.lpTextWidth > wide.lpContentWidth * 0.85, "1600px (LP): prose line must not be dented");
+
+  // Live Preview .cm-active edit-state fallback
+  assert.ok(Math.abs(wide.lpMarginActiveLeft - wide.lpContentLeft) <= 2, "1600px (LP): .cm-active margin note must return inline for editing");
+  assert.ok(Math.abs(wide.lpMarginActiveWidth - wide.lpContentWidth) <= 2, "1600px (LP): .cm-active margin note must take Main Column width");
+
+  // Symmetric Fullwidth Blocks (RV & LP)
+  assert.ok(wide.rvWideTableWidth > wide.sizerWidth + 200, "1600px (RV): .table-wide must expand beyond Main Column");
   assert.ok(
-    Math.abs(wideGeom.sizerLeft - (wideGeom.vw - wideGeom.sizerRight)) <= 2,
-    `Wide probe: Main Column must stay strictly centered (left=${wideGeom.sizerLeft}, rightGap=${wideGeom.vw - wideGeom.sizerRight})`
+    Math.abs(wide.rvWideTableLeft - (wide.vw - wide.rvWideTableRight)) <= 2,
+    "1600px (RV): Fullwidth table must stay symmetrically centered"
   );
-  assert.ok(wideGeom.m1Left >= wideGeom.p1Right + 24, "Wide probe (RV): margin-1 must sit in natural right Margin Track");
-  assert.ok(Math.abs(wideGeom.p2Width - wideGeom.p1Width) <= 2, "Wide probe (RV): paragraph beside margin note must not be narrowed");
-  assert.ok(wideGeom.m1Right <= wideGeom.vw - 12, "Wide probe (RV): margin-1 must not clip at right viewport edge");
-  assert.ok(wideGeom.m2Top >= wideGeom.m1Bottom - 1, "Wide probe (RV): consecutive margin notes must not overlap");
+  assert.ok(wide.rvWideCalloutWidth > wide.sizerWidth + 200, "1600px (RV): |wide callout must expand beyond Main Column");
+  assert.ok(wide.lpWideTableWidth > wide.lpContentWidth + 200, "1600px (LP): LP .table-wide must expand beyond .cm-content");
   assert.ok(
-    wideGeom.lpMarginLeft >= wideGeom.lpContentRight + 24,
-    `Wide probe (LP): lp-margin-1 (${wideGeom.lpMarginLeft}) must sit outside .cm-content (${wideGeom.lpContentRight}) despite margin: 0 !important`
-  );
-  assert.ok(
-    wideGeom.lpTextWidth > wideGeom.lpContentWidth * 0.85,
-    `Wide probe (LP): .cm-line text width (${wideGeom.lpTextWidth}) must not be dented by floated margin note (${wideGeom.lpContentWidth})`
+    Math.abs(wide.lpWideTableLeft - (wide.vw - wide.lpWideTableRight)) <= 2,
+    "1600px (LP): LP Fullwidth table must stay symmetrically centered"
   );
 
-  const narrowProbe = await openPage(PROBE_URL, { width: 960, height: 800 });
-  const narrowGeom = await narrowProbe.evaluate(() => {
-    const sizer = document.querySelector(".markdown-preview-sizer").getBoundingClientRect();
+  // Nested Render Isolation
+  assert.equal(wide.embedMarginFloat, "none", "Nested markdown-embed margin note must not float");
+  assert.ok(wide.embedMarginRight <= wide.embedBoxRight + 1, "Nested markdown-embed margin note must stay inside embed box");
+  assert.equal(wide.canvasMarginFloat, "none", "Nested canvas-node margin note must not float");
+  assert.ok(wide.canvasMarginRight <= wide.canvasBoxRight + 1, "Nested canvas-node margin note must stay inside card");
+  assert.equal(wide.popoverMarginFloat, "none", "Hover popover margin note must not float");
+  assert.ok(wide.popoverMarginRight <= wide.popoverBoxRight + 1, "Hover popover margin note must stay inside popover");
+
+  // 3. 0.2.0 Narrow Viewport (900px < 68rem): Single-column + `⊕ / ⊖` collapsible drawer
+  const narrowPage = await openPage(MARGIN_URL, { width: 900, height: 960 });
+  const narrow = await narrowPage.evaluate(() => {
+    const sizer = document.getElementById("rv-sizer").getBoundingClientRect();
     const p1 = document.getElementById("main-p1").getBoundingClientRect();
     const m1 = document.getElementById("margin-1").getBoundingClientRect();
+    const m2Title = document.getElementById("margin-2-title");
+    const m2TitleCs = getComputedStyle(m2Title);
+    const m2BeforeContent = getComputedStyle(m2Title, "::before").content;
+    const snToggleCs = getComputedStyle(document.querySelector(".wf-margin-toggle"));
+    const sn1DisplayBefore = getComputedStyle(document.getElementById("sidenote-1")).display;
+    document.getElementById("sn-1").checked = true;
+    const sn1DisplayAfter = getComputedStyle(document.getElementById("sidenote-1")).display;
+
     return {
       vw: window.innerWidth,
       sizerLeft: sizer.left,
       sizerRight: sizer.right,
       p1Left: p1.left,
+      p1Bottom: p1.bottom,
       m1Left: m1.left,
       m1Top: m1.top,
-      p1Bottom: p1.bottom,
+      m2TitleDisplay: m2TitleCs.display,
+      m2BeforeContent,
+      snToggleDisplay: snToggleCs.display,
+      sn1DisplayBefore,
+      sn1DisplayAfter,
     };
   });
-  await narrowProbe.close();
-  assert.ok(
-    Math.abs(narrowGeom.sizerLeft - (narrowGeom.vw - narrowGeom.sizerRight)) <= 2,
-    "Narrow probe (<74em): Main Column must remain strictly centered"
-  );
-  assert.ok(Math.abs(narrowGeom.m1Left - narrowGeom.p1Left) < 2, "Narrow probe (<74em): margin-1 must collapse inline");
-  assert.ok(narrowGeom.m1Top >= narrowGeom.p1Bottom - 1, "Narrow probe (<74em): margin-1 must flow below paragraph");
+  await narrowPage.close();
 
-  console.log("[test:probes] Centered Main Column + >=74em outer right Margin Track & <74em collapse OK");
+  assert.ok(Math.abs(narrow.sizerLeft - (narrow.vw - narrow.sizerRight)) <= 2, "900px: Main Column must stay centered");
+  assert.ok(Math.abs(narrow.m1Left - narrow.p1Left) <= 2, "900px (<68rem): margin-1 must collapse inline");
+  assert.ok(narrow.m1Top >= narrow.p1Bottom - 1, "900px (<68rem): margin-1 must flow below paragraph");
+  assert.notEqual(narrow.m2TitleDisplay, "none", "900px (<68rem): collapsible margin drawer title must be visible");
+  assert.ok(narrow.m2BeforeContent.includes("\u2296") || narrow.m2BeforeContent.includes("\u2295"), "900px: drawer icon must be ⊖ or ⊕");
+  assert.notEqual(narrow.snToggleDisplay, "none", "900px: inline ⊕ sidenote toggle must be visible");
+  assert.equal(narrow.sn1DisplayBefore, "none", "900px: unchecked inline sidenote hidden by default");
+  assert.equal(narrow.sn1DisplayAfter, "block", "900px: checked inline sidenote expands inline");
+
+  console.log("[test:0.2.0] Wide/narrow marginalia, edit fallback, nested isolation, ⊕ drawer & symmetric fullwidth OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

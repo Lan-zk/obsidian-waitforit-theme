@@ -1,0 +1,67 @@
+/*
+ * 60-utilities/_cssclasses.scss
+ * Per-note `cssclasses` helper classes (`table-wide`, `img-wide`, `fullwidth`, `wide`).
+ * Excluded inside nested embeds, popovers, and Canvas cards.
+ */
+@container wf-leaf (min-width: 50rem) {
+  /* Reading View wide tables */
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .el-table {
+    clear: both;
+    position: relative;
+    width: var(--wf-fullwidth);
+    max-width: none;
+    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+    overflow-x: auto;
+  }
+
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .el-table > table {
+    width: 100%;
+  }
+
+  /*
+   * Live Preview wide tables: expand `.cm-table-widget` itself (`box-sizing: content-box`
+   * preserves Obsidian's `--table-drag-handle-size` padding vs negative margin) so
+   * `.cm-content > [contenteditable=false] { contain: paint !important }` never clips it.
+   */
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget {
+    clear: both;
+    box-sizing: content-box;
+    position: relative;
+    width: var(--wf-fullwidth);
+    max-width: none;
+    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+  }
+
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget > .table-wrapper {
+    width: 100%;
+    max-width: none;
+    overflow-x: auto;
+  }
+
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget > .table-wrapper table {
+    width: 100%;
+  }
+
+  /* Per-note wide images */
+  .markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed,
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed {
+    display: block;
+    clear: both;
+    position: relative;
+    width: var(--wf-fullwidth);
+    max-width: none;
+    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+  }
+
+  .markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed img,
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed img {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Reset inside nested embeds / popovers / Canvas cards */
+  :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.el-table, .cm-embed-block.cm-table-widget, .table-wrapper, .image-embed) {
+    width: 100%;
+    inset-inline-start: 0;
+  }
+}

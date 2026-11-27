@@ -145,9 +145,13 @@ body.is-left-sidedock-collapsed .mod-left-split {
   margin-inline: auto;
 }
 
-/* Simulate Obsidian's real CM6 direct-child margin lock and embed containment */
+/* Simulate Obsidian's real CM6 direct-child margin lock and paint containment */
 .markdown-source-view.mod-cm6 .cm-content > * {
   margin: 0 !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > [contenteditable="false"] {
+  contain: paint !important;
 }
 
 .cm-embed-block {
