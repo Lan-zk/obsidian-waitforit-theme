@@ -2,6 +2,14 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [0.4.0] — 2026-11-27「安静的界面」
+
+### Added
+- Implemented Bare Chrome workspace fading (`30%` light / `38%` dark idle whisper while keeping active tabs & files `>= 78%` legible), hover + keyboard `:focus-within` full restoration, Focus Mode (`body.wf-focus-mode`), window drag region safety, translucent fallback, and stacked tabs (`src/20-workspace/_bare-chrome.scss`).
+- Implemented inline SVG shepherd's crook cursors (hotspot `23 3` + `body.wf-system-cursor`) with strict `.cm-content` I-beam and splitter resize boundaries, zero-radius `:focus-visible` rings, `prefers-reduced-motion: reduce`, and `forced-colors: active` guards (`src/10-surfaces/_cursor-and-motion.scss`).
+- Implemented monochrome/Mineral Ink Graph View, Canvas toolbar, Backlinks/Outline polish, built-in PDF viewer isolation (`src/50-plugins/_core-views-and-pdf.scss`), and unboxed top-`1px`-hairline flat cards & Booktabs tables for Obsidian Bases and Dataview (`src/50-plugins/_bases-dataview.scss`).
+- Implemented `@media print` A4 Tufte two-column handout (`D-3-A`, left `63%` prose + right `31%` marginalia + `156%` fullwidth tables, plus `body.wf-print-single` opt-in) and `.is-mobile` / `.is-phone` safe-area & `>= 44px` tap-target ergonomics (`src/60-utilities/_print-and-mobile.scss`).
+
 ## [0.3.0] — 2026-11-27「内容块」
 
 ### Added

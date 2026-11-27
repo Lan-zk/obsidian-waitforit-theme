@@ -11,7 +11,7 @@ export default {
       {
         severity: "warning",
         browsers: ["electron >= 43"],
-        ignore: ["css-nesting", "css-cascade-layers", "text-decoration"],
+        ignore: ["css-nesting", "css-cascade-layers", "text-decoration", "multicolumn"],
       },
     ],
 

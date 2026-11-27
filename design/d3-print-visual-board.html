@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>D-3 视觉决策板 — 0.4.0 导出 PDF (@media print) A4 纸页版式 (ELI5)</title>
+<link rel="stylesheet" href="../theme.css" />
+<style>
+  :root {
+    --page-bg: #ebe8e1;
+    --a4-paper: #ffffff;
+    --ink: #2b2a28;
+    --muted: rgb(35 34 31 / 0.62);
+    --hairline: rgb(35 34 31 / 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 26px 34px 40px;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: "Gill Sans", -apple-system, "PingFang SC", sans-serif;
+    line-height: 1.5;
+    font-synthesis-style: none;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    margin: 0;
+    font-family: "ET Book", "Songti SC", serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+  }
+  .header .sub { font-size: 0.85rem; color: var(--muted); }
+  .why {
+    background: #faf9f6;
+    border: 1px solid var(--hairline);
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .col-head {
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    padding: 1px 7px;
+    margin-right: 6px;
+    font-size: 0.74rem;
+  }
+  .badge-alt {
+    display: inline-block;
+    border: 1px solid var(--hairline);
+    background: #faf9f6;
+    color: var(--muted);
+    padding: 0 7px;
+    margin-right: 6px;
+    font-size: 0.74rem;
+  }
+  /* Simulated A4 Sheet (210 : 297 aspect ratio preview) */
+  .a4 {
+    background: var(--a4-paper);
+    border: 1px solid rgb(35 34 31 / 0.22);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.06);
+    padding: 40px 44px;
+    min-height: 540px;
+    font-family: "ET Book", "Songti SC", serif;
+    color: var(--ink);
+  }
+  .a4 h2 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+  .a4 h3 {
+    margin: 16px 0 6px;
+    font-family: "ET Book", "Kaiti SC", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+  }
+  .a4 p {
+    margin: 0 0 10px;
+    font-size: 0.84rem;
+    line-height: 1.68;
+  }
+  /* Option A: Tufte Two-Column Handout on A4 */
+  .a4-tufte .body-track {
+    width: 63%;
+  }
+  .a4-tufte .margin-float {
+    float: right;
+    clear: right;
+    width: 48%;
+    margin-right: -56%;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    font-family: "ET Book", "Kaiti SC", serif;
+    font-size: 0.73rem;
+    line-height: 1.52;
+    color: var(--muted);
+  }
+  .a4-tufte .wide-rule {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: "Gill Sans", "PingFang SC", sans-serif;
+    font-size: 0.74rem;
+  }
+  .a4-tufte .wide-rule th { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--muted); padding: 4px 6px; text-align: left; }
+  .a4-tufte .wide-rule td { border-bottom: 1.5px solid var(--ink); padding: 4px 6px; }
+
+  /* Option B: Symmetric Single-Column Manuscript on A4 */
+  .a4-single .inner {
+    max-width: 84%;
+    margin: 0 auto;
+  }
+  .a4-single .inline-margin {
+    margin: 6px 0 12px;
+    padding-left: 10px;
+    border-left: 1px solid var(--hairline);
+    font-family: "ET Book", "Kaiti SC", serif;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .a4-single .wide-rule {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: "Gill Sans", "PingFang SC", sans-serif;
+    font-size: 0.74rem;
+  }
+  .a4-single .wide-rule th { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--muted); padding: 4px 6px; text-align: left; }
+  .a4-single .wide-rule td { border-bottom: 1.5px solid var(--ink); padding: 4px 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>D-3 视觉决策板 · 0.4.0「导出为 PDF」A4 纸页版式</h1>
+    <div class="sub">仅作用于 @media print（导出 PDF / 打印），不影响屏幕端永远居中的阅读体验</div>
+  </div>
+
+  <div class="why">
+    <strong>为什么打印需要单独决定？</strong> 屏幕足够宽（≥ 68rem）时，正文可以同时保持 100% 居中又在右侧留出边注道；但<strong>纵向 A4 纸（210mm 宽）</strong>扣除页边距后较窄，装不下“居中宽正文 + 双侧对称大留白”。因此导出 PDF 时需要在下面两种经典印本版式中选一个默认行为：
+  </div>
+
+  <div class="grid">
+    <!-- Option A -->
+    <div>
+      <div class="col-head">
+        <span class="badge">A · 推荐</span><strong>Tufte 双栏眉批印本（左 63% 主文 + 右 31% 边注栏）</strong><br/>
+        印出来的 PDF 就像真正的 Tufte 讲义 / 古籍批注本，边注与段落左右对照；宽表横跨全页。
+      </div>
+      <div class="a4 a4-tufte">
+        <h2>书页与边注 · Printed Handout</h2>
+        <div class="body-track">
+          <span class="margin-float"><strong>边注 01</strong>：导出 A4 PDF 时，<code>[!margin]</code> 与编号边注就地印在对应段落右侧，无需翻到文末找尾注。</span>
+          <p>在纸质学术讲义与批注本传统中，外侧宽阔的书眉并非浪费纸张，而是供出处、旁证与眉批与正文并排呼吸的场所。</p>
+          <h3>一、跨栏三线表与阅读节奏</h3>
+          <span class="margin-float"><strong>边注 02</strong>：多条边注依靠 <code>clear: right</code> 顺延排列，分页时添加 <code>break-inside: avoid</code> 防截断。</span>
+          <p>当遇到宽幅学术表格或全景插图时，图表可直接横跨主文栏与右侧边注栏，充分利用整张 A4 纸的横向宽度：</p>
+        </div>
+        <table class="wide-rule">
+          <thead><tr><th>A4 版式特征</th><th>主文列</th><th>边注位置</th><th>宽表跨度</th></tr></thead>
+          <tbody><tr><td>A · 双栏眉批印本</td><td>左侧 63%</td><td>右侧 31% 就地对齐</td><td>100% 横跨双栏</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Option B -->
+    <div>
+      <div class="col-head">
+        <span class="badge-alt">B · 备选</span><strong>对称居中单列书稿（正文居中 + 边注缩进穿插行间）</strong><br/>
+        与你偏好的屏幕居中感一脉相承，四周边距完全对称；边注收归段落下方作楷书小字批注。
+      </div>
+      <div class="a4 a4-single">
+        <div class="inner">
+          <h2>书页与边注 · Centered Manuscript</h2>
+          <p>如果你导出的大多数笔记并没有密集边注，或者希望打印出的 A4 纸像传统现代书稿、学位论文一样严格左右对称，单列居中会更加端正稳重。</p>
+          <div class="inline-margin"><strong>边注 01</strong>：导出 A4 PDF 时，<code>[!margin]</code> 自动收归对应段落下方，以左侧 1px 细线 + 楷书小字呈现，不占用右侧页宽。</div>
+          <h3>一、对称单栏三线表与阅读节奏</h3>
+          <p>正文每行字数更宽裕，整张 A4 纸保持单一视觉中轴线，不会因为某页没有边注而在右侧留出大片空白：</p>
+          <div class="inline-margin"><strong>边注 02</strong>：即使整篇笔记一条边注都没有，版心也天然居中对称，不会显得靠左偏置。</div>
+          <table class="wide-rule">
+            <thead><tr><th>A4 版式特征</th><th>主文列</th><th>边注位置</th><th>无边注页面观感</th></tr></thead>
+            <tbody><tr><td>B · 对称居中书稿</td><td>居中 84%</td><td>段下楷书细线缩进</td><td>始终严格对称居中</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

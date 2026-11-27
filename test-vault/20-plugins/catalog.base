@@ -1,0 +1,15 @@
+views:
+  - type: cards
+    name: Specimen Cards
+    order:
+      - file.name
+      - author
+      - edition
+      - status
+  - type: table
+    name: Specimen Ledger
+    order:
+      - file.name
+      - author
+      - edition
+      - status

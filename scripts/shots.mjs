@@ -16,6 +16,7 @@ const MATRIX = [
   { name: "probe-margin-1440", url: PROBE_URL, width: 1440, height: 760 },
   { name: "probe-margin-800", url: PROBE_URL, width: 800, height: 760 },
   { name: "blocks-light-1440", url: BLOCKS_URL, width: 1440, height: 980 },
+  { name: "mobile-phone-390", url: PROBE_URL, width: 390, height: 844, mobileClass: true },
 ];
 
 await withChrome(async ({ openPage }) => {
@@ -25,6 +26,11 @@ await withChrome(async ({ openPage }) => {
       height: item.height,
       deviceScaleFactor: 2,
     });
+    if (item.mobileClass) {
+      await page.evaluate(() => {
+        document.body.classList.add("is-mobile", "is-phone");
+      });
+    }
     const outPath = path.join(OUT_DIR, `${item.name}.png`);
     await page.screenshot(outPath);
     await page.close();

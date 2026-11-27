@@ -1,5 +1,5 @@
 /*!
- * Waitforit v0.3.0
+ * Waitforit v0.4.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -301,6 +301,10 @@ body {
   counter-reset: wf-sidenote;
 }
 
+.markdown-source-view.mod-cm6 .cm-content {
+  cursor: text;
+}
+
 /* Centered Main Column only when Readable Line Length is active */
 .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
@@ -325,6 +329,7 @@ body {
   line-height: var(--line-height-normal);
   text-autospace: normal;
   text-spacing-trim: space-first;
+  cursor: auto;
 }
 
 body.wf-no-autospace .markdown-rendered,
@@ -1418,4 +1423,140 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     width: 100%;
     inset-inline-start: 0;
   }
+}
+/*
+ * 60-utilities/_print-and-mobile.scss
+ * D-3 `@media print` A4 Tufte Two-Column Handout (`body.wf-print-single` opt-in single-column)
+ * and `.is-mobile` / `.is-phone` safe-area & touch ergonomics (`T4-09`, `T4-12`).
+ */
+/* 1. Print / Export to PDF (`@media print` & Obsidian `.print` wrapper) */
+@media print {
+  body,
+  .print .markdown-preview-view {
+    --wf-paper: #ffffff;
+    --wf-ink: #1f1e1c;
+    --text-normal: #1f1e1c;
+    --text-muted: rgb(31 30 28 / 0.66);
+    --background-primary: #ffffff;
+    --background-modifier-border: rgb(31 30 28 / 0.22);
+    background: #ffffff;
+    color: #1f1e1c;
+    font-size: 10.5pt;
+  }
+  body::before,
+  body::after,
+  .workspace-leaf-content[data-type=markdown]::before,
+  .workspace-ribbon,
+  .workspace-tab-header-container,
+  .view-header,
+  .status-bar,
+  .mod-left-split,
+  .mod-right-split {
+    display: none;
+  }
+  /* Pagination guards */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  pre,
+  blockquote,
+  table,
+  img,
+  .callout {
+    break-inside: avoid;
+  }
+  /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
+    width: 63%;
+    max-width: none;
+    margin-inline: 0 auto;
+  }
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow print RV wrapper */
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer > div:has(> .callout[data-callout=margin]) {
+    display: inline;
+  }
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .callout[data-callout=margin],
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) :is(.sidenote, .marginnote) {
+    display: block;
+    float: right;
+    clear: right;
+    width: 48%;
+    margin-inline: 0 -56%;
+    margin-block: 0.1rem 0.75rem;
+    padding: 0;
+    border: 0;
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .callout[data-callout=margin].is-collapsible:not(.is-collapsed) > .callout-title,
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle:not(.sidenote-number) {
+    display: none;
+  }
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle.sidenote-number {
+    font-size: 0;
+  }
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .sidenote::before {
+    content: counter(wf-sidenote) ". ";
+  }
+  /* Fullwidth blocks span across both prose and right margin columns on A4 (`63% * 1.56 = 98.3%`) */
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view):is(.table-wide, .fullwidth, .wide) .el-table,
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) :is(.callout[data-callout-metadata~=wide], .callout[data-callout-metadata~=full], .image-embed[src*="#full"], .image-embed[alt*=wide]) {
+    clear: both;
+    width: 156%;
+    max-width: none;
+    inset-inline-start: 0;
+  }
+  .workspace {
+    background: #ffffff;
+  }
+  /* Nested embeds & cards stay inline even when printed */
+  body :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout.callout[data-callout=margin], .sidenote.sidenote, .marginnote.marginnote) {
+    float: none;
+    clear: none;
+    width: 100%;
+    margin-inline: 0;
+    padding: 0.1rem 0 0.1rem 0.85rem;
+    border-inline-start: 1px solid var(--background-modifier-border);
+  }
+  /* D-3 Opt-in (B): Symmetric Centered Single-Column Manuscript (`body.wf-print-single`) */
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
+    width: 84%;
+    max-width: none;
+    margin-inline: auto;
+  }
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .callout[data-callout=margin] {
+    float: none;
+    width: 100%;
+    margin-inline: 0;
+    padding: 0.1rem 0 0.1rem 0.85rem;
+    border-inline-start: 1px solid var(--background-modifier-border);
+  }
+}
+/* 2. Mobile Ergonomics & Safe-Area Insets (`.is-mobile`, `.is-phone`, `T4-12`) */
+body.is-mobile {
+  --wf-chrome-idle-opacity: 0.92;
+  --wf-chrome-active-opacity: 1;
+}
+
+body.is-mobile .workspace-leaf-content[data-type] > .view-content {
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-mobile :is(.view-header, .mobile-navbar) {
+  background-color: var(--background-primary);
+  border-color: var(--background-modifier-border);
+}
+
+body.is-phone .mobile-navbar-action,
+body.is-mobile .clickable-icon {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+body.is-mobile :is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin].is-collapsible > .callout-title {
+  min-height: 44px;
+  padding-block: 0.45rem;
 }

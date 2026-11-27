@@ -1,0 +1,145 @@
+/*
+ * 20-workspace/_bare-chrome.scss
+ * Bare Chrome: idle chrome recedes to soft ink echo (30% light / 38% dark) while
+ * active tabs & files remain >= 72% legible; restores to 100% on hover OR keyboard focus.
+ * Includes Focus Mode (`body.wf-focus-mode`), window drag safety, and stacked tabs.
+ */
+.theme-light {
+  --wf-chrome-idle-opacity: 0.30;
+  --wf-chrome-active-opacity: 0.78;
+}
+
+.theme-dark {
+  --wf-chrome-idle-opacity: 0.38;
+  --wf-chrome-active-opacity: 0.80;
+}
+
+body.wf-chrome-solid {
+  --wf-chrome-idle-opacity: 1;
+  --wf-chrome-active-opacity: 1;
+}
+
+body {
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --titlebar-border-width: 0px;
+  --tab-container-background: transparent;
+  --tab-background-active: transparent;
+  --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --tab-curve: 0px;
+  --tab-stacked-shadow: none;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --status-bar-background: var(--background-primary);
+  --status-bar-border-color: var(--background-modifier-border);
+  --divider-color: var(--background-modifier-border);
+  --divider-width: 1px;
+}
+
+/* Continuous Sheet: remove heavy chrome fills while keeping hairline dividers subtle */
+.workspace-tab-header-container {
+  background-color: transparent;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Window frame drag safety (macOS traffic lights + Windows frameless buttons + popouts) */
+.titlebar,
+.is-hidden-frameless:not(.is-fullscreen) .workspace-tab-header-container {
+  -webkit-app-region: drag;
+}
+
+.titlebar-button-container,
+.titlebar-button,
+.workspace-tab-header,
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list,
+.sidebar-toggle-button,
+.clickable-icon {
+  -webkit-app-region: no-drag;
+}
+
+.workspace-ribbon.mod-left {
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+/* Translucent Window Fallback (`is-translucent`): protect note legibility */
+body.is-translucent .workspace-leaf-content[data-type="markdown"] {
+  background-color: color-mix(in oklch, var(--wf-paper) 92%, transparent);
+}
+
+/* 1. Bare Chrome Idle Whisper + Hover & Keyboard Focus-Within Recovery (`T4-01`, `T4-02`) */
+.workspace-ribbon,
+.workspace-leaf-content[data-type] > .view-header,
+.status-bar {
+  opacity: var(--wf-chrome-idle-opacity);
+  transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
+}
+
+:is(.workspace-ribbon, .workspace-leaf-content[data-type] > .view-header, .status-bar):is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+/* Tab bar: inactive tabs fade to idle; active tab stays >= 78% so current note is always clear */
+.workspace-tab-header:not(.is-active),
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list,
+.sidebar-toggle-button {
+  opacity: var(--wf-chrome-idle-opacity);
+  transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
+}
+
+.workspace-tab-header.is-active {
+  opacity: var(--wf-chrome-active-opacity);
+  transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-normal);
+  text-decoration: underline 1px var(--text-muted);
+  text-underline-offset: 5px;
+}
+
+:is(.workspace-tab-header-container, .titlebar):is(:hover, :focus-within) :is(.workspace-tab-header, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button) {
+  opacity: 1;
+}
+
+/* Stacked Tabs (`T4-05`): clean paper spines without drop shadows */
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header {
+  border-inline-end: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+}
+
+/* Left & Right Sidebars: dim inactive rows while keeping `.is-active` row >= 78% legible */
+:is(.mod-left-split, .mod-right-split) :is(.nav-header, .tree-item-self:not(.is-active)) {
+  opacity: var(--wf-chrome-idle-opacity);
+  transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
+}
+
+:is(.mod-left-split, .mod-right-split) .tree-item-self.is-active {
+  opacity: var(--wf-chrome-active-opacity);
+  background-color: transparent;
+  color: var(--text-normal);
+  font-weight: 500;
+  transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
+}
+
+:is(.mod-left-split, .mod-right-split):is(:hover, :focus-within) :is(.nav-header, .tree-item-self) {
+  opacity: 1;
+}
+
+/* 2. Focus Mode (`body.wf-focus-mode`, `T4-03`): pure Sheet & Prose, top bar reveals on hover */
+body.wf-focus-mode :is(.workspace-ribbon, .mod-left-split, .mod-right-split, .status-bar, .view-header) {
+  display: none;
+}
+
+body.wf-focus-mode.wf-focus-mode .workspace-tab-header-container {
+  border-bottom-color: transparent;
+  opacity: 0;
+  transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
+}
+
+body.wf-focus-mode.wf-focus-mode .workspace-tab-header-container:is(:hover, :focus-within) {
+  border-bottom-color: var(--background-modifier-border);
+  opacity: 1;
+}

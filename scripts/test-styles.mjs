@@ -521,5 +521,103 @@ await withChrome(async ({ openPage }) => {
   assert.ok(Math.abs(blocks.hrLeft - (blocks.vw - blocks.hrRight)) <= 2, "D-2d short rule must be centered");
 
   console.log("[test:0.3.0] Epigraph, Callouts, Duo-Ink Code, Booktabs, Ledger, Tags, Checkboxes & HR OK");
+
+  // 5. 0.4.0 Quiet Interface: Bare Chrome, Focus Mode, Shepherd Cursor Safety, Reduced Motion, Print A4 Two-Column & Mobile
+  const chromePage = await openPage(SPECIMEN_URL, { width: 1440, height: 960 });
+  const quiet = await chromePage.evaluate(() => {
+    const activeTab = document.querySelector(".workspace-tab-header.is-active");
+    const inactiveTab = document.querySelector(".workspace-tab-header:not(.is-active)");
+    const activeTree = document.querySelector(".tree-item-self.is-active");
+    const inactiveTree = document.querySelector(".tree-item-self:not(.is-active)");
+    const tabContainer = document.querySelector(".workspace-tab-header-container");
+
+    const idleActiveTabOpacity = parseFloat(getComputedStyle(activeTab).opacity);
+    const idleInactiveTabOpacity = parseFloat(getComputedStyle(inactiveTab).opacity);
+    const idleActiveTreeOpacity = parseFloat(getComputedStyle(activeTree).opacity);
+    const idleInactiveTreeOpacity = parseFloat(getComputedStyle(inactiveTree).opacity);
+    const bodyCursor = getComputedStyle(document.body).cursor;
+    const renderedCursor = getComputedStyle(document.querySelector(".markdown-rendered")).cursor;
+    const appRegionTab = getComputedStyle(activeTab).getPropertyValue("-webkit-app-region").trim();
+
+    document.body.classList.add("wf-focus-mode");
+    tabContainer.getAnimations().forEach((a) => a.finish());
+    const focusSidebarDisplay = getComputedStyle(document.querySelector(".mod-left-split")).display;
+    const focusTabBarOpacity = parseFloat(getComputedStyle(tabContainer).opacity);
+    document.body.classList.remove("wf-focus-mode");
+
+    document.body.classList.add("wf-system-cursor");
+    const systemCursor = getComputedStyle(document.body).cursor;
+    document.body.classList.remove("wf-system-cursor");
+
+    return {
+      idleActiveTabOpacity,
+      idleInactiveTabOpacity,
+      idleActiveTreeOpacity,
+      idleInactiveTreeOpacity,
+      bodyCursor,
+      renderedCursor,
+      appRegionTab,
+      focusSidebarDisplay,
+      focusTabBarOpacity,
+      systemCursor,
+    };
+  });
+
+  // Reduced motion check via CDP Emulation
+  await chromePage.setEmulatedMedia({
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  const reducedMotionChromeVar = await chromePage.evaluate(() =>
+    getComputedStyle(document.body).getPropertyValue("--wf-motion-chrome").trim()
+  );
+  await chromePage.close();
+
+  assert.ok(Math.abs(quiet.idleInactiveTabOpacity - 0.3) <= 0.02, "Light Bare Chrome inactive tab must be ~0.30");
+  assert.ok(quiet.idleActiveTabOpacity >= 0.72, "Bare Chrome active tab must stay >= 0.72 legible");
+  assert.ok(Math.abs(quiet.idleInactiveTreeOpacity - 0.3) <= 0.02, "Light Bare Chrome inactive tree item must be ~0.30");
+  assert.ok(quiet.idleActiveTreeOpacity >= 0.72, "Bare Chrome active tree item must stay >= 0.72 legible");
+  assert.ok(quiet.bodyCursor.includes("data:image/svg+xml"), "Desktop body must use inline SVG shepherd crook cursor");
+  assert.equal(quiet.renderedCursor, "auto", "Reading View prose must preserve native auto/text cursor");
+  assert.equal(quiet.appRegionTab, "no-drag", "Interactive tabs must preserve -webkit-app-region: no-drag");
+  assert.equal(quiet.focusSidebarDisplay, "none", "Focus Mode must hide sidebars");
+  assert.equal(quiet.focusTabBarOpacity, 0, "Focus Mode must fade top tab bar to 0 when idle");
+  assert.equal(quiet.systemCursor, "default", "body.wf-system-cursor must restore system cursor");
+  assert.equal(reducedMotionChromeVar, "0ms", "prefers-reduced-motion must zero --wf-motion-chrome");
+
+  // Print `@media print` D-3 A4 Two-Column Handout + Real PDF Export
+  const printPage = await openPage(MARGIN_URL, { width: 900, height: 1100 });
+  const lpEditorCursor = await printPage.evaluate(() =>
+    getComputedStyle(document.getElementById("lp-cm-content")).cursor
+  );
+  assert.equal(lpEditorCursor, "text", "Live Preview .cm-content must strictly preserve text I-beam cursor");
+
+  await printPage.setEmulatedMedia({ media: "print" });
+  const printMetrics = await printPage.evaluate(() => {
+    const sizer = document.getElementById("rv-sizer").getBoundingClientRect();
+    const p1 = document.getElementById("main-p1").getBoundingClientRect();
+    const m1 = document.getElementById("margin-1").getBoundingClientRect();
+    const wideTable = document.getElementById("rv-wide-table").getBoundingClientRect();
+
+    document.body.classList.add("wf-print-single");
+    const singleM1Float = getComputedStyle(document.getElementById("margin-1")).cssFloat;
+    document.body.classList.remove("wf-print-single");
+
+    return {
+      sizerWidth: sizer.width,
+      p1Right: p1.right,
+      m1Left: m1.left,
+      wideTableWidth: wideTable.width,
+      singleM1Float,
+    };
+  });
+  const pdfBuf = await printPage.printToPDF(path.join(ROOT, "harness", "output", "print-a4-handout.pdf"));
+  await printPage.close();
+
+  assert.ok(printMetrics.m1Left > printMetrics.p1Right + 10, "D-3 @media print must place marginalia in right column");
+  assert.ok(printMetrics.wideTableWidth > printMetrics.sizerWidth * 1.4, "D-3 @media print wide table must span both columns");
+  assert.equal(printMetrics.singleM1Float, "none", "body.wf-print-single must switch PDF layout to single-column");
+  assert.ok(pdfBuf.subarray(0, 5).toString("utf8") === "%PDF-" && pdfBuf.length > 5000, "Headless Chrome PDF export must succeed");
+
+  console.log("[test:0.4.0] Bare Chrome, Focus Mode, Shepherd Cursor, Reduced Motion & A4 Two-Column PDF Print OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

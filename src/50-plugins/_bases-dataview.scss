@@ -1,0 +1,64 @@
+/*
+ * 50-plugins/_bases-dataview.scss
+ * Unboxed top-hairline flat cards and Booktabs tables for Obsidian Bases (core)
+ * and Dataview (community Tier-1) (`T4-10`).
+ */
+body {
+  --bases-header-border-width: 0px;
+  --bases-table-header-color: var(--text-muted);
+  --bases-table-header-background: transparent;
+  --bases-table-group-background: transparent;
+  --bases-table-summary-background: transparent;
+  --bases-table-border-color: var(--background-modifier-border);
+  --bases-cards-background: transparent;
+  --bases-cards-container-background: transparent;
+  --bases-cards-cover-background: var(--background-primary-alt);
+}
+
+/* 1. Obsidian Bases — Flat Top-Hairline Cards & Clean Table View */
+.bases-view {
+  border-radius: 0;
+}
+
+.bases-tbody {
+  background-color: transparent;
+}
+
+.bases-cards-item {
+  padding: 0.7rem 0.15rem;
+  border: 0;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.bases-cards-label {
+  font-family: var(--wf-font-ui);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* 2. Dataview — Booktabs Tables & Quiet Task/List Blocks */
+.block-language-dataview .table-view-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--wf-font-ui);
+  font-size: 0.92rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.block-language-dataview .table-view-table :is(th, td) {
+  padding: 0.45rem 0.75rem;
+  border: 0;
+}
+
+.block-language-dataview .table-view-table > thead > tr:first-child > th {
+  border-top: 1.5px solid var(--text-normal);
+  border-bottom: 1px solid var(--text-muted);
+  font-weight: 600;
+}
+
+.block-language-dataview .table-view-table > tbody > tr:last-child > td {
+  border-bottom: 1.5px solid var(--text-normal);
+}

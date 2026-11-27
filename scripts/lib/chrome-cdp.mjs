@@ -114,6 +114,22 @@ export async function withChrome(fn) {
         }
         return res.result.value;
       },
+      async setEmulatedMedia({ media = "", features = [] } = {}) {
+        await send("Emulation.setEmulatedMedia", { media, features }, sessionId);
+      },
+      async printToPDF(outPath) {
+        const { data } = await send(
+          "Page.printToPDF",
+          { printBackground: true, paperWidth: 8.27, paperHeight: 11.69, marginTop: 0.6, marginBottom: 0.6, marginLeft: 0.65, marginRight: 0.65 },
+          sessionId
+        );
+        const buf = Buffer.from(data, "base64");
+        if (outPath) {
+          fs.mkdirSync(path.dirname(outPath), { recursive: true });
+          fs.writeFileSync(outPath, buf);
+        }
+        return buf;
+      },
       async screenshot(outPath) {
         const { data } = await send(
           "Page.captureScreenshot",
