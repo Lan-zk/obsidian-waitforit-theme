@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="day">
+<head>
+<meta charset="UTF-8" />
+<title>D-2 视觉决策板 — 0.3.0 内容块四项细节取舍 (ELI5)</title>
+<link rel="stylesheet" href="../theme.css" />
+<style>
+  :root {
+    --paper: #faf9f6;
+    --ink: #353431;
+    --muted: rgb(25 24 22 / 0.60);
+    --faint: rgb(25 24 22 / 0.30);
+    --hairline: rgb(39 37 34 / 0.16);
+    --card-bg: #faf9f6;
+    --page-bg: #efede7;
+    --badge-bg: #353431;
+    --badge-fg: #faf9f6;
+    --m-red: oklch(0.52 0.075 28);
+    --m-ochre: oklch(0.58 0.070 58);
+    --m-green: oklch(0.50 0.062 155);
+    --m-blue: oklch(0.49 0.058 245);
+    --m-purple: oklch(0.51 0.058 300);
+  }
+  html[data-mode="night"] {
+    --paper: #262523;
+    --ink: rgb(238 236 231 / 0.86);
+    --muted: rgb(238 236 231 / 0.58);
+    --faint: rgb(238 236 231 / 0.26);
+    --hairline: rgb(244 242 238 / 0.15);
+    --card-bg: #262523;
+    --page-bg: #1b1a18;
+    --badge-bg: #eeece7;
+    --badge-fg: #262523;
+    --m-red: oklch(0.72 0.072 28);
+    --m-ochre: oklch(0.74 0.068 58);
+    --m-green: oklch(0.73 0.058 155);
+    --m-blue: oklch(0.72 0.055 245);
+    --m-purple: oklch(0.73 0.055 300);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 32px 40px;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: "Gill Sans", -apple-system, "PingFang SC", sans-serif;
+    line-height: 1.5;
+    font-synthesis-style: none;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    margin: 0;
+    font-family: "ET Book", "Songti SC", serif;
+    font-size: 1.65rem;
+    font-weight: 400;
+  }
+  .header .sub { font-size: 0.86rem; color: var(--muted); }
+  .section { margin-bottom: 18px; }
+  .sec-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .sec-title span { font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+    padding: 14px 18px;
+  }
+  .card-head {
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--muted);
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 6px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    padding: 1px 6px;
+    margin-right: 6px;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+  }
+  .badge-alt {
+    display: inline-block;
+    border: 1px solid var(--hairline);
+    color: var(--muted);
+    padding: 0 6px;
+    margin-right: 6px;
+    font-size: 0.72rem;
+  }
+  .prose {
+    font-family: "ET Book", "Songti SC", serif;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  /* D-2a Code Syntax */
+  .codebox {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 10px 4px;
+    font-family: "Commit Mono", Menlo, monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    white-space: pre;
+  }
+  .duo .kw { font-weight: 700; color: var(--ink); }
+  .duo .fn { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+  .duo .str { color: var(--muted); }
+  .duo .cmt { color: var(--muted); font-style: italic; }
+
+  .mineral .kw { color: var(--m-purple); font-weight: 600; }
+  .mineral .fn { color: var(--m-blue); }
+  .mineral .str { color: var(--m-green); }
+  .mineral .num { color: var(--m-ochre); }
+  .mineral .cmt { color: var(--muted); font-style: italic; }
+
+  /* D-2b Tags */
+  .tag-a {
+    font-family: "Gill Sans", -apple-system, "PingFang SC", sans-serif;
+    font-size: 0.82em;
+    color: var(--ink);
+    margin-inline: 0.15em;
+  }
+  .tag-a i { font-style: normal; color: var(--faint); margin-right: 1px; }
+  .tag-b {
+    display: inline-block;
+    font-family: "Gill Sans", -apple-system, "PingFang SC", sans-serif;
+    font-size: 0.76em;
+    line-height: 1.3;
+    padding: 1px 6px;
+    border: 1px solid var(--hairline);
+    color: var(--muted);
+    margin-inline: 0.15em;
+  }
+
+  /* D-2c Checkboxes */
+  .tasks { list-style: none; padding: 0; margin: 0; font-family: "ET Book", "Songti SC", serif; font-size: 0.92rem; }
+  .tasks li { display: flex; align-items: baseline; gap: 9px; margin: 4px 0; }
+  .cb {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 13px; height: 13px; border: 1px solid var(--muted);
+    font-family: "Gill Sans", sans-serif; font-size: 10px; line-height: 1;
+    flex-shrink: 0; position: relative; top: 1px;
+  }
+  .cb-half { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); }
+  .cb-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .done-clean { color: var(--muted); }
+  .done-strike { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+
+  /* D-2d Lists & HR */
+  .list-demo { margin: 0; padding-left: 18px; font-family: "ET Book", "Songti SC", serif; font-size: 0.9rem; line-height: 1.55; }
+  .list-demo ul { margin: 2px 0 4px; padding-left: 18px; }
+  .list-b ul { border-left: 1px solid var(--hairline); }
+  .hr-short { border: 0; border-top: 1px solid var(--hairline); width: 26%; margin: 12px auto 4px; }
+  .hr-asterism { border: 0; text-align: center; margin: 10px 0 2px; color: var(--ink); font-family: "ET Book", serif; letter-spacing: 0.55em; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>D-2 视觉决策板 · 0.3.0「内容块」四项默认样式</h1>
+    <div class="sub">Waitforit Paper &amp; Ink — 未选方案仍保留在 1.0.0 Style Settings 开关中</div>
+  </div>
+
+  <!-- D-2a -->
+  <div class="section">
+    <p class="sec-title">D-2a · 代码块语法着色<span>代码块已确定为无底色 + 上下 1px 发丝线（Commit Mono），区别在于词法颜色：</span></p>
+    <div class="pair">
+      <div class="card">
+        <div class="card-head"><span class="badge">A · 推荐</span><strong>素墨雕版（Duo-Ink）</strong> — 零彩色，靠粗细 / 浓淡 / 斜体区分，像古籍木刻插页</div>
+        <div class="codebox duo"><span class="cmt">// 按叶子面板宽度决定边注外挂</span>
+<span class="kw">export function</span> <span class="fn">placeMarginalia</span>(leafWidth) {
+  <span class="kw">if</span> (leafWidth &gt;= <span class="str">68.01</span>) <span class="kw">return</span> <span class="str">"margin-track"</span>;
+  <span class="kw">return</span> <span class="str">"inline-drawer"</span>;
+}</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="badge-alt">B · 备选</span><strong>矿物淡彩（Mineral Ink）</strong> — 低色度赭 / 青黛 / 松绿（c ≤ 0.08），一眼扫清角色</div>
+        <div class="codebox mineral"><span class="cmt">// 按叶子面板宽度决定边注外挂</span>
+<span class="kw">export function</span> <span class="fn">placeMarginalia</span>(leafWidth) {
+  <span class="kw">if</span> (leafWidth &gt;= <span class="num">68.01</span>) <span class="kw">return</span> <span class="str">"margin-track"</span>;
+  <span class="kw">return</span> <span class="str">"inline-drawer"</span>;
+}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D-2b -->
+  <div class="section">
+    <p class="sec-title">D-2b · 行内标签 <code>#tag</code><span>告别彩色圆药丸，选择无框书眉小字还是极细方印章：</span></p>
+    <div class="pair">
+      <div class="card">
+        <div class="card-head"><span class="badge">A · 推荐</span><strong>书眉无框小字</strong> — 无边框无底色，<code>#</code> 淡墨弱化，融入段落气口</div>
+        <div class="prose">在讨论版式史时，常把 <span class="tag-a"><i>#</i>typography</span> 与 <span class="tag-a"><i>#</i>tufte/边注</span> 直接写在句中而不打断视线。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="badge-alt">B · 备选</span><strong>发丝方印章</strong> — <code>0px</code> 直角 + <code>1px</code> 细线框，边界更明确</div>
+        <div class="prose">在讨论版式史时，常把 <span class="tag-b">#typography</span> 与 <span class="tag-b">#tufte/边注</span> 直接写在句中作为分类戳记。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D-2c -->
+  <div class="section">
+    <p class="sec-title">D-2c · 复选框与完成态<code>[x]</code><span>核心分歧：已完成的条目要不要整行划掉（删除线）？</span></p>
+    <div class="pair">
+      <div class="card">
+        <div class="card-head"><span class="badge">A · 推荐</span><strong>纸上笔迹（完成不划线）</strong> — 细勾 + 淡墨字，保留已完成笔记的可读性（仅取消 <code>[-]</code> 划线）</div>
+        <ul class="tasks">
+          <li><span class="cb"></span><span><code>[ ]</code> 待校勘的章节引文</span></li>
+          <li><span class="cb cb-half"></span><span><code>[/]</code> 正在补写右侧眉批（半填墨）</span></li>
+          <li><span class="cb">✓</span><span class="done-clean"><code>[x]</code> 已核对 ET Book 许可证与字重（清晰可读）</span></li>
+          <li><span class="cb">−</span><span class="done-strike"><code>[-]</code> 已放弃的旧双栏偏移方案</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="badge-alt">B · 备选</span><strong>传统实心划销（完成加删除线）</strong> — 实心墨块反白勾 + 整行删除线，一眼划清待办</div>
+        <ul class="tasks">
+          <li><span class="cb"></span><span><code>[ ]</code> 待校勘的章节引文</span></li>
+          <li><span class="cb cb-half"></span><span><code>[/]</code> 正在补写右侧眉批（半填墨）</span></li>
+          <li><span class="cb cb-solid">✓</span><span class="done-strike"><code>[x]</code> 已核对 ET Book 许可证与字重（整行划销）</span></li>
+          <li><span class="cb">−</span><span class="done-strike"><code>[-]</code> 已放弃的旧双栏偏移方案</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- D-2d -->
+  <div class="section" style="margin-bottom:0;">
+    <p class="sec-title">D-2d · 多级列表引导线 &amp; 分隔线 <code>---</code><span>平时要不要常驻竖线？章节分隔用极简短线还是古典三点？</span></p>
+    <div class="pair">
+      <div class="card">
+        <div class="card-head"><span class="badge">A · 推荐</span><strong>悬停才显引导线 + 居中短横线</strong> — 平时靠留白对齐最干净；<code>---</code> 为 26% 居中细线</div>
+        <ul class="list-demo">
+          <li>第一层论点：纸面不画多余格线
+            <ul><li>第二层论据：仅鼠标悬停/编辑时浮现 1px 引导线</li></ul>
+          </li>
+        </ul>
+        <hr class="hr-short" />
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="badge-alt">B · 备选</span><strong>常驻发丝引导线 + 古典三点花饰</strong> — 层级一目了然；<code>---</code> 排印为 <code>· · ·</code> 章节休止符</div>
+        <ul class="list-demo list-b">
+          <li>第一层论点：大纲笔记层级常驻可见
+            <ul><li>第二层论据：始终保留 1px 淡墨竖向引导线</li></ul>
+          </li>
+        </ul>
+        <div class="hr-asterism">· · ·</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

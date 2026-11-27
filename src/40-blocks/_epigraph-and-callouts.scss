@@ -1,0 +1,132 @@
+/*
+ * 40-blocks/_epigraph-and-callouts.scss
+ * Blockquotes, `span.newthought`, inverted `> [!epigraph] — Attribution`,
+ * and unboxed 2px Mineral Ink hairline Callouts.
+ */
+body {
+  --blockquote-border-thickness: 1px;
+  --blockquote-border-color: var(--background-modifier-border);
+  --blockquote-background-color: transparent;
+  --callout-border-width: 0px;
+  --callout-padding: 0.25rem 0 0.25rem 1rem;
+  --callout-title-weight: 600;
+  --callout-blend-mode: normal;
+}
+
+/* 1. Editorial Blockquotes (ET Book Italic + upright CJK Kaiti) */
+.markdown-rendered blockquote,
+.cm-s-obsidian .HyperMD-quote {
+  font-family: var(--wf-font-italic);
+  font-style: italic;
+  color: var(--text-normal);
+}
+
+.markdown-rendered blockquote {
+  margin-block: 1.25rem;
+  margin-inline: 0;
+  padding: 0.1rem 0 0.1rem 1.15rem;
+  border-inline-start: 1px solid var(--background-modifier-border);
+}
+
+/* 2. Tufte Lead-in Small Caps (`<span class="newthought">`) */
+.newthought {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+  font-style: normal;
+}
+
+/* 3. Epigraph (`> [!epigraph] — Attribution`): quote body above, right-aligned attribution below */
+.markdown-rendered .callout[data-callout="epigraph"] {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+  margin-block: 1.6rem 2rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.markdown-rendered .callout[data-callout="epigraph"] > .callout-content {
+  font-family: var(--wf-font-italic);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--text-normal);
+}
+
+.markdown-rendered .callout[data-callout="epigraph"] > .callout-content > p:first-child {
+  margin-top: 0;
+}
+
+.markdown-rendered .callout[data-callout="epigraph"] > .callout-content > p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-rendered .callout[data-callout="epigraph"] > .callout-title {
+  align-self: flex-end;
+  text-align: end;
+  padding: 0;
+  font-family: var(--wf-font-prose);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.markdown-rendered .callout[data-callout="epigraph"] > .callout-title > .callout-icon {
+  display: none;
+}
+
+/* 4. Unboxed 2px Mineral Ink Hairline Callouts (excluding margin & epigraph) */
+.markdown-rendered .callout:not([data-callout="margin"], [data-callout="epigraph"]) {
+  --wf-callout-ink: var(--text-muted);
+  margin-block: 1.15rem;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border: 0;
+  border-inline-start: 2px solid color-mix(in oklch, var(--wf-callout-ink) 68%, transparent);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.markdown-rendered .callout:is([data-callout="info"], [data-callout="note"], [data-callout="todo"]) {
+  --wf-callout-ink: var(--color-blue);
+}
+
+.markdown-rendered .callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"], [data-callout="important"]) {
+  --wf-callout-ink: var(--color-cyan);
+}
+
+.markdown-rendered .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  --wf-callout-ink: var(--color-green);
+}
+
+.markdown-rendered .callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"], [data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  --wf-callout-ink: var(--color-orange);
+}
+
+.markdown-rendered .callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) {
+  --wf-callout-ink: var(--color-red);
+}
+
+.markdown-rendered .callout[data-callout="example"] {
+  --wf-callout-ink: var(--color-purple);
+}
+
+.markdown-rendered .callout:not([data-callout="margin"], [data-callout="epigraph"]) > .callout-title {
+  gap: 0.4em;
+  font-family: var(--wf-font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--wf-callout-ink);
+}
+
+.markdown-rendered .callout:not([data-callout="margin"], [data-callout="epigraph"]) > .callout-title > .callout-icon {
+  color: var(--wf-callout-ink);
+}
+
+.markdown-rendered .callout:not([data-callout="margin"], [data-callout="epigraph"]) > .callout-content > p:last-child {
+  margin-bottom: 0;
+}

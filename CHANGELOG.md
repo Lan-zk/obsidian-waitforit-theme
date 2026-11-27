@@ -2,6 +2,15 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [0.3.0] — 2026-11-27「内容块」
+
+### Added
+- Implemented `> [!epigraph] — Attribution` inverted epigraphs, `span.newthought` small-caps lead-ins, editorial blockquotes, and unboxed `2px` Mineral Ink hairline Callouts (`src/40-blocks/_epigraph-and-callouts.scss`).
+- Implemented top/bottom `1px` hairline code blocks with Duo-Ink zero-color syntax typography by default (`D-2a-A`), optional `body.wf-syntax-mineral` switch, subtle inline code, and zero-radius `<kbd>` keycaps (`src/40-blocks/_code.scss`).
+- Implemented Booktabs academic three-rule tables with lining `tabular-nums` (`zero` vertical borders) and unboxed Properties colophon ledger (`src/40-blocks/_tables-and-ledger.scss`).
+- Implemented unboxed marginal `#tag` (`D-2b-A` + `body.wf-tag-stamp`), seven-state editorial pen-mark checkboxes without completed-item strikethrough (`D-2c-A` + `body.wf-task-strike`), hover-revealed list indentation guides, and centered `26%` hairline `---` rules (`D-2d-A` + `body.wf-list-guides-always`, `body.wf-hr-asterism`) (`src/40-blocks/_tags-tasks-lists.scss`).
+- Added editorial Kaiti image captions, MathJax display equation overflow protection, dark-mode `#invert` / print Mermaid handling (`src/40-blocks/_fullwidth-media.scss`), `0.3.0` specimen suite (`blocks.md`, `tasks.md`, `media.md`), and `harness/blocks.html` offline assertions (`theme.css` `197.42 KB / 250 KB`).
+
 ## [0.2.0] — 2026-11-27「书页与边注」
 
 ### Added

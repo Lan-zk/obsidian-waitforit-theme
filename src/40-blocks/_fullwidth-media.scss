@@ -72,3 +72,38 @@
 .theme-light :is(img[src*="#blend"], .image-embed[src*="#blend"] img) {
   mix-blend-mode: multiply;
 }
+
+/* Image Captions (`figcaption`, `img + em`, `.image-embed + em`) */
+.markdown-rendered figcaption,
+.markdown-rendered :is(img, .image-embed) + em,
+.markdown-rendered :is(img, .image-embed) + br + em {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--wf-font-marginalia);
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* MathJax Display Equations */
+.markdown-rendered .math-block,
+.markdown-source-view.mod-cm6 .cm-embed-block.math-block {
+  margin-block: 1.1rem;
+  padding-block: 0.65rem;
+  overflow-x: auto;
+  color: var(--text-normal);
+}
+
+/* Mermaid Diagrams — preserve Obsidian's native light/dark Mermaid theme */
+.markdown-rendered .mermaid,
+.markdown-source-view.mod-cm6 .cm-embed-block > .mermaid {
+  margin-block: 1.35rem;
+  text-align: center;
+}
+
+@media print {
+  .theme-dark .mermaid > svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}

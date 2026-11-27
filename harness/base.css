@@ -211,6 +211,47 @@ body.is-left-sidedock-collapsed .mod-left-split {
   background-color: var(--background-primary-alt);
 }
 
+input[type="checkbox"] {
+  appearance: none;
+  width: var(--checkbox-size, 15px);
+  height: var(--checkbox-size, 15px);
+  border: 1px solid var(--checkbox-border-color, #888);
+  border-radius: var(--checkbox-radius, 3px);
+  position: relative;
+  vertical-align: middle;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--checkbox-color, #7852ee);
+  border-color: var(--checkbox-color, #7852ee);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  display: block;
+  background-color: var(--checkbox-marker-color, #fff);
+  mask-position: 50% 50%;
+  mask-size: 65%;
+  mask-repeat: no-repeat;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2L4.4 8 10.5 1.8' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+
+ul > li.task-list-item[data-task="x"] {
+  text-decoration: var(--checklist-done-decoration, line-through);
+  color: var(--checklist-done-color, var(--text-muted));
+}
+
+a.tag {
+  background-color: var(--tag-background);
+  border: var(--tag-border-width, 0px) solid var(--tag-border-color);
+  border-radius: var(--tag-radius, 2em);
+  padding: var(--tag-padding-y, 2px) var(--tag-padding-x, 8px);
+  color: var(--tag-color);
+  font-size: var(--tag-size, 0.85em);
+}
+
 /* Floating / overlay surfaces for solid-background assertions */
 .wf-harness-overlays {
   margin-top: 40px;

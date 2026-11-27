@@ -1,5 +1,5 @@
 /*!
- * Waitforit v0.2.0
+ * Waitforit v0.3.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -600,6 +600,139 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
 }
 
 /*
+ * 40-blocks/_epigraph-and-callouts.scss
+ * Blockquotes, `span.newthought`, inverted `> [!epigraph] — Attribution`,
+ * and unboxed 2px Mineral Ink hairline Callouts.
+ */
+body {
+  --blockquote-border-thickness: 1px;
+  --blockquote-border-color: var(--background-modifier-border);
+  --blockquote-background-color: transparent;
+  --callout-border-width: 0px;
+  --callout-padding: 0.25rem 0 0.25rem 1rem;
+  --callout-title-weight: 600;
+  --callout-blend-mode: normal;
+}
+
+/* 1. Editorial Blockquotes (ET Book Italic + upright CJK Kaiti) */
+.markdown-rendered blockquote,
+.cm-s-obsidian .HyperMD-quote {
+  font-family: var(--wf-font-italic);
+  font-style: italic;
+  color: var(--text-normal);
+}
+
+.markdown-rendered blockquote {
+  margin-block: 1.25rem;
+  margin-inline: 0;
+  padding: 0.1rem 0 0.1rem 1.15rem;
+  border-inline-start: 1px solid var(--background-modifier-border);
+}
+
+/* 2. Tufte Lead-in Small Caps (`<span class="newthought">`) */
+.newthought {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+  font-style: normal;
+}
+
+/* 3. Epigraph (`> [!epigraph] — Attribution`): quote body above, right-aligned attribution below */
+.markdown-rendered .callout[data-callout=epigraph] {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+  margin-block: 1.6rem 2rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.markdown-rendered .callout[data-callout=epigraph] > .callout-content {
+  font-family: var(--wf-font-italic);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--text-normal);
+}
+
+.markdown-rendered .callout[data-callout=epigraph] > .callout-content > p:first-child {
+  margin-top: 0;
+}
+
+.markdown-rendered .callout[data-callout=epigraph] > .callout-content > p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-rendered .callout[data-callout=epigraph] > .callout-title {
+  align-self: flex-end;
+  text-align: end;
+  padding: 0;
+  font-family: var(--wf-font-prose);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.markdown-rendered .callout[data-callout=epigraph] > .callout-title > .callout-icon {
+  display: none;
+}
+
+/* 4. Unboxed 2px Mineral Ink Hairline Callouts (excluding margin & epigraph) */
+.markdown-rendered .callout:not([data-callout=margin], [data-callout=epigraph]) {
+  --wf-callout-ink: var(--text-muted);
+  margin-block: 1.15rem;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border: 0;
+  border-inline-start: 2px solid color-mix(in oklch, var(--wf-callout-ink) 68%, transparent);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.markdown-rendered .callout:is([data-callout=info], [data-callout=note], [data-callout=todo]) {
+  --wf-callout-ink: var(--color-blue);
+}
+
+.markdown-rendered .callout:is([data-callout=tip], [data-callout=hint], [data-callout=abstract], [data-callout=summary], [data-callout=tldr], [data-callout=important]) {
+  --wf-callout-ink: var(--color-cyan);
+}
+
+.markdown-rendered .callout:is([data-callout=success], [data-callout=check], [data-callout=done]) {
+  --wf-callout-ink: var(--color-green);
+}
+
+.markdown-rendered .callout:is([data-callout=question], [data-callout=help], [data-callout=faq], [data-callout=warning], [data-callout=caution], [data-callout=attention]) {
+  --wf-callout-ink: var(--color-orange);
+}
+
+.markdown-rendered .callout:is([data-callout=failure], [data-callout=fail], [data-callout=missing], [data-callout=danger], [data-callout=error], [data-callout=bug]) {
+  --wf-callout-ink: var(--color-red);
+}
+
+.markdown-rendered .callout[data-callout=example] {
+  --wf-callout-ink: var(--color-purple);
+}
+
+.markdown-rendered .callout:not([data-callout=margin], [data-callout=epigraph]) > .callout-title {
+  gap: 0.4em;
+  font-family: var(--wf-font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--wf-callout-ink);
+}
+
+.markdown-rendered .callout:not([data-callout=margin], [data-callout=epigraph]) > .callout-title > .callout-icon {
+  color: var(--wf-callout-ink);
+}
+
+.markdown-rendered .callout:not([data-callout=margin], [data-callout=epigraph]) > .callout-content > p:last-child {
+  margin-bottom: 0;
+}
+
+/*
  * 30-prose/_marginalia.scss
  * Margin Notes (`> [!margin]`, `> [!margin]+`) and Sidenotes (`.sidenote`, `.marginnote`):
  *   - Narrow / default / nested / editing state: clean inline Kaiti aside or interactive `⊕` drawer
@@ -930,6 +1063,378 @@ mark,
 }
 
 /*
+ * 40-blocks/_code.scss
+ * Unboxed top/bottom 1px hairline code blocks, subtle inline code & keycaps,
+ * and D-2a Duo-Ink syntax typography (default) with `body.wf-syntax-mineral` switch.
+ */
+body {
+  --code-background: transparent;
+  --code-border-width: 0px;
+  --code-border-color: var(--background-modifier-border);
+  --code-radius: 0px;
+  --code-size: 0.85em;
+  /* D-2a Default (A): Duo-Ink zero-color syntax palette */
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-punctuation: var(--text-muted);
+  --code-keyword: var(--text-normal);
+  --code-function: var(--text-normal);
+  --code-string: var(--text-muted);
+  --code-value: var(--text-normal);
+  --code-operator: var(--text-muted);
+  --code-property: var(--text-normal);
+  --code-tag: var(--text-normal);
+  --code-important: var(--text-normal);
+}
+
+/* Optional Style Settings switch (D-2a-B): low-chroma Mineral Ink syntax */
+body.wf-syntax-mineral {
+  --code-keyword: var(--color-purple);
+  --code-function: var(--color-blue);
+  --code-string: var(--color-green);
+  --code-value: var(--color-orange);
+  --code-operator: var(--color-red);
+  --code-property: var(--color-cyan);
+  --code-tag: var(--color-red);
+  --code-important: var(--color-orange);
+}
+
+/* 1. Fenced Code Blocks — Reading View */
+.markdown-rendered pre {
+  margin-block: 1.25rem;
+  padding: 0.85rem 0.25rem;
+  border: 0;
+  border-block: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.markdown-rendered pre > code {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--wf-font-mono);
+  font-size: var(--code-size);
+  line-height: 1.58;
+}
+
+/* 2. Fenced Code Blocks — Live Preview */
+.cm-s-obsidian div.HyperMD-codeblock-bg {
+  background-color: transparent;
+  border-inline: 0;
+}
+
+.cm-s-obsidian div.HyperMD-codeblock-begin-bg {
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+}
+
+.cm-s-obsidian div.HyperMD-codeblock-end-bg {
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+}
+
+/* 3. Typographic Syntax Role Differentiation (Duo-Ink weight & slant) */
+.markdown-rendered code :is(.token.keyword, .token.important, .token.atrule),
+.cm-s-obsidian :is(.cm-keyword, .cm-strong.HyperMD-codeblock) {
+  font-weight: 700;
+}
+
+.markdown-rendered code .token.comment,
+.cm-s-obsidian .cm-comment {
+  font-style: italic;
+  color: var(--code-comment);
+}
+
+body:not(.wf-syntax-mineral) .markdown-rendered code .token.function,
+body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee {
+  text-decoration: underline 1px var(--background-modifier-border);
+  text-underline-offset: 3px;
+}
+
+/* 4. Inline Code & Keycaps */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  padding: 0.08em 0.32em;
+  border: 0;
+  border-radius: 0;
+  background-color: color-mix(in oklch, var(--wf-ink) 4.5%, transparent);
+  font-family: var(--wf-font-mono);
+  font-size: 0.85em;
+  color: var(--text-normal);
+}
+
+.markdown-rendered kbd,
+.cm-s-obsidian kbd {
+  padding: 0.06em 0.36em;
+  border: 1px solid var(--background-modifier-border);
+  border-bottom-width: 2px;
+  border-radius: 0;
+  background-color: transparent;
+  font-family: var(--wf-font-mono);
+  font-size: 0.8em;
+  color: var(--text-normal);
+}
+
+/*
+ * 40-blocks/_tables-and-ledger.scss
+ * Booktabs academic three-rule tables (`tabular-nums`, zero vertical borders)
+ * and unboxed Properties metadata ledger.
+ */
+body {
+  /* Booktabs table variables */
+  --table-background: transparent;
+  --table-border-width: 0px;
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-header-border-width: 0px;
+  --table-row-last-border-width: 0px;
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-row-background-hover: transparent;
+  --table-row-alt-background: transparent;
+  --table-header-font: var(--wf-font-ui);
+  --table-header-weight: 600;
+  --table-selection-border-radius: 0px;
+  /* Properties Ledger variables */
+  --metadata-background: transparent;
+  --metadata-border-width: 0px;
+  --metadata-border-radius: 0px;
+  --metadata-divider-width: 1px;
+  --metadata-divider-color: var(--background-modifier-border);
+  --metadata-divider-color-hover: var(--background-modifier-border);
+  --metadata-divider-color-focus: var(--text-muted);
+  --metadata-property-radius: 0px;
+  --metadata-property-radius-hover: 0px;
+  --metadata-property-radius-focus: 0px;
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: transparent;
+  --metadata-label-font: var(--wf-font-ui);
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-font: var(--wf-font-prose);
+}
+
+/* 1. Booktabs Three-Rule Tables (Reading View & Live Preview) */
+:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) table {
+  border-collapse: collapse;
+  font-family: var(--wf-font-ui);
+  font-size: 0.92rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) :is(th, td) {
+  padding: 0.45rem 0.75rem;
+  border: 0;
+}
+
+/* Rule 1 (Top heavy rule) + Rule 2 (Mid header rule) */
+:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:first-child > th {
+  border-top: 1.5px solid var(--text-normal);
+}
+
+:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:last-child > th {
+  border-bottom: 1px solid var(--text-muted);
+}
+
+/* Rule 3 (Bottom heavy rule) */
+:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) tbody tr:last-child > td {
+  border-bottom: 1.5px solid var(--text-normal);
+}
+
+/* 2. Properties Colophon Ledger (`.metadata-container`) */
+.metadata-container {
+  margin-block: 0.25rem 1.65rem;
+  padding-block: 0.4rem;
+  border-block: 1px solid var(--background-modifier-border);
+  background: transparent;
+}
+
+.metadata-properties-heading {
+  margin-bottom: 0.25rem;
+  font-family: var(--wf-font-ui);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.metadata-add-button {
+  padding-inline: 0;
+  font-family: var(--wf-font-ui);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/*
+ * 40-blocks/_tags-tasks-lists.scss
+ * D-2b unboxed marginal `#tag`, D-2c editorial pen-mark checkboxes (no done strikethrough),
+ * and D-2d hover-revealed list indentation guides + centered 26% hairline `---`.
+ */
+body {
+  /* D-2b Default (A): Unboxed Marginal Tag */
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0px;
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-color-hover: var(--text-muted);
+  --tag-radius: 0px;
+  --tag-padding-x: 0.08em;
+  --tag-padding-y: 0;
+  --tag-size: 0.84em;
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--text-normal);
+  /* D-2c Default (A): Editorial Pen-Mark Checkbox (no strikethrough on completed) */
+  --checkbox-radius: 0px;
+  --checkbox-size: 0.86rem;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-marker-color: var(--text-normal);
+  --checkbox-border-color: var(--text-muted);
+  --checkbox-border-color-hover: var(--text-normal);
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-muted);
+  /* D-2d Default (A): Quiet Hover-Only Indentation Guides + 1px Short Rule */
+  --indentation-guide-width: 1px;
+  --indentation-guide-width-active: 1px;
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: var(--background-modifier-border);
+  --list-bullet-size: 0.28em;
+  --list-marker-color: var(--text-muted);
+  --hr-thickness: 1px;
+  --hr-color: var(--background-modifier-border);
+}
+
+/* Optional Style Settings switches for D-2b / D-2c / D-2d */
+body.wf-tag-stamp {
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.42em;
+  --tag-padding-y: 0.06em;
+  --tag-size: 0.78em;
+  --tag-color: var(--text-muted);
+}
+
+body.wf-task-strike {
+  --checkbox-color: var(--wf-ink);
+  --checkbox-color-hover: var(--wf-ink);
+  --checkbox-marker-color: var(--wf-paper);
+  --checklist-done-decoration: line-through;
+}
+
+body.wf-list-guides-always {
+  --indentation-guide-color: var(--background-modifier-border);
+}
+
+/* 1. Tags (`a.tag` in Reading View, `.cm-hashtag` in Live Preview) */
+.markdown-rendered a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-family: var(--wf-font-ui);
+  text-decoration: none;
+}
+
+.markdown-rendered a.tag:hover,
+.cm-s-obsidian span.cm-hashtag:hover {
+  text-decoration: underline 1px var(--background-modifier-border);
+  text-underline-offset: 0.18em;
+}
+
+body:not(.wf-tag-stamp) .cm-s-obsidian span.cm-hashtag.cm-hashtag-begin {
+  color: var(--text-faint);
+}
+
+/* 2. Checkboxes & Extended Task Statuses (`[ ]`, `[x]`, `[/]`, `[-]`, `[>]`, `[!]`, `[?]`) */
+body:not(.wf-task-strike) input[type=checkbox]:checked {
+  border-color: var(--text-muted);
+}
+
+/* `[/]` In-progress: diagonal half-inked square */
+:is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type=checkbox]:checked {
+  background-image: linear-gradient(135deg, var(--text-normal) 50%, transparent 50%);
+  border-color: var(--text-normal);
+}
+
+:is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type=checkbox]:checked::after {
+  display: none;
+}
+
+/* `[-]` Cancelled: muted line-through + crisp horizontal pen dash */
+ul > li.task-list-item[data-task="-"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--background-modifier-border-hover);
+}
+
+:is(li.task-list-item[data-task="-"], .HyperMD-task-line[data-task="-"]) input[type=checkbox]:checked::after {
+  top: calc(50% - 0.5px);
+  inset-inline: 2px;
+  width: auto;
+  height: 1px;
+  background-color: var(--text-muted);
+  mask-image: none;
+}
+
+/* `[>]` Rescheduled / Forwarded: right arrow `→` */
+:is(li.task-list-item[data-task=">"], .HyperMD-task-line[data-task=">"]) input[type=checkbox]:checked::after {
+  background-color: var(--color-blue);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h7M6.5 3L9.5 6l-3 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 75%;
+}
+
+/* `[!]` Important: Mineral Red `!` */
+:is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type=checkbox]:checked {
+  border-color: var(--color-red);
+}
+
+:is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type=checkbox]:checked::after {
+  background-color: var(--color-red);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2v5.2M6 9.3v1.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 75%;
+}
+
+/* `[?]` Question: Mineral Ochre `?` */
+:is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type=checkbox]:checked {
+  border-color: var(--color-orange);
+}
+
+:is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type=checkbox]:checked::after {
+  background-color: var(--color-orange);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.2 4.1a1.9 1.8 0 1 1 2.5 1.7c-.5.3-.7.6-.7 1.3M6 9.2v1.2' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 78%;
+}
+
+/* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
+.markdown-rendered.show-indentation-guide :is(ul, ol):hover,
+.markdown-source-view.mod-cm6 .HyperMD-list-line:hover {
+  --indentation-guide-color: var(--background-modifier-border);
+}
+
+/* 4. Centered Short Hairline Horizontal Rule (`---`) */
+:is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+  width: 26%;
+  max-width: 9rem;
+  margin-block: 2.1rem;
+  margin-inline: auto;
+  border: 0;
+  border-top: 1px solid var(--hr-color);
+}
+
+body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+  width: 100%;
+  max-width: none;
+  border-top: 0;
+  text-align: center;
+}
+
+body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)::after {
+  content: "· · ·";
+  font-family: var(--wf-font-prose);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/*
  * 40-blocks/_fullwidth-media.scss
  * Symmetric Fullwidth Block breakout around the centered Main Column (ADR-0004),
  * plus dark-mode media filters (`#invert`, `#blend`).
@@ -997,6 +1502,40 @@ mark,
   mix-blend-mode: multiply;
 }
 
+/* Image Captions (`figcaption`, `img + em`, `.image-embed + em`) */
+.markdown-rendered figcaption,
+.markdown-rendered :is(img, .image-embed) + em,
+.markdown-rendered :is(img, .image-embed) + br + em {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--wf-font-marginalia);
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* MathJax Display Equations */
+.markdown-rendered .math-block,
+.markdown-source-view.mod-cm6 .cm-embed-block.math-block {
+  margin-block: 1.1rem;
+  padding-block: 0.65rem;
+  overflow-x: auto;
+  color: var(--text-normal);
+}
+
+/* Mermaid Diagrams — preserve Obsidian's native light/dark Mermaid theme */
+.markdown-rendered .mermaid,
+.markdown-source-view.mod-cm6 .cm-embed-block > .mermaid {
+  margin-block: 1.35rem;
+  text-align: center;
+}
+
+@media print {
+  .theme-dark .mermaid > svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
 /*
  * 60-utilities/_cssclasses.scss
  * Per-note `cssclasses` helper classes (`table-wide`, `img-wide`, `fullwidth`, `wide`).

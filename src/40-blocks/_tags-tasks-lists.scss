@@ -1,0 +1,168 @@
+/*
+ * 40-blocks/_tags-tasks-lists.scss
+ * D-2b unboxed marginal `#tag`, D-2c editorial pen-mark checkboxes (no done strikethrough),
+ * and D-2d hover-revealed list indentation guides + centered 26% hairline `---`.
+ */
+body {
+  /* D-2b Default (A): Unboxed Marginal Tag */
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0px;
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-color-hover: var(--text-muted);
+  --tag-radius: 0px;
+  --tag-padding-x: 0.08em;
+  --tag-padding-y: 0;
+  --tag-size: 0.84em;
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--text-normal);
+
+  /* D-2c Default (A): Editorial Pen-Mark Checkbox (no strikethrough on completed) */
+  --checkbox-radius: 0px;
+  --checkbox-size: 0.86rem;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-marker-color: var(--text-normal);
+  --checkbox-border-color: var(--text-muted);
+  --checkbox-border-color-hover: var(--text-normal);
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-muted);
+
+  /* D-2d Default (A): Quiet Hover-Only Indentation Guides + 1px Short Rule */
+  --indentation-guide-width: 1px;
+  --indentation-guide-width-active: 1px;
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: var(--background-modifier-border);
+  --list-bullet-size: 0.28em;
+  --list-marker-color: var(--text-muted);
+  --hr-thickness: 1px;
+  --hr-color: var(--background-modifier-border);
+}
+
+/* Optional Style Settings switches for D-2b / D-2c / D-2d */
+body.wf-tag-stamp {
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.42em;
+  --tag-padding-y: 0.06em;
+  --tag-size: 0.78em;
+  --tag-color: var(--text-muted);
+}
+
+body.wf-task-strike {
+  --checkbox-color: var(--wf-ink);
+  --checkbox-color-hover: var(--wf-ink);
+  --checkbox-marker-color: var(--wf-paper);
+  --checklist-done-decoration: line-through;
+}
+
+body.wf-list-guides-always {
+  --indentation-guide-color: var(--background-modifier-border);
+}
+
+/* 1. Tags (`a.tag` in Reading View, `.cm-hashtag` in Live Preview) */
+.markdown-rendered a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-family: var(--wf-font-ui);
+  text-decoration: none;
+}
+
+.markdown-rendered a.tag:hover,
+.cm-s-obsidian span.cm-hashtag:hover {
+  text-decoration: underline 1px var(--background-modifier-border);
+  text-underline-offset: 0.18em;
+}
+
+body:not(.wf-tag-stamp) .cm-s-obsidian span.cm-hashtag.cm-hashtag-begin {
+  color: var(--text-faint);
+}
+
+/* 2. Checkboxes & Extended Task Statuses (`[ ]`, `[x]`, `[/]`, `[-]`, `[>]`, `[!]`, `[?]`) */
+body:not(.wf-task-strike) input[type="checkbox"]:checked {
+  border-color: var(--text-muted);
+}
+
+/* `[/]` In-progress: diagonal half-inked square */
+:is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type="checkbox"]:checked {
+  background-image: linear-gradient(135deg, var(--text-normal) 50%, transparent 50%);
+  border-color: var(--text-normal);
+}
+
+:is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type="checkbox"]:checked::after {
+  display: none;
+}
+
+/* `[-]` Cancelled: muted line-through + crisp horizontal pen dash */
+ul > li.task-list-item[data-task="-"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--background-modifier-border-hover);
+}
+
+:is(li.task-list-item[data-task="-"], .HyperMD-task-line[data-task="-"]) input[type="checkbox"]:checked::after {
+  top: calc(50% - 0.5px);
+  inset-inline: 2px;
+  width: auto;
+  height: 1px;
+  background-color: var(--text-muted);
+  mask-image: none;
+}
+
+/* `[>]` Rescheduled / Forwarded: right arrow `→` */
+:is(li.task-list-item[data-task=">"], .HyperMD-task-line[data-task=">"]) input[type="checkbox"]:checked::after {
+  background-color: var(--color-blue);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h7M6.5 3L9.5 6l-3 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 75%;
+}
+
+/* `[!]` Important: Mineral Red `!` */
+:is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type="checkbox"]:checked {
+  border-color: var(--color-red);
+}
+
+:is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type="checkbox"]:checked::after {
+  background-color: var(--color-red);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2v5.2M6 9.3v1.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 75%;
+}
+
+/* `[?]` Question: Mineral Ochre `?` */
+:is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type="checkbox"]:checked {
+  border-color: var(--color-orange);
+}
+
+:is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type="checkbox"]:checked::after {
+  background-color: var(--color-orange);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.2 4.1a1.9 1.8 0 1 1 2.5 1.7c-.5.3-.7.6-.7 1.3M6 9.2v1.2' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 78%;
+}
+
+/* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
+.markdown-rendered.show-indentation-guide :is(ul, ol):hover,
+.markdown-source-view.mod-cm6 .HyperMD-list-line:hover {
+  --indentation-guide-color: var(--background-modifier-border);
+}
+
+/* 4. Centered Short Hairline Horizontal Rule (`---`) */
+:is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+  width: 26%;
+  max-width: 9rem;
+  margin-block: 2.1rem;
+  margin-inline: auto;
+  border: 0;
+  border-top: 1px solid var(--hr-color);
+}
+
+body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+  width: 100%;
+  max-width: none;
+  border-top: 0;
+  text-align: center;
+}
+
+body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)::after {
+  content: "\00b7\2003\00b7\2003\00b7";
+  font-family: var(--wf-font-prose);
+  font-size: 1rem;
+  color: var(--text-muted);
+}

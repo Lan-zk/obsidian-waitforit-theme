@@ -5,6 +5,7 @@ import { withChrome } from "./lib/chrome-cdp.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SPECIMEN_URL = pathToFileURL(path.join(ROOT, "harness", "specimen.html")).href;
 const PROBE_URL = pathToFileURL(path.join(ROOT, "harness", "probe-margin.html")).href;
+const BLOCKS_URL = pathToFileURL(path.join(ROOT, "harness", "blocks.html")).href;
 const OUT_DIR = path.join(ROOT, "harness", "output");
 
 const MATRIX = [
@@ -14,6 +15,7 @@ const MATRIX = [
   { name: "specimen-light-800", url: `${SPECIMEN_URL}?theme=light&sidebar=closed&overlays=hidden`, width: 800, height: 920 },
   { name: "probe-margin-1440", url: PROBE_URL, width: 1440, height: 760 },
   { name: "probe-margin-800", url: PROBE_URL, width: 800, height: 760 },
+  { name: "blocks-light-1440", url: BLOCKS_URL, width: 1440, height: 980 },
 ];
 
 await withChrome(async ({ openPage }) => {

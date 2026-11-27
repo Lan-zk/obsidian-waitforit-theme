@@ -6,6 +6,7 @@ import { withChrome } from "./lib/chrome-cdp.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SPECIMEN_URL = pathToFileURL(path.join(ROOT, "harness", "specimen.html")).href;
 const MARGIN_URL = pathToFileURL(path.join(ROOT, "harness", "probe-margin.html")).href;
+const BLOCKS_URL = pathToFileURL(path.join(ROOT, "harness", "blocks.html")).href;
 
 function collectTokensAndSurfaces() {
   function parseColorToRgba(str) {
@@ -394,5 +395,131 @@ await withChrome(async ({ openPage }) => {
   assert.equal(narrow.sn1DisplayAfter, "block", "900px: checked inline sidenote expands inline");
 
   console.log("[test:0.2.0] Wide/narrow marginalia, edit fallback, nested isolation, ⊕ drawer & symmetric fullwidth OK");
+
+  // 4. 0.3.0 Content Blocks: Epigraph, Unboxed Callout, Duo-Ink Code, Booktabs Table, Properties Ledger, Tag, Checkboxes & HR
+  const blocksPage = await openPage(BLOCKS_URL, { width: 1440, height: 1000 });
+  const blocks = await blocksPage.evaluate(() => {
+    const epigraph = document.getElementById("epigraph");
+    const epigraphCs = getComputedStyle(epigraph);
+    const epigraphTitle = document.getElementById("epigraph-title");
+    const epigraphBody = document.getElementById("epigraph-body");
+    const epigraphRect = epigraph.getBoundingClientRect();
+    const epigraphTitleRect = epigraphTitle.getBoundingClientRect();
+    const epigraphBodyRect = epigraphBody.getBoundingClientRect();
+
+    const callout = getComputedStyle(document.getElementById("unboxed-callout"));
+    const pre = getComputedStyle(document.getElementById("rv-pre"));
+    const kw = getComputedStyle(document.getElementById("tok-kw"));
+    const cmt = getComputedStyle(document.getElementById("tok-cmt"));
+    const proseInk = getComputedStyle(document.body).color;
+
+    document.body.classList.add("wf-syntax-mineral");
+    const mineralKwColor = getComputedStyle(document.body).getPropertyValue("--code-keyword").trim();
+    document.body.classList.remove("wf-syntax-mineral");
+
+    const tableCs = getComputedStyle(document.getElementById("booktabs"));
+    const th1 = getComputedStyle(document.getElementById("bt-th1"));
+    const r1c1 = getComputedStyle(document.getElementById("bt-r1c1"));
+    const r2c1 = getComputedStyle(document.getElementById("bt-r2c1"));
+
+    const ledger = getComputedStyle(document.getElementById("ledger"));
+    const tag = getComputedStyle(document.getElementById("rv-tag"));
+    const newthought = getComputedStyle(document.getElementById("newthought"));
+
+    const taskDone = getComputedStyle(document.getElementById("task-done"));
+    const taskCancel = getComputedStyle(document.getElementById("task-cancel"));
+    document.body.classList.add("wf-task-strike");
+    const taskDoneStrike = getComputedStyle(document.getElementById("task-done")).textDecorationLine;
+    document.body.classList.remove("wf-task-strike");
+
+    const hrEl = document.getElementById("rv-hr");
+    const hrCs = getComputedStyle(hrEl);
+    const hrRect = hrEl.getBoundingClientRect();
+
+    return {
+      vw: window.innerWidth,
+      epigraphDirection: epigraphCs.flexDirection,
+      epigraphBodyAboveTitle: epigraphBodyRect.bottom <= epigraphTitleRect.top + 2,
+      epigraphTitleRightAligned: epigraphTitleRect.left > epigraphBodyRect.left + 40 && epigraphRect.right - epigraphTitleRect.right <= 30,
+      calloutBg: callout.backgroundColor,
+      calloutBorderLeft: callout.borderLeftWidth,
+      calloutBorderTop: callout.borderTopWidth,
+      preBg: pre.backgroundColor,
+      preBorderTop: pre.borderTopWidth,
+      preBorderBottom: pre.borderBottomWidth,
+      preBorderLeft: pre.borderLeftWidth,
+      kwWeight: kw.fontWeight,
+      kwColor: kw.color,
+      proseInk,
+      cmtStyle: cmt.fontStyle,
+      mineralKwColor,
+      tableNumeric: tableCs.fontVariantNumeric,
+      thTop: parseFloat(th1.borderTopWidth),
+      thBottom: parseFloat(th1.borderBottomWidth),
+      thLeft: parseFloat(th1.borderLeftWidth),
+      thRight: parseFloat(th1.borderRightWidth),
+      r1Bottom: parseFloat(r1c1.borderBottomWidth),
+      r1Left: parseFloat(r1c1.borderLeftWidth),
+      r2Bottom: parseFloat(r2c1.borderBottomWidth),
+      ledgerTop: ledger.borderTopWidth,
+      ledgerBottom: ledger.borderBottomWidth,
+      ledgerBg: ledger.backgroundColor,
+      tagRadius: tag.borderRadius,
+      tagBorder: tag.borderTopWidth,
+      newthoughtCaps: newthought.fontVariantCaps,
+      taskDoneDecoration: taskDone.textDecorationLine,
+      taskDoneStrike,
+      taskCancelDecoration: taskCancel.textDecorationLine,
+      hrTopWidth: hrCs.borderTopWidth,
+      hrWidth: hrRect.width,
+      hrLeft: hrRect.left,
+      hrRight: hrRect.right,
+    };
+  });
+  await blocksPage.close();
+
+  assert.equal(blocks.epigraphDirection, "column-reverse", "Epigraph must invert title below quote body");
+  assert.ok(blocks.epigraphBodyAboveTitle, "Epigraph quote body must render visually above attribution");
+  assert.ok(blocks.epigraphTitleRightAligned, "Epigraph attribution must visually right-align");
+
+  assert.equal(blocks.calloutBg, "rgba(0, 0, 0, 0)", "Callout must be unboxed transparent");
+  assert.equal(blocks.calloutBorderLeft, "2px", "Callout must have 2px hairline left border");
+  assert.equal(blocks.calloutBorderTop, "0px", "Callout must have zero top border");
+
+  assert.equal(blocks.preBg, "rgba(0, 0, 0, 0)", "Code block must have transparent background");
+  assert.equal(blocks.preBorderTop, "1px", "Code block must have 1px top hairline");
+  assert.equal(blocks.preBorderBottom, "1px", "Code block must have 1px bottom hairline");
+  assert.equal(blocks.preBorderLeft, "0px", "Code block must have zero vertical border");
+  assert.equal(blocks.kwWeight, "700", "D-2a Duo-Ink keyword must be bold");
+  assert.equal(blocks.kwColor, blocks.proseInk, "D-2a Duo-Ink keyword must stay monochrome ink");
+  assert.equal(blocks.cmtStyle, "italic", "Code comments must be italic");
+  assert.ok(blocks.mineralKwColor.startsWith("oklch("), "body.wf-syntax-mineral must switch to Mineral Ink");
+
+  assert.ok(blocks.tableNumeric.includes("tabular-nums"), "Booktabs table must enable tabular-nums");
+  assert.ok(blocks.thTop >= 1, "Booktabs top rule must be present");
+  assert.equal(blocks.thBottom, 1, "Booktabs mid rule must be 1px");
+  assert.equal(blocks.thLeft, 0, "Booktabs must have zero vertical borders");
+  assert.equal(blocks.thRight, 0, "Booktabs must have zero vertical borders");
+  assert.equal(blocks.r1Bottom, 0, "Booktabs inner rows must have zero horizontal borders");
+  assert.equal(blocks.r1Left, 0, "Booktabs cells must have zero vertical borders");
+  assert.ok(blocks.r2Bottom >= 1, "Booktabs bottom rule must be present");
+
+  assert.equal(blocks.ledgerTop, "1px", "Properties ledger must have 1px top border");
+  assert.equal(blocks.ledgerBottom, "1px", "Properties ledger must have 1px bottom border");
+  assert.equal(blocks.ledgerBg, "rgba(0, 0, 0, 0)", "Properties ledger must be transparent");
+
+  assert.equal(blocks.tagRadius, "0px", "D-2b tag must have zero pill radius");
+  assert.equal(blocks.tagBorder, "0px", "D-2b default tag must be unboxed");
+  assert.equal(blocks.newthoughtCaps, "small-caps", "span.newthought must be small-caps");
+
+  assert.equal(blocks.taskDoneDecoration, "none", "D-2c completed task must NOT have strikethrough by default");
+  assert.equal(blocks.taskDoneStrike, "line-through", "body.wf-task-strike must restore strikethrough");
+  assert.equal(blocks.taskCancelDecoration, "line-through", "Cancelled [-] task must have strikethrough");
+
+  assert.equal(blocks.hrTopWidth, "1px", "D-2d horizontal rule must be 1px");
+  assert.ok(blocks.hrWidth <= 150, "D-2d horizontal rule must be a short rule");
+  assert.ok(Math.abs(blocks.hrLeft - (blocks.vw - blocks.hrRight)) <= 2, "D-2d short rule must be centered");
+
+  console.log("[test:0.3.0] Epigraph, Callouts, Duo-Ink Code, Booktabs, Ledger, Tags, Checkboxes & HR OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

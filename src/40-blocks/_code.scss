@@ -1,0 +1,115 @@
+/*
+ * 40-blocks/_code.scss
+ * Unboxed top/bottom 1px hairline code blocks, subtle inline code & keycaps,
+ * and D-2a Duo-Ink syntax typography (default) with `body.wf-syntax-mineral` switch.
+ */
+body {
+  --code-background: transparent;
+  --code-border-width: 0px;
+  --code-border-color: var(--background-modifier-border);
+  --code-radius: 0px;
+  --code-size: 0.85em;
+
+  /* D-2a Default (A): Duo-Ink zero-color syntax palette */
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-punctuation: var(--text-muted);
+  --code-keyword: var(--text-normal);
+  --code-function: var(--text-normal);
+  --code-string: var(--text-muted);
+  --code-value: var(--text-normal);
+  --code-operator: var(--text-muted);
+  --code-property: var(--text-normal);
+  --code-tag: var(--text-normal);
+  --code-important: var(--text-normal);
+}
+
+/* Optional Style Settings switch (D-2a-B): low-chroma Mineral Ink syntax */
+body.wf-syntax-mineral {
+  --code-keyword: var(--color-purple);
+  --code-function: var(--color-blue);
+  --code-string: var(--color-green);
+  --code-value: var(--color-orange);
+  --code-operator: var(--color-red);
+  --code-property: var(--color-cyan);
+  --code-tag: var(--color-red);
+  --code-important: var(--color-orange);
+}
+
+/* 1. Fenced Code Blocks — Reading View */
+.markdown-rendered pre {
+  margin-block: 1.25rem;
+  padding: 0.85rem 0.25rem;
+  border: 0;
+  border-block: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.markdown-rendered pre > code {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--wf-font-mono);
+  font-size: var(--code-size);
+  line-height: 1.58;
+}
+
+/* 2. Fenced Code Blocks — Live Preview */
+.cm-s-obsidian div.HyperMD-codeblock-bg {
+  background-color: transparent;
+  border-inline: 0;
+}
+
+.cm-s-obsidian div.HyperMD-codeblock-begin-bg {
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+}
+
+.cm-s-obsidian div.HyperMD-codeblock-end-bg {
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+}
+
+/* 3. Typographic Syntax Role Differentiation (Duo-Ink weight & slant) */
+.markdown-rendered code :is(.token.keyword, .token.important, .token.atrule),
+.cm-s-obsidian :is(.cm-keyword, .cm-strong.HyperMD-codeblock) {
+  font-weight: 700;
+}
+
+.markdown-rendered code .token.comment,
+.cm-s-obsidian .cm-comment {
+  font-style: italic;
+  color: var(--code-comment);
+}
+
+body:not(.wf-syntax-mineral) .markdown-rendered code .token.function,
+body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee {
+  text-decoration: underline 1px var(--background-modifier-border);
+  text-underline-offset: 3px;
+}
+
+/* 4. Inline Code & Keycaps */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  padding: 0.08em 0.32em;
+  border: 0;
+  border-radius: 0;
+  background-color: color-mix(in oklch, var(--wf-ink) 4.5%, transparent);
+  font-family: var(--wf-font-mono);
+  font-size: 0.85em;
+  color: var(--text-normal);
+}
+
+.markdown-rendered kbd,
+.cm-s-obsidian kbd {
+  padding: 0.06em 0.36em;
+  border: 1px solid var(--background-modifier-border);
+  border-bottom-width: 2px;
+  border-radius: 0;
+  background-color: transparent;
+  font-family: var(--wf-font-mono);
+  font-size: 0.8em;
+  color: var(--text-normal);
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waitforit 0.3.0 — Editorial Content Blocks Harness</title>
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body class="theme-light mod-macos is-focused is-left-sidedock-collapsed">
+  <div class="app-container">
+    <div class="horizontal-main-container">
+      <div class="workspace">
+        <main class="workspace-split mod-vertical mod-root">
+          <div class="workspace-tabs mod-active">
+            <div class="workspace-tab-container">
+              <div class="workspace-leaf mod-active">
+                <div class="workspace-leaf-content" data-type="markdown">
+                  <div class="view-content">
+                    <div class="markdown-reading-view">
+                      <div class="markdown-preview-view markdown-rendered is-readable-line-width show-indentation-guide">
+                        <div class="markdown-preview-sizer markdown-preview-section">
+                          <!-- Properties Ledger -->
+                          <div class="metadata-container" id="ledger">
+                            <div class="metadata-properties-heading">Properties</div>
+                            <div class="metadata-content">
+                              <div class="metadata-property"><span class="metadata-property-key">author</span><span class="metadata-property-value">Edward R. Tufte</span></div>
+                            </div>
+                          </div>
+
+                          <h1>内容块样张 · Editorial Content Blocks</h1>
+
+                          <!-- Epigraph -->
+                          <div class="callout" data-callout="epigraph" id="epigraph">
+                            <div class="callout-title" id="epigraph-title">
+                              <div class="callout-icon"><svg width="16" height="16"></svg></div>
+                              <div class="callout-title-inner">— Edward R. Tufte, Beautiful Evidence</div>
+                            </div>
+                            <div class="callout-content" id="epigraph-body">
+                              <p>Good design is clear thinking made visible; 好的版式让推理自然浮现。</p>
+                            </div>
+                          </div>
+
+                          <p>
+                            <span class="newthought" id="newthought">In printed monographs</span>，行内穿插
+                            <a href="#typography" class="tag" id="rv-tag">#typography</a> 与按键 <kbd id="rv-kbd">Cmd</kbd> + <kbd>E</kbd>。
+                          </p>
+
+                          <hr id="rv-hr" />
+
+                          <!-- Unboxed Callout -->
+                          <div class="callout" data-callout="note" id="unboxed-callout">
+                            <div class="callout-title"><div class="callout-title-inner">Note · 矿物青黛旁白</div></div>
+                            <div class="callout-content"><p>无底色无外框，仅左侧 2px 矿物墨线。</p></div>
+                          </div>
+
+                          <!-- Fenced Code Block -->
+                          <pre id="rv-pre"><code class="language-js"><span class="token comment" id="tok-cmt">// Duo-Ink zero-color syntax</span>
+<span class="token keyword" id="tok-kw">export function</span> <span class="token function" id="tok-fn">placeMarginalia</span>() {
+  <span class="token keyword">return</span> <span class="token string" id="tok-str">"margin-track"</span>;
+}</code></pre>
+
+                          <!-- Booktabs Table -->
+                          <table id="booktabs">
+                            <thead>
+                              <tr><th id="bt-th1">观测样本</th><th id="bt-th2">竖线数</th><th id="bt-th3">Data-Ink</th></tr>
+                            </thead>
+                            <tbody>
+                              <tr><td id="bt-r1c1">样本甲</td><td id="bt-r1c2">0</td><td>0.84</td></tr>
+                              <tr><td id="bt-r2c1">样本乙</td><td id="bt-r2c2">0</td><td>0.93</td></tr>
+                            </tbody>
+                          </table>
+
+                          <!-- Checkboxes -->
+                          <ul class="contains-task-list">
+                            <li class="task-list-item" data-task=" " id="task-open"><input type="checkbox" class="task-list-item-checkbox" /> 待校勘章节</li>
+                            <li class="task-list-item is-checked" data-task="x" id="task-done"><input type="checkbox" class="task-list-item-checkbox" checked /> 已核对许可证（完成不划线）</li>
+                            <li class="task-list-item is-checked" data-task="/" id="task-half"><input type="checkbox" class="task-list-item-checkbox" checked /> 正在撰写边注</li>
+                            <li class="task-list-item is-checked" data-task="-" id="task-cancel"><input type="checkbox" class="task-list-item-checkbox" checked /> 已放弃的旧方案</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -8,8 +8,12 @@
 @use "20-workspace/modals-menus";
 @use "30-prose/tufte-grid";
 @use "30-prose/headings-rhythm";
+@use "40-blocks/epigraph-and-callouts";
 @use "30-prose/marginalia";
 @use "30-prose/links";
 @use "30-prose/selection-and-search";
+@use "40-blocks/code";
+@use "40-blocks/tables-and-ledger";
+@use "40-blocks/tags-tasks-lists";
 @use "40-blocks/fullwidth-media";
 @use "60-utilities/cssclasses";
