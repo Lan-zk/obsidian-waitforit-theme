@@ -2,7 +2,7 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
-## [0.1.0-rc.1] —「纸与墨」
+## [0.1.0] — 2026-11-27「纸与墨」
 
 ### Added
 - Built modular Dart Sass pipeline (`scripts/build.mjs`, `scripts/encode-assets.mjs`), `stylelint-config-obsidianmd` zero-warning lint gate, budget guardrails (`<= 250 KB`, `:has() <= 8`, `!important = 0`), and headless Chrome offline DOM harness (`npm run check`, `npm run shots`).
