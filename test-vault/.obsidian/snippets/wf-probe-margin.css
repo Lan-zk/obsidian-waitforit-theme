@@ -1,8 +1,12 @@
 /*
  * Waitforit Experimental Probe A (T1-14 / Spike S1 — Centered Main Column + Outer Marginalia)
- * Keeps the Main Column (41rem) strictly centered at all times (ADR-0004), while floating
- * [data-callout="margin"] into the natural right-hand whitespace in Reading View and Live Preview.
- * Not bundled in theme.css for 0.1.0.
+ * Keeps the Main Column (41rem) strictly centered at all times (ADR-0004).
+ *
+ * Key Obsidian CM6 fix:
+ * Obsidian's app.css sets `.cm-content > * { margin: 0 !important }`, which zeroes any
+ * negative margin placed directly on `.cm-embed-block.cm-callout` and traps the float
+ * inside the paragraph. Instead, set the outer `.cm-embed-block` wrapper to `display: inline`
+ * and place `float: right` + negative `margin-inline-end` on the inner `.callout[data-callout="margin"]`.
  */
 
 body {
@@ -19,47 +23,82 @@ body {
   margin-inline: auto;
 }
 
-/* 2. Reading View: float [!margin] into the natural right margin without shifting Main Column */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-content {
+  overflow: visible;
+}
+
+/* 2. Reading View: dissolve .el-div wrapper via inline flow so consecutive notes share float context */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child wrapper */
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:has(> .callout[data-callout="margin"]) {
+  display: inline;
+}
+
 .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] {
   float: right;
   clear: right;
   width: var(--wf-margin-width);
-  margin-right: calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
-  margin-block: 0.2rem 1rem;
+  margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+  margin-block: 0.15rem 0.9rem;
   padding: 0;
   border: 0;
   background: transparent;
+  box-shadow: none;
   font-family: var(--wf-font-marginalia);
   font-size: 0.86rem;
   line-height: 1.58;
   color: var(--text-muted);
 }
 
-.markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] > .callout-title {
-  display: none;
-}
-
-/* 3. Live Preview: float unfocused [!margin] callout blocks; revert inline while editing */
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S1 */
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {
-  float: right;
-  clear: right;
-  width: var(--wf-margin-width);
-  margin-right: calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
-  margin-block: 0.2rem 1rem;
-  z-index: 2;
-}
-
+/* 3. Live Preview base styling for margin callout */
 .markdown-source-view.mod-cm6.is-readable-line-width .callout[data-callout="margin"] {
   padding: 0;
   border: 0;
   background: transparent;
+  box-shadow: none;
   font-family: var(--wf-font-marginalia);
   font-size: 0.86rem;
   line-height: 1.58;
   color: var(--text-muted);
 }
 
+.markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] > .callout-title,
 .markdown-source-view.mod-cm6.is-readable-line-width .callout[data-callout="margin"] > .callout-title {
   display: none;
+}
+
+.markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] .callout-content > p:first-child,
+.markdown-source-view.mod-cm6.is-readable-line-width .callout[data-callout="margin"] .callout-content > p:first-child {
+  margin-top: 0;
+}
+
+/* 4. Live Preview: inline unfocused .cm-embed-block; float inner .callout outside .cm-content */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S1 */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {
+  display: inline;
+  contain: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S1 */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .markdown-rendered {
+  display: inline;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S1 */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .edit-block-button {
+  display: none;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S1 */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .markdown-rendered > .callout[data-callout="margin"] {
+  float: right;
+  clear: right;
+  position: relative;
+  z-index: 4;
+  width: var(--wf-margin-width);
+  margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+  margin-block: 0.15rem 0.9rem;
 }

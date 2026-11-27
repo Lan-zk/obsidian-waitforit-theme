@@ -2,107 +2,105 @@
  * 30-prose/_headings-rhythm.scss
  * Tufte H1-H6 hierarchy, upright CJK Kaiti emphasis, CJK-Latin autospace, and code voice.
  */
-@layer wf.prose {
-  .markdown-rendered,
-  .markdown-source-view.mod-cm6 .cm-scroller {
-    font-family: var(--font-text-theme);
-    line-height: var(--line-height-normal);
-    text-autospace: normal;
-    text-spacing-trim: space-first;
-  }
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-family: var(--font-text-theme);
+  line-height: var(--line-height-normal);
+  text-autospace: normal;
+  text-spacing-trim: space-first;
+}
 
-  body.wf-no-autospace .markdown-rendered,
-  body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
-    text-autospace: no-autospace;
-    text-spacing-trim: space-all;
-  }
+body.wf-no-autospace .markdown-rendered,
+body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
 
-  .inline-title {
-    font-family: var(--inline-title-font);
-    font-size: var(--inline-title-size);
-    font-weight: var(--inline-title-weight);
-    font-style: var(--inline-title-style);
-    line-height: var(--inline-title-line-height);
-    letter-spacing: -0.005em;
-  }
+.inline-title {
+  font-family: var(--inline-title-font);
+  font-size: var(--inline-title-size);
+  font-weight: var(--inline-title-weight);
+  font-style: var(--inline-title-style);
+  line-height: var(--inline-title-line-height);
+  letter-spacing: -0.005em;
+}
 
-  .markdown-rendered h1,
-  .HyperMD-header-1 {
-    font-family: var(--h1-font);
-    font-size: var(--h1-size);
-    font-weight: var(--h1-weight);
-    font-style: normal;
-    line-height: var(--h1-line-height);
-  }
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  font-family: var(--h1-font);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  font-style: normal;
+  line-height: var(--h1-line-height);
+}
 
-  .markdown-rendered h2,
-  .HyperMD-header-2 {
-    font-family: var(--h2-font);
-    font-size: var(--h2-size);
-    font-weight: var(--h2-weight);
-    font-style: italic;
-    line-height: var(--h2-line-height);
-  }
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  font-family: var(--h2-font);
+  font-size: var(--h2-size);
+  font-weight: var(--h2-weight);
+  font-style: italic;
+  line-height: var(--h2-line-height);
+}
 
-  .markdown-rendered h3,
-  .HyperMD-header-3 {
-    font-family: var(--h3-font);
-    font-size: var(--h3-size);
-    font-weight: var(--h3-weight);
-    font-style: italic;
-    line-height: var(--h3-line-height);
-  }
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  font-family: var(--h3-font);
+  font-size: var(--h3-size);
+  font-weight: var(--h3-weight);
+  font-style: italic;
+  line-height: var(--h3-line-height);
+}
 
-  .markdown-rendered h4,
-  .HyperMD-header-4 {
-    font-family: var(--h4-font);
-    font-size: var(--h4-size);
-    font-weight: var(--h4-weight);
-    font-style: normal;
-    font-variant-caps: small-caps;
-    letter-spacing: 0.04em;
-  }
+.markdown-rendered h4,
+.HyperMD-header-4 {
+  font-family: var(--h4-font);
+  font-size: var(--h4-size);
+  font-weight: var(--h4-weight);
+  font-style: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
 
-  .markdown-rendered h5,
-  .HyperMD-header-5 {
-    font-family: var(--h5-font);
-    font-size: var(--h5-size);
-    font-weight: var(--h5-weight);
-    font-style: normal;
-    font-variant-caps: small-caps;
-    letter-spacing: 0.05em;
-  }
+.markdown-rendered h5,
+.HyperMD-header-5 {
+  font-family: var(--h5-font);
+  font-size: var(--h5-size);
+  font-weight: var(--h5-weight);
+  font-style: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+}
 
-  .markdown-rendered h6,
-  .HyperMD-header-6 {
-    font-family: var(--h6-font);
-    font-size: var(--h6-size);
-    font-weight: var(--h6-weight);
-    font-style: normal;
-    font-variant-caps: small-caps;
-    letter-spacing: 0.06em;
-    color: var(--h6-color);
-  }
+.markdown-rendered h6,
+.HyperMD-header-6 {
+  font-family: var(--h6-font);
+  font-size: var(--h6-size);
+  font-weight: var(--h6-weight);
+  font-style: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--h6-color);
+}
 
-  /* Latin true ET Book Italic + CJK upright Kaiti (zero synthetic slant) */
-  .markdown-rendered em,
-  .markdown-rendered i,
-  .markdown-rendered cite,
-  .cm-s-obsidian span.cm-em {
-    font-family: var(--wf-font-italic);
-    font-style: italic;
-  }
+/* Latin true ET Book Italic + CJK upright Kaiti (zero synthetic slant) */
+.markdown-rendered em,
+.markdown-rendered i,
+.markdown-rendered cite,
+.cm-s-obsidian span.cm-em {
+  font-family: var(--wf-font-italic);
+  font-style: italic;
+}
 
-  .markdown-rendered strong,
-  .markdown-rendered b,
-  .cm-s-obsidian span.cm-strong {
-    font-weight: 700;
-  }
+.markdown-rendered strong,
+.markdown-rendered b,
+.cm-s-obsidian span.cm-strong {
+  font-weight: 700;
+}
 
-  /* Quiet monospace Markdown formatting tokens in Live Preview */
-  .cm-s-obsidian span.cm-formatting {
-    font-family: var(--wf-font-mono);
-    font-style: normal;
-    color: var(--text-faint);
-  }
+/* Quiet monospace Markdown formatting tokens in Live Preview */
+.cm-s-obsidian span.cm-formatting {
+  font-family: var(--wf-font-mono);
+  font-style: normal;
+  color: var(--text-faint);
 }

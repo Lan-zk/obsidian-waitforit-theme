@@ -4,100 +4,104 @@
  * Global --background-primary stays opaque for modals/popovers; only .workspace
  * and markdown leaf containers open onto the Veil.
  */
-@layer wf.tokens {
-  body {
-    --wf-veil-center-x: 50%;
-    --wf-veil-center-y: 48%;
-    --wf-veil-size-x: 74%;
-    --wf-veil-size-y: 115%;
-    --wf-veil-alpha-center: 0.985;
-    --wf-veil-alpha-mid: 0.96;
-    --wf-veil-alpha-far: 0.72;
-    --wf-veil-alpha-near: 0.34;
-    --wf-veil-alpha-end: 0;
+body {
+  --wf-veil-center-x: 50%;
+  --wf-veil-center-y: 48%;
+  --wf-veil-size-x: 74%;
+  --wf-veil-size-y: 115%;
+  --wf-veil-alpha-center: 0.985;
+  --wf-veil-alpha-mid: 0.96;
+  --wf-veil-alpha-far: 0.72;
+  --wf-veil-alpha-near: 0.34;
+  --wf-veil-alpha-end: 0;
 
-    --wf-grain-size: 120px;
-  }
-
-  .theme-light {
-    --wf-grain-opacity: 0.06;
-  }
-
-  .theme-dark {
-    --wf-grain-opacity: 0.08;
-  }
+  --wf-grain-size: 120px;
 }
 
-@layer wf.surfaces {
-  .app-container {
-    background-color: var(--wf-meadow-tint);
-    transition: background-color var(--wf-motion-theme) var(--wf-ease);
-  }
+.theme-light {
+  --wf-grain-opacity: 0.06;
+}
 
-  .workspace {
-    position: relative;
-    isolation: isolate;
-    background-color: transparent;
-  }
+.theme-dark {
+  --wf-grain-opacity: 0.08;
+}
 
-  /* Quiet uniform paper veil on side docks */
-  .workspace-split.mod-left-split,
-  .workspace-split.mod-right-split {
-    background-color: rgb(var(--wf-veil-rgb) / 0.88);
-  }
+.app-container {
+  background-color: var(--wf-meadow-tint);
+  transition: background-color var(--wf-motion-theme) var(--wf-ease);
+}
 
-  /* Per-leaf centered radial Veil on markdown leaves */
-  .workspace-leaf-content[data-type="markdown"] {
-    position: relative;
-    isolation: isolate;
-    background-color: transparent;
-  }
+.workspace {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+}
 
-  .workspace-leaf-content[data-type="markdown"]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(
-      ellipse var(--wf-veil-size-x) var(--wf-veil-size-y) at var(--wf-veil-center-x) var(--wf-veil-center-y),
-      rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-center)) 0%,
-      rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-center)) 45%,
-      rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-mid)) 54%,
-      rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-far)) 68%,
-      rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-near)) 82%,
-      rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-end)) 96%
-    );
-    transition: --wf-veil-rgb var(--wf-motion-theme) var(--wf-ease);
-  }
+/* Quiet uniform paper veil on side docks and ribbon */
+.workspace-ribbon,
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: rgb(var(--wf-veil-rgb) / 0.88);
+}
 
-  .workspace-leaf-content[data-type="markdown"] > .view-header,
-  .workspace-leaf-content[data-type="markdown"] > .view-content {
-    position: relative;
-    z-index: 1;
-    background-color: transparent;
-  }
+/* Per-leaf centered radial Veil on markdown leaves */
+.workspace-leaf-content[data-type="markdown"] {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+}
 
-  /* Static 120x120 paper grain across workspace */
+.workspace-leaf-content[data-type="markdown"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    ellipse var(--wf-veil-size-x) var(--wf-veil-size-y) at var(--wf-veil-center-x) var(--wf-veil-center-y),
+    rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-center)) 0%,
+    rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-center)) 45%,
+    rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-mid)) 54%,
+    rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-far)) 68%,
+    rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-near)) 82%,
+    rgb(var(--wf-veil-rgb) / var(--wf-veil-alpha-end)) 96%
+  );
+  transition: --wf-veil-rgb var(--wf-motion-theme) var(--wf-ease);
+}
+
+.workspace-leaf-content[data-type="markdown"] > .view-header,
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+}
+
+/* Ensure inner markdown views do not paint an opaque sheet over the leaf Veil */
+.workspace-leaf-content[data-type="markdown"] .markdown-reading-view,
+.workspace-leaf-content[data-type="markdown"] .markdown-preview-view,
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view {
+  background-color: transparent;
+}
+
+/* Static 120x120 paper grain across workspace */
+.workspace::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--wf-grain-image);
+  background-size: var(--wf-grain-size) var(--wf-grain-size);
+  background-repeat: repeat;
+  opacity: var(--wf-grain-opacity);
+  transition: opacity var(--wf-motion-theme) var(--wf-ease);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app-container,
+  .workspace-leaf-content[data-type="markdown"]::before,
   .workspace::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background-image: var(--wf-grain-image);
-    background-size: var(--wf-grain-size) var(--wf-grain-size);
-    background-repeat: repeat;
-    opacity: var(--wf-grain-opacity);
-    transition: opacity var(--wf-motion-theme) var(--wf-ease);
-  }
-
-  /* Respect reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    .app-container,
-    .workspace-leaf-content[data-type="markdown"]::before,
-    .workspace::after {
-      transition: none;
-    }
+    transition: none;
   }
 }

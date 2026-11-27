@@ -2,80 +2,78 @@
  * 00-tokens/_mineral-and-radii.scss
  * Zero-radius geometry (except 4px floating menus) and low-chroma OKLCH Mineral Ink (c <= 0.08).
  */
-@layer wf.tokens {
-  body {
-    --radius-s: 0px;
-    --radius-m: 0px;
-    --radius-l: 0px;
-    --radius-xl: 0px;
-    --menu-radius: 4px;
-    --callout-radius: 0px;
-    --input-radius: 0px;
-    --button-radius: 0px;
-    --modal-radius: 0px;
-    --toggle-radius: 0px;
-    --tab-radius: 0px;
-    --tab-radius-active: 0px;
-    --checkbox-radius: 0px;
+body {
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --menu-radius: 4px;
+  --callout-radius: 0px;
+  --input-radius: 0px;
+  --button-radius: 0px;
+  --modal-radius: 0px;
+  --toggle-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --checkbox-radius: 0px;
 
-    --shadow-s: none;
-    --shadow-l: none;
-  }
+  --shadow-s: none;
+  --shadow-l: none;
+}
 
-  .theme-light {
-    /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
-    --color-red: oklch(52% 0.075 28deg);
-    --color-orange: oklch(58% 0.07 58deg);
-    --color-yellow: oklch(64% 0.068 85deg);
-    --color-green: oklch(54% 0.062 155deg);
-    --color-cyan: oklch(55% 0.055 205deg);
-    --color-blue: oklch(50% 0.058 245deg);
-    --color-purple: oklch(52% 0.058 300deg);
-    --color-pink: oklch(55% 0.062 350deg);
+.theme-light {
+  /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
+  --color-red: oklch(52% 0.075 28deg);
+  --color-orange: oklch(58% 0.07 58deg);
+  --color-yellow: oklch(64% 0.068 85deg);
+  --color-green: oklch(54% 0.062 155deg);
+  --color-cyan: oklch(55% 0.055 205deg);
+  --color-blue: oklch(50% 0.058 245deg);
+  --color-purple: oklch(52% 0.058 300deg);
+  --color-pink: oklch(55% 0.062 350deg);
 
-    --text-error: var(--color-red);
-    --text-warning: var(--color-orange);
-    --text-success: var(--color-green);
+  --text-error: var(--color-red);
+  --text-warning: var(--color-orange);
+  --text-success: var(--color-green);
 
-    --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
-    --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 22%, transparent);
-    --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
-    --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
-  }
+  --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
+  --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 22%, transparent);
+  --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
+  --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
+}
 
-  .theme-dark {
-    /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
-    --color-red: oklch(70% 0.072 28deg);
-    --color-orange: oklch(73% 0.068 58deg);
-    --color-yellow: oklch(78% 0.065 85deg);
-    --color-green: oklch(72% 0.058 155deg);
-    --color-cyan: oklch(72% 0.052 205deg);
-    --color-blue: oklch(70% 0.055 245deg);
-    --color-purple: oklch(71% 0.055 300deg);
-    --color-pink: oklch(72% 0.058 350deg);
+.theme-dark {
+  /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
+  --color-red: oklch(70% 0.072 28deg);
+  --color-orange: oklch(73% 0.068 58deg);
+  --color-yellow: oklch(78% 0.065 85deg);
+  --color-green: oklch(72% 0.058 155deg);
+  --color-cyan: oklch(72% 0.052 205deg);
+  --color-blue: oklch(70% 0.055 245deg);
+  --color-purple: oklch(71% 0.055 300deg);
+  --color-pink: oklch(72% 0.058 350deg);
 
-    --text-error: var(--color-red);
-    --text-warning: var(--color-orange);
-    --text-success: var(--color-green);
+  --text-error: var(--color-red);
+  --text-warning: var(--color-orange);
+  --text-success: var(--color-green);
 
-    --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
-    --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 24%, transparent);
-    --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
-    --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
-  }
+  --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
+  --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 24%, transparent);
+  --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
+  --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
+}
 
-  /* E-Ink zero-chroma monochrome override */
-  body.e-ink {
-    --color-red: var(--wf-ink);
-    --color-orange: var(--wf-ink);
-    --color-yellow: var(--wf-ink);
-    --color-green: var(--wf-ink);
-    --color-cyan: var(--wf-ink);
-    --color-blue: var(--wf-ink);
-    --color-purple: var(--wf-ink);
-    --color-pink: var(--wf-ink);
-    --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 12%, transparent);
-    --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
-    --wf-search-match-line: var(--wf-ink);
-  }
+/* E-Ink zero-chroma monochrome override */
+body.e-ink {
+  --color-red: var(--wf-ink);
+  --color-orange: var(--wf-ink);
+  --color-yellow: var(--wf-ink);
+  --color-green: var(--wf-ink);
+  --color-cyan: var(--wf-ink);
+  --color-blue: var(--wf-ink);
+  --color-purple: var(--wf-ink);
+  --color-pink: var(--wf-ink);
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 12%, transparent);
+  --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
+  --wf-search-match-line: var(--wf-ink);
 }

@@ -11,13 +11,23 @@
 }
 
 @container wf-leaf (max-width: 73.99em) {
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S2 */
+  .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:has(> .callout[data-callout="margin"]),
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S2 */
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]),
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S2 */
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .markdown-rendered {
+    display: block;
+  }
+
   .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"],
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child probe for S2 */
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .markdown-rendered > .callout[data-callout="margin"] {
     float: none;
     clear: none;
     width: 100%;
-    margin-right: 0;
+    margin-inline: 0;
+    margin-block: 0.5rem 0.9rem;
     padding-inline-start: 0.9rem;
     border-inline-start: 1px solid var(--background-modifier-border);
   }

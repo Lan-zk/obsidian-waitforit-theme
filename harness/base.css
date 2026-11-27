@@ -1,12 +1,37 @@
 /*
  * Minimal structural harness baseline (clean-room, zero Obsidian proprietary CSS).
- * Wires standard Obsidian CSS custom properties onto representative DOM nodes so
- * theme.css variable mappings and component selectors can be asserted offline.
+ * Deliberately includes unlayered baseline tokens and CM6 `.cm-content > * { margin: 0 !important }`
+ * to catch cascade-layer priority bugs and CM6 embed-block margin resets offline.
  */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+body {
+  --font-text-theme: -apple-system, sans-serif;
+  --font-interface-theme: -apple-system, sans-serif;
+  --font-monospace-theme: monospace;
+  --file-line-width: 700px;
+}
+
+.theme-light {
+  --background-primary: #ffffff;
+  --background-secondary: #f6f6f6;
+  --text-normal: #222222;
+  --text-muted: #666666;
+  --link-color: #7852ee;
+  --link-external-color: #7852ee;
+}
+
+.theme-dark {
+  --background-primary: #1e1e1e;
+  --background-secondary: #262626;
+  --text-normal: #dadada;
+  --text-muted: #999999;
+  --link-color: #a882ff;
+  --link-external-color: #a882ff;
 }
 
 html,
@@ -114,9 +139,20 @@ body.is-left-sidedock-collapsed .mod-left-split {
   line-height: var(--line-height-normal, 1.7);
 }
 
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
-  max-width: var(--file-line-width, 720px);
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+  max-width: var(--file-line-width, 700px);
   margin-inline: auto;
+}
+
+/* Simulate Obsidian's real CM6 direct-child margin lock and embed containment */
+.markdown-source-view.mod-cm6 .cm-content > * {
+  margin: 0 !important;
+}
+
+.cm-embed-block {
+  contain: inline-size;
+  position: relative;
 }
 
 .inline-title {

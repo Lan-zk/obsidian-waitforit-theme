@@ -112,11 +112,17 @@ obsidian-theme/
 └── design/                       # 设计规范与三轮视觉对比看板（round-1~3-visual-board.html）
 ```
 
-### 3.2 原生 `@layer` 级联秩序
-在 `src/theme.scss` 首行声明确定性级联层，杜绝选择器权重堆叠与 `!important`，同时保证用户的未分层 `.obsidian/snippets/*.css` 天然拥有最高覆盖权：
+### 3.2 确定性 `@use` 数字前缀级联秩序（禁用顶层 `@layer`）
+由于 Obsidian 内置的 `app.css` 为**未分层（unlayered）**样式，根据 CSS Cascade Layers 规范，任何包裹在 `@layer` 内的规则都会无条件输给未分层的 `app.css`。因此 `src/theme.scss` **严禁使用顶层 `@layer` 包裹**，而是与 `Velocity` / `Baseline` 一致，通过 `00`–`60` 数字前缀目录的确定性 `@use` 顺序控制内部级联、杜绝 `!important`，同时保证晚于 `theme.css` 加载的用户 `.obsidian/snippets/*.css` 天然拥有更高覆盖权：
 
 ```scss
-@layer wf.tokens, wf.surfaces, wf.workspace, wf.prose, wf.blocks, wf.integrations, wf.utilities;
+@use "00-tokens/...";
+@use "10-surfaces/...";
+@use "20-workspace/...";
+@use "30-prose/...";
+@use "40-blocks/...";
+@use "50-integrations/...";
+@use "60-utilities/...";
 ```
 
 ### 3.3 核心 Design Token 映射契约（Obsidian `1.14+`）

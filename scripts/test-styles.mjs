@@ -270,22 +270,35 @@ await withChrome(async ({ openPage }) => {
     );
   }
 
-  // Probe A + B reading-view geometry sanity check (strictly centered Main Column + outer right Margin Track)
-  const wideProbe = await openPage(PROBE_URL, { width: 1440, height: 800 });
+  // Probe A + B reading-view & Live Preview geometry sanity check
+  const wideProbe = await openPage(PROBE_URL, { width: 1440, height: 920 });
   const wideGeom = await wideProbe.evaluate(() => {
     const sizer = document.querySelector(".markdown-preview-sizer").getBoundingClientRect();
     const p1 = document.getElementById("main-p1").getBoundingClientRect();
+    const p2 = document.getElementById("main-p2").getBoundingClientRect();
     const m1 = document.getElementById("margin-1").getBoundingClientRect();
     const m2 = document.getElementById("margin-2").getBoundingClientRect();
+    const lpContent = document.getElementById("lp-cm-content").getBoundingClientRect();
+    const lpMargin = document.getElementById("lp-margin-1").getBoundingClientRect();
+    const lpLine = document.getElementById("lp-line-after");
+    const range = document.createRange();
+    range.selectNodeContents(lpLine);
+    const lpTextRect = range.getBoundingClientRect();
     return {
       vw: window.innerWidth,
       sizerLeft: sizer.left,
       sizerRight: sizer.right,
+      p1Width: p1.width,
+      p2Width: p2.width,
       p1Right: p1.right,
       m1Left: m1.left,
       m1Right: m1.right,
       m1Bottom: m1.bottom,
       m2Top: m2.top,
+      lpContentRight: lpContent.right,
+      lpContentWidth: lpContent.width,
+      lpMarginLeft: lpMargin.left,
+      lpTextWidth: lpTextRect.width,
     };
   });
   await wideProbe.close();
@@ -293,9 +306,18 @@ await withChrome(async ({ openPage }) => {
     Math.abs(wideGeom.sizerLeft - (wideGeom.vw - wideGeom.sizerRight)) <= 2,
     `Wide probe: Main Column must stay strictly centered (left=${wideGeom.sizerLeft}, rightGap=${wideGeom.vw - wideGeom.sizerRight})`
   );
-  assert.ok(wideGeom.m1Left >= wideGeom.p1Right + 24, "Wide probe: margin-1 must sit in natural right Margin Track");
-  assert.ok(wideGeom.m1Right <= wideGeom.vw - 12, "Wide probe: margin-1 must not clip at right viewport edge");
-  assert.ok(wideGeom.m2Top >= wideGeom.m1Bottom - 1, "Wide probe: consecutive margin notes must not overlap");
+  assert.ok(wideGeom.m1Left >= wideGeom.p1Right + 24, "Wide probe (RV): margin-1 must sit in natural right Margin Track");
+  assert.ok(Math.abs(wideGeom.p2Width - wideGeom.p1Width) <= 2, "Wide probe (RV): paragraph beside margin note must not be narrowed");
+  assert.ok(wideGeom.m1Right <= wideGeom.vw - 12, "Wide probe (RV): margin-1 must not clip at right viewport edge");
+  assert.ok(wideGeom.m2Top >= wideGeom.m1Bottom - 1, "Wide probe (RV): consecutive margin notes must not overlap");
+  assert.ok(
+    wideGeom.lpMarginLeft >= wideGeom.lpContentRight + 24,
+    `Wide probe (LP): lp-margin-1 (${wideGeom.lpMarginLeft}) must sit outside .cm-content (${wideGeom.lpContentRight}) despite margin: 0 !important`
+  );
+  assert.ok(
+    wideGeom.lpTextWidth > wideGeom.lpContentWidth * 0.85,
+    `Wide probe (LP): .cm-line text width (${wideGeom.lpTextWidth}) must not be dented by floated margin note (${wideGeom.lpContentWidth})`
+  );
 
   const narrowProbe = await openPage(PROBE_URL, { width: 960, height: 800 });
   const narrowGeom = await narrowProbe.evaluate(() => {
