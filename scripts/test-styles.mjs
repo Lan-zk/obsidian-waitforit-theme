@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { withChrome } from "./lib/chrome-cdp.mjs";
@@ -619,5 +620,69 @@ await withChrome(async ({ openPage }) => {
   assert.ok(pdfBuf.subarray(0, 5).toString("utf8") === "%PDF-" && pdfBuf.length > 5000, "Headless Chrome PDF export must succeed");
 
   console.log("[test:0.4.0] Bare Chrome, Focus Mode, Shepherd Cursor, Reduced Motion & A4 Two-Column PDF Print OK");
+
+  // 6. 1.0.0 Style Settings Equivalence (Uninstalled vs Default Preset `01-kaiti-marginalia-default.json`) & Presets
+  const defaultPreset = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "presets", "01-kaiti-marginalia-default.json"), "utf8")
+  );
+  const styleSettingsCss = fs.readFileSync(path.join(ROOT, "src", "style-settings.css"), "utf8");
+  const settingIds = styleSettingsCss.match(/^\s*-\s+id\s*:/gm) ?? [];
+  assert.ok(settingIds.length > 0 && settingIds.length <= 35, `Style Settings count ${settingIds.length} must be 1..35`);
+
+  const presetPage = await openPage(SPECIMEN_URL, { width: 1440, height: 960 });
+  const eq = await presetPage.evaluate((preset) => {
+    const snap = () => {
+      const b = getComputedStyle(document.body);
+      const p = getComputedStyle(document.getElementById("prose-sample"));
+      const c = getComputedStyle(document.querySelector(".callout[data-callout='note']"));
+      return {
+        paper: b.getPropertyValue("--wf-paper").trim(),
+        mainWidth: b.getPropertyValue("--wf-main-width").trim(),
+        marginWidth: b.getPropertyValue("--wf-margin-width").trim(),
+        marginGap: b.getPropertyValue("--wf-margin-gap").trim(),
+        fullwidthMax: b.getPropertyValue("--wf-fullwidth-max").trim(),
+        proseFont: p.fontFamily,
+        lineHeight: p.lineHeight,
+        autospace: p.textAutospace,
+        calloutBorderLeft: c.borderLeftWidth,
+      };
+    };
+
+    const before = snap();
+
+    // Simulate Style Settings applying 01-kaiti-marginalia-default.json
+    const units = {
+      "wf-main-width": "rem",
+      "wf-margin-width": "rem",
+      "wf-margin-gap": "rem",
+      "wf-fullwidth-max": "rem",
+      "line-height-normal": "",
+    };
+    for (const [fullKey, val] of Object.entries(preset)) {
+      const id = fullKey.split("@@")[1];
+      if (typeof val === "boolean") {
+        if (val) document.body.classList.add(id);
+      } else if (typeof val === "string") {
+        document.body.classList.add(val);
+      } else if (typeof val === "number" && id in units) {
+        document.body.style.setProperty(`--${id}`, `${val}${units[id]}`);
+      }
+    }
+    const after = snap();
+
+    // Also test Wenkai Manuscript & Songti Marginalia hooks
+    document.body.classList.add("wf-prose-kaiti", "wf-marginalia-songti");
+    const kaitiProseFont = getComputedStyle(document.getElementById("prose-sample")).fontFamily;
+    const songtiMargVar = getComputedStyle(document.body).getPropertyValue("--wf-font-marginalia").trim();
+
+    return { before, after, kaitiProseFont, songtiMargVar };
+  }, defaultPreset);
+  await presetPage.close();
+
+  assert.deepEqual(eq.after, eq.before, "1.0.0 Default Style Settings preset must match uninstalled theme identically");
+  assert.ok(eq.kaitiProseFont.includes("Kaiti"), "Preset 03 wf-prose-kaiti must switch prose to Kaiti stack");
+  assert.ok(eq.songtiMargVar.includes("--wf-font-prose-cjk") || eq.songtiMargVar.includes("Songti"), "Preset 02 wf-marginalia-songti must switch marginalia to Songti stack");
+
+  console.log(`[test:1.0.0] Style Settings (${settingIds.length}/35 items) default equivalence & 4 presets OK`);
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

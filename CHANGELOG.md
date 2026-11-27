@@ -2,6 +2,13 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.0.0] — 2026-11-27「上架」
+
+### Added
+- Added bilingual (`EN / 中文`) Style Settings schema (`src/style-settings.css`, `24 / 35` items) covering surfaces, centered sheet & marginalia geometry, CJK prose/marginalia voices, editorial block toggles (`D-1` / `D-2` / `D-3` alternatives), and Focus / E-Ink modes (`src/60-utilities/_style-settings-hooks.scss`).
+- Added 4 importable Style Settings presets in `presets/` (`01-kaiti-marginalia-default.json`, `02-songti-marginalia.json`, `03-wenkai-manuscript.json`, `04-eink-monochrome.json`) with automated equivalence verification between uninstalled Style Settings and the default preset.
+- Added `.published-container` layout adapter (`src/60-utilities/_publish-layout.scss`) for lightweight `publish.css` (`~28.6 KB`), `512×288` `screenshot.png` community market preview, GitHub Actions CI/Release workflow (`.github/workflows/ci.yml`), and comprehensive bilingual `README.md`.
+
 ## [0.4.0] — 2026-11-27「安静的界面」
 
 ### Added

@@ -1,0 +1,21 @@
+/*
+ * 60-utilities/_style-settings-hooks.scss
+ * Optional body class hooks for Style Settings & curated JSON presets
+ * (`wf-marginalia-songti`, `wf-prose-kaiti`, `wf-no-grain`, `wf-no-veil`).
+ */
+body.wf-prose-kaiti {
+  --wf-font-prose: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+}
+
+body.wf-marginalia-songti {
+  --wf-font-marginalia: "ET Book", var(--wf-font-prose-cjk), Georgia, serif;
+}
+
+body.wf-no-grain::after {
+  display: none;
+}
+
+body.wf-no-veil::before,
+body.wf-no-veil .workspace-leaf-content[data-type="markdown"]::before {
+  display: none;
+}

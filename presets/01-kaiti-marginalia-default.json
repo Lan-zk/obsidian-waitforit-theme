@@ -1,0 +1,22 @@
+{
+  "waitforit-settings@@wf-focus-mode": false,
+  "waitforit-settings@@wf-chrome-solid": false,
+  "waitforit-settings@@wf-system-cursor": false,
+  "waitforit-settings@@e-ink": false,
+  "waitforit-settings@@wf-no-grain": false,
+  "waitforit-settings@@wf-no-veil": false,
+  "waitforit-settings@@wf-main-width": 41,
+  "waitforit-settings@@wf-margin-width": 12.5,
+  "waitforit-settings@@wf-margin-gap": 1.75,
+  "waitforit-settings@@wf-fullwidth-max": 68,
+  "waitforit-settings@@wf-voice-prose": "wf-prose-default",
+  "waitforit-settings@@wf-voice-marginalia": "wf-marginalia-default",
+  "waitforit-settings@@line-height-normal": 1.72,
+  "waitforit-settings@@wf-no-autospace": false,
+  "waitforit-settings@@wf-syntax-mineral": false,
+  "waitforit-settings@@wf-tag-stamp": false,
+  "waitforit-settings@@wf-task-strike": false,
+  "waitforit-settings@@wf-list-guides-always": false,
+  "waitforit-settings@@wf-hr-asterism": false,
+  "waitforit-settings@@wf-print-single": false
+}

@@ -6,6 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SPECIMEN_URL = pathToFileURL(path.join(ROOT, "harness", "specimen.html")).href;
 const PROBE_URL = pathToFileURL(path.join(ROOT, "harness", "probe-margin.html")).href;
 const BLOCKS_URL = pathToFileURL(path.join(ROOT, "harness", "blocks.html")).href;
+const MARKET_URL = pathToFileURL(path.join(ROOT, "harness", "market-preview.html")).href;
 const OUT_DIR = path.join(ROOT, "harness", "output");
 
 const MATRIX = [
@@ -36,4 +37,11 @@ await withChrome(async ({ openPage }) => {
     await page.close();
     console.log(`[shots] saved ${path.relative(ROOT, outPath)}`);
   }
+
+  // Official 512x288 (16:9, 1x scale) Obsidian Community Theme market thumbnail
+  const marketPage = await openPage(MARKET_URL, { width: 512, height: 288, deviceScaleFactor: 1 });
+  const marketOut = path.join(ROOT, "screenshot.png");
+  await marketPage.screenshot(marketOut);
+  await marketPage.close();
+  console.log(`[shots] saved ${path.relative(ROOT, marketOut)} (512x288)`);
 });

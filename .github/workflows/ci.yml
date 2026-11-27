@@ -1,0 +1,54 @@
+name: Build, Check & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["*.*.*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build, stylelint & budget gates
+        run: npm run build && npm run lint && npm run lint:self-test
+
+      - name: Stage release bundle on SemVer tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: npm run release "${GITHUB_REF_NAME}"
+
+      - name: Publish GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release upload "${TAG}" \
+            "dist/release/${TAG}/manifest.json" \
+            "dist/release/${TAG}/theme.css" \
+            "dist/release/${TAG}/publish.css" \
+            "dist/release/${TAG}/CREDITS.md" \
+            --clobber || \
+          gh release create "${TAG}" \
+            "dist/release/${TAG}/manifest.json" \
+            "dist/release/${TAG}/theme.css" \
+            "dist/release/${TAG}/publish.css" \
+            "dist/release/${TAG}/CREDITS.md" \
+            --title "${TAG}" \
+            --generate-notes

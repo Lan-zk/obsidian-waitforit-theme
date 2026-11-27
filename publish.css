@@ -1,5 +1,5 @@
 /*!
- * Waitforit v0.4.0
+ * Waitforit v1.0.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -1559,4 +1559,25 @@ body.is-mobile .clickable-icon {
 body.is-mobile :is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin].is-collapsible > .callout-title {
   min-height: 44px;
   padding-block: 0.45rem;
+}
+
+/*
+ * 60-utilities/_publish-layout.scss
+ * Obsidian Publish container adapter (`.published-container`) enabling centered
+ * `41rem` prose and outer right marginalia (`>= 68.01rem`) without App chrome.
+ */
+.published-container {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.published-container .markdown-rendered {
+  container-type: inline-size;
+  container-name: wf-leaf;
+}
+
+.published-container .markdown-preview-view .markdown-preview-sizer {
+  width: 100%;
+  max-width: var(--wf-main-width, 41rem);
+  margin-inline: auto;
 }

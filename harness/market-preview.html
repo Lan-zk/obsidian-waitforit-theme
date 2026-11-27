@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 512px;
+    height: 288px;
+    overflow: hidden;
+    font-synthesis-style: none;
+  }
+  .frame {
+    position: relative;
+    width: 512px;
+    height: 288px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .half {
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .light {
+    background: radial-gradient(circle at 50% 45%, #faf9f6 0%, #f1efe8 100%);
+    color: #353431;
+    border-right: 1px solid rgb(39 37 34 / 0.14);
+  }
+  .dark {
+    background: radial-gradient(circle at 50% 45%, #282724 0%, #1f1e1c 100%);
+    color: rgb(238 236 231 / 0.88);
+  }
+  .kicker {
+    font-family: "Gill Sans", -apple-system, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .title {
+    font-family: "ET Book", "Songti SC", serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.18;
+    margin-top: 8px;
+  }
+  .subtitle {
+    font-family: "ET Book", "Kaiti SC", serif;
+    font-style: italic;
+    font-size: 12.5px;
+    opacity: 0.78;
+    margin-top: 4px;
+  }
+  .prose {
+    font-family: "ET Book", "Songti SC", serif;
+    font-size: 11px;
+    line-height: 1.65;
+    margin-top: 12px;
+  }
+  .aside {
+    margin-top: 12px;
+    padding-left: 8px;
+    border-left: 1px solid currentColor;
+    opacity: 0.66;
+    font-family: "ET Book", "Kaiti SC", serif;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .table-mini {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Gill Sans", sans-serif;
+    font-size: 9.5px;
+    margin-top: 10px;
+  }
+  .table-mini th {
+    border-top: 1.2px solid currentColor;
+    border-bottom: 0.8px solid rgb(238 236 231 / 0.45);
+    text-align: left;
+    padding: 3px 4px;
+    font-weight: 600;
+  }
+  .table-mini td {
+    border-bottom: 1.2px solid currentColor;
+    padding: 3px 4px;
+    opacity: 0.82;
+  }
+  .foot {
+    font-family: "Commit Mono", monospace;
+    font-size: 8.5px;
+    opacity: 0.48;
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="half light">
+      <div>
+        <div class="kicker">Obsidian Community Theme</div>
+        <div class="title">Waitforit</div>
+        <div class="subtitle">书页与边注 · Paper &amp; Marginalia</div>
+        <p class="prose">居中四十一字宽书宋版心，右侧留白安放文楷眉批；无框无彩，静水流深。</p>
+        <div class="aside">1. 宽屏边注自动入轨，窄屏折为 ⊕ 抽屉；双链以细实线与点线区分。</div>
+      </div>
+      <div class="foot">#faf9f6 · ET Book + Songti / Kaiti</div>
+    </div>
+    <div class="half dark">
+      <div>
+        <div class="kicker">Centered Sheet · Tufte Handout</div>
+        <div class="title" style="font-size:18px; margin-top:10px;">Editorial Clarity</div>
+        <p class="prose">Good design is clear thinking made visible. 暖炭暗纸与素墨代码、学术三线表相得益彰。</p>
+        <table class="table-mini">
+          <thead><tr><th>Voice</th><th>Latin</th><th>CJK</th></tr></thead>
+          <tbody><tr><td>Marginalia</td><td>ET Book</td><td>Upright Kaiti</td></tr></tbody>
+        </table>
+      </div>
+      <div class="foot">#262523 · Commit Mono · Zero !important</div>
+    </div>
+  </div>
+</body>
+</html>

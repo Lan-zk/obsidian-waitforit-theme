@@ -1,5 +1,5 @@
 /*!
- * Waitforit v0.4.0
+ * Waitforit v1.0.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -2088,4 +2088,250 @@ body.is-mobile :is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callo
   padding-block: 0.45rem;
 }
 
-/* Style Settings configuration (populated in 1.0.0) */
+/*
+ * 60-utilities/_style-settings-hooks.scss
+ * Optional body class hooks for Style Settings & curated JSON presets
+ * (`wf-marginalia-songti`, `wf-prose-kaiti`, `wf-no-grain`, `wf-no-veil`).
+ */
+body.wf-prose-kaiti {
+  --wf-font-prose: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+}
+
+body.wf-marginalia-songti {
+  --wf-font-marginalia: "ET Book", var(--wf-font-prose-cjk), Georgia, serif;
+}
+
+body.wf-no-grain::after {
+  display: none;
+}
+
+body.wf-no-veil::before,
+body.wf-no-veil .workspace-leaf-content[data-type=markdown]::before {
+  display: none;
+}
+
+/* @settings
+
+name: Waitforit
+id: waitforit-settings
+settings:
+  - id: wf-sec-surfaces
+    title: Surfaces & Quiet Chrome
+    title.zh: 纸墨表面与安静界面
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: wf-focus-mode
+    title: Focus Mode
+    title.zh: 专注模式（全隐侧栏与状态栏）
+    description: Hide sidebars, ribbon, and status bar; reveal top tab bar only on hover.
+    description.zh: 隐藏功能带、左右侧栏与状态栏，仅在鼠标移至顶部时显影标签栏。
+    type: class-toggle
+    default: false
+
+  - id: wf-chrome-solid
+    title: Always Show Solid Chrome
+    title.zh: 界面常驻清晰显示
+    description: Disable Bare Chrome idle fading on tabs, ribbon, and sidebars.
+    description.zh: 关闭顶栏与侧栏空闲时的淡墨退隐效果，始终保持 100% 实显。
+    type: class-toggle
+    default: false
+
+  - id: wf-system-cursor
+    title: Use System Default Cursor
+    title.zh: 使用系统默认光标
+    description: Replace the shepherd's crook pointer with the OS default arrow cursor.
+    description.zh: 关闭牧羊杖自定义指针，恢复操作系统原生箭头光标。
+    type: class-toggle
+    default: false
+
+  - id: e-ink
+    title: E-Ink Zero-Chroma Mode
+    title.zh: 电子墨水屏零彩模式
+    description: Map all Mineral Ink semantic accents to pure monochrome ink.
+    description.zh: 将所有矿物墨语义色收束为纯黑白素墨，适配墨水屏阅读。
+    type: class-toggle
+    default: false
+
+  - id: wf-no-grain
+    title: Disable Paper Grain Texture
+    title.zh: 关闭静态纸纹颗粒
+    description: Remove the subtle 120px tiled paper grain overlay.
+    description.zh: 移除 120px 静态纸张颗粒纹理层。
+    type: class-toggle
+    default: false
+
+  - id: wf-no-veil
+    title: Disable Radial Paper Veil
+    title.zh: 关闭居中径向纸纱
+    description: Render a flat uniform paper background without radial illumination.
+    description.zh: 关闭书页中心的柔和径向天光过渡，改为均匀纯平纸色。
+    type: class-toggle
+    default: false
+
+  - id: wf-sec-layout
+    title: Centered Sheet & Marginalia
+    title.zh: 居中版心与右侧边注
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: wf-main-width
+    title: Main Column Width (rem)
+    title.zh: 居中正文列宽度（rem）
+    description: Width of the permanently centered prose column when Readable Line Length is on.
+    description.zh: 开启「缩短行长」时居中正文列的宽度（默认 41rem）。
+    type: variable-number-slider
+    default: 41
+    min: 34
+    max: 52
+    step: 1
+    format: rem
+
+  - id: wf-margin-width
+    title: Outer Margin Track Width (rem)
+    title.zh: 右侧外挂边注道宽度（rem）
+    description: Width of floating `[!margin]` and `.sidenote` notes on wide leaves.
+    description.zh: 宽面板下右侧边注的列宽（默认 12.5rem）。
+    type: variable-number-slider
+    default: 12.5
+    min: 10
+    max: 16
+    step: 0.5
+    format: rem
+
+  - id: wf-margin-gap
+    title: Prose-to-Margin Gap (rem)
+    title.zh: 正文与边注间距（rem）
+    description: Horizontal breathing space between centered prose and outer marginalia.
+    description.zh: 居中正文右缘与边注左缘之间的留白间距（默认 1.75rem）。
+    type: variable-number-slider
+    default: 1.75
+    min: 1
+    max: 3
+    step: 0.25
+    format: rem
+
+  - id: wf-fullwidth-max
+    title: Fullwidth Breakout Max Width (rem)
+    title.zh: 对称宽幅块最大宽度（rem）
+    description: Maximum span for `table-wide`, `#full` images, and `|wide` callouts.
+    description.zh: 宽幅表格、#full 宽图与 |wide 展板对称展开的最大宽度（默认 68rem）。
+    type: variable-number-slider
+    default: 68
+    min: 54
+    max: 84
+    step: 2
+    format: rem
+
+  - id: wf-sec-typography
+    title: Typography & CJK Voices
+    title.zh: 中西文声部与排版节奏
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: wf-voice-prose
+    title: CJK Prose Voice
+    title.zh: 中文正文声部
+    description: Choose classic Songti book serif or warm upright Kaiti manuscript voice.
+    description.zh: 选择经典的书宋正文，或全文采用温润文楷手稿风。
+    type: class-select
+    allowEmpty: false
+    default: wf-prose-default
+    options:
+      - label: Songti Book Serif (书宋正文 · 默认)
+        value: wf-prose-default
+      - label: Upright Kaiti Manuscript (全文文楷手稿)
+        value: wf-prose-kaiti
+
+  - id: wf-voice-marginalia
+    title: Marginalia Voice
+    title.zh: 边注与图注声部
+    description: Choose upright Kaiti commentary or small Songti scholarly notes.
+    description.zh: 选择手泽感端正楷书眉批，或严肃学术小号书宋边注。
+    type: class-select
+    allowEmpty: false
+    default: wf-marginalia-default
+    options:
+      - label: Upright Kaiti Marginalia (文楷眉批 · 默认)
+        value: wf-marginalia-default
+      - label: Small Songti Scholarly (小号书宋边注)
+        value: wf-marginalia-songti
+
+  - id: line-height-normal
+    title: Prose Line Height
+    title.zh: 正文行高
+    description: Balanced line height for mixed Latin ET Book and CJK Songti prose.
+    description.zh: 中西文混排正文的垂直行距（默认 1.72）。
+    type: variable-number-slider
+    default: 1.72
+    min: 1.5
+    max: 2.0
+    step: 0.02
+
+  - id: wf-no-autospace
+    title: Disable CJK-Latin Autospace & Punctuation Trim
+    title.zh: 关闭中西文自动微距与标点挤压
+    description: Turn off native `text-autospace` and `text-spacing-trim`.
+    description.zh: 关闭浏览器原生中西文四分之一空格微距与连续全角标点挤压。
+    type: class-toggle
+    default: false
+
+  - id: wf-sec-blocks
+    title: Editorial Blocks & Print
+    title.zh: 内容块细节与打印版式
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: wf-syntax-mineral
+    title: Mineral Ink Code Syntax Coloring
+    title.zh: 代码块启用矿物淡彩高亮
+    description: Switch fenced code blocks from Duo-Ink monochrome to low-chroma Mineral Ink.
+    description.zh: 将代码块从默认零彩素墨雕版切换为低色度矿物淡彩着色（OKLCH c ≤ 0.08）。
+    type: class-toggle
+    default: false
+
+  - id: wf-tag-stamp
+    title: Hairline Stamp Inline Tags
+    title.zh: 行内标签改用发丝方印章
+    description: Frame `#tag` with a 1px zero-radius hairline border.
+    description.zh: 为行内 #tag 加上 0px 直角与 1px 发丝细框。
+    type: class-toggle
+    default: false
+
+  - id: wf-task-strike
+    title: Strikethrough Completed Tasks
+    title.zh: 已完成任务添加删除线
+    description: Use solid ink checkboxes and strikethrough text on `[x]` completed items.
+    description.zh: 将完成态 [x] 改为实心墨块反白勾并为整行文字添加删除线。
+    type: class-toggle
+    default: false
+
+  - id: wf-list-guides-always
+    title: Always Show List Indentation Guides
+    title.zh: 常驻显示多级列表引导线
+    description: Keep 1px vertical list guides visible even when not hovering.
+    description.zh: 平时亦常驻显示多级列表的 1px 淡墨竖向缩进引导线。
+    type: class-toggle
+    default: false
+
+  - id: wf-hr-asterism
+    title: Asterism Horizontal Rules (· · ·)
+    title.zh: 分隔线改用古典三点花饰（· · ·）
+    description: Render Markdown `---` breaks as centered `·   ·   ·` literary asterisms.
+    description.zh: 将 --- 分隔线渲染为居中古典章节三点休止符。
+    type: class-toggle
+    default: false
+
+  - id: wf-print-single
+    title: Single-Column Centered PDF Export
+    title.zh: 导出 PDF 改用对称单列书稿
+    description: Print A4 pages as a centered single column with inline marginalia instead of two-column handout.
+    description.zh: 导出 A4 PDF 时保持正文对称居中单列，边注收归段下（替代默认双栏眉批印本）。
+    type: class-toggle
+    default: false
+
+*/
