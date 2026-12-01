@@ -523,7 +523,7 @@ await withChrome(async ({ openPage }) => {
 
   console.log("[test:0.3.0] Epigraph, Callouts, Duo-Ink Code, Booktabs, Ledger, Tags, Checkboxes & HR OK");
 
-  // 5. 0.4.0 Quiet Interface: Bare Chrome, Focus Mode, Shepherd Cursor Safety, Reduced Motion, Print A4 Two-Column & Mobile
+  // 5. 0.4.0 Quiet Interface: Bare Chrome, Focus Mode, Reduced Motion, Print A4 Two-Column & Mobile
   const chromePage = await openPage(SPECIMEN_URL, { width: 1440, height: 960 });
   const quiet = await chromePage.evaluate(() => {
     const activeTab = document.querySelector(".workspace-tab-header.is-active");
@@ -536,8 +536,6 @@ await withChrome(async ({ openPage }) => {
     const idleInactiveTabOpacity = parseFloat(getComputedStyle(inactiveTab).opacity);
     const idleActiveTreeOpacity = parseFloat(getComputedStyle(activeTree).opacity);
     const idleInactiveTreeOpacity = parseFloat(getComputedStyle(inactiveTree).opacity);
-    const bodyCursor = getComputedStyle(document.body).cursor;
-    const renderedCursor = getComputedStyle(document.querySelector(".markdown-rendered")).cursor;
     const appRegionTab = getComputedStyle(activeTab).getPropertyValue("-webkit-app-region").trim();
 
     document.body.classList.add("wf-focus-mode");
@@ -546,21 +544,14 @@ await withChrome(async ({ openPage }) => {
     const focusTabBarOpacity = parseFloat(getComputedStyle(tabContainer).opacity);
     document.body.classList.remove("wf-focus-mode");
 
-    document.body.classList.add("wf-system-cursor");
-    const systemCursor = getComputedStyle(document.body).cursor;
-    document.body.classList.remove("wf-system-cursor");
-
     return {
       idleActiveTabOpacity,
       idleInactiveTabOpacity,
       idleActiveTreeOpacity,
       idleInactiveTreeOpacity,
-      bodyCursor,
-      renderedCursor,
       appRegionTab,
       focusSidebarDisplay,
       focusTabBarOpacity,
-      systemCursor,
     };
   });
 
@@ -577,20 +568,13 @@ await withChrome(async ({ openPage }) => {
   assert.ok(quiet.idleActiveTabOpacity >= 0.72, "Bare Chrome active tab must stay >= 0.72 legible");
   assert.ok(Math.abs(quiet.idleInactiveTreeOpacity - 0.3) <= 0.02, "Light Bare Chrome inactive tree item must be ~0.30");
   assert.ok(quiet.idleActiveTreeOpacity >= 0.72, "Bare Chrome active tree item must stay >= 0.72 legible");
-  assert.ok(quiet.bodyCursor.includes("data:image/svg+xml"), "Desktop body must use inline SVG shepherd crook cursor");
-  assert.equal(quiet.renderedCursor, "auto", "Reading View prose must preserve native auto/text cursor");
   assert.equal(quiet.appRegionTab, "no-drag", "Interactive tabs must preserve -webkit-app-region: no-drag");
   assert.equal(quiet.focusSidebarDisplay, "none", "Focus Mode must hide sidebars");
   assert.equal(quiet.focusTabBarOpacity, 0, "Focus Mode must fade top tab bar to 0 when idle");
-  assert.equal(quiet.systemCursor, "default", "body.wf-system-cursor must restore system cursor");
   assert.equal(reducedMotionChromeVar, "0ms", "prefers-reduced-motion must zero --wf-motion-chrome");
 
   // Print `@media print` D-3 A4 Two-Column Handout + Real PDF Export
   const printPage = await openPage(MARGIN_URL, { width: 900, height: 1100 });
-  const lpEditorCursor = await printPage.evaluate(() =>
-    getComputedStyle(document.getElementById("lp-cm-content")).cursor
-  );
-  assert.equal(lpEditorCursor, "text", "Live Preview .cm-content must strictly preserve text I-beam cursor");
 
   await printPage.setEmulatedMedia({ media: "print" });
   const printMetrics = await printPage.evaluate(() => {
@@ -619,7 +603,7 @@ await withChrome(async ({ openPage }) => {
   assert.equal(printMetrics.singleM1Float, "none", "body.wf-print-single must switch PDF layout to single-column");
   assert.ok(pdfBuf.subarray(0, 5).toString("utf8") === "%PDF-" && pdfBuf.length > 5000, "Headless Chrome PDF export must succeed");
 
-  console.log("[test:0.4.0] Bare Chrome, Focus Mode, Shepherd Cursor, Reduced Motion & A4 Two-Column PDF Print OK");
+  console.log("[test:0.4.0] Bare Chrome, Focus Mode, Reduced Motion & A4 Two-Column PDF Print OK");
 
   // 6. 1.0.0 Style Settings Equivalence (Uninstalled vs Default Preset `01-kaiti-marginalia-default.json`) & Presets
   const defaultPreset = JSON.parse(

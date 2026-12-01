@@ -26,14 +26,6 @@ settings:
     type: class-toggle
     default: false
 
-  - id: wf-system-cursor
-    title: Use System Default Cursor
-    title.zh: 使用系统默认光标
-    description: Replace the shepherd's crook pointer with the OS default arrow cursor.
-    description.zh: 关闭牧羊杖自定义指针，恢复操作系统原生箭头光标。
-    type: class-toggle
-    default: false
-
   - id: e-ink
     title: E-Ink Zero-Chroma Mode
     title.zh: 电子墨水屏零彩模式

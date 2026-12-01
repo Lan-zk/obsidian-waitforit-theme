@@ -624,10 +624,6 @@ body {
   counter-reset: wf-sidenote;
 }
 
-.markdown-source-view.mod-cm6 .cm-content {
-  cursor: text;
-}
-
 /* Centered Main Column only when Readable Line Length is active */
 .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
@@ -652,7 +648,6 @@ body {
   line-height: var(--line-height-normal);
   text-autospace: normal;
   text-spacing-trim: space-first;
-  cursor: auto;
 }
 
 body.wf-no-autospace .markdown-rendered,
@@ -1751,9 +1746,8 @@ body {
   box-shadow: none;
 }
 
-/* PDF Viewer Isolation: protect native cursor, controls, and page rendering */
+/* PDF Viewer Isolation: protect controls and page rendering */
 .pdf-container {
-  cursor: default;
   font-family: var(--wf-font-ui);
 }
 
@@ -1823,43 +1817,9 @@ body {
 }
 
 /*
- * 10-surfaces/_cursor-and-motion.scss
- * Shepherd's crook cursor with strict I-beam / resize safety boundaries,
- * crisp global keyboard focus rings, and `prefers-reduced-motion` / `forced-colors` guards.
+ * 10-surfaces/_focus-and-motion.scss
+ * Crisp global keyboard focus rings and `prefers-reduced-motion` / `forced-colors` guards.
  */
-.theme-light {
-  --wf-cursor-crook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 29L16 9C17.5 4 20.5 2.5 24 3.5C28.5 4.8 29.5 10 26.5 12.5C24.5 14 22.5 13.4 21.8 11.7' fill='none' stroke='%23faf9f6' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 29L16 9C17.5 4 20.5 2.5 24 3.5C28.5 4.8 29.5 10 26.5 12.5C24.5 14 22.5 13.4 21.8 11.7' fill='none' stroke='%23353431' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 23 3, default;
-}
-
-.theme-dark {
-  --wf-cursor-crook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 29L16 9C17.5 4 20.5 2.5 24 3.5C28.5 4.8 29.5 10 26.5 12.5C24.5 14 22.5 13.4 21.8 11.7' fill='none' stroke='%23262523' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 29L16 9C17.5 4 20.5 2.5 24 3.5C28.5 4.8 29.5 10 26.5 12.5C24.5 14 22.5 13.4 21.8 11.7' fill='none' stroke='%23eeece7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 23 3, default;
-}
-
-body:not(.is-mobile, .wf-system-cursor) {
-  --cursor: var(--wf-cursor-crook);
-  cursor: var(--cursor);
-}
-
-body.wf-system-cursor {
-  --cursor: default;
-  cursor: default;
-}
-
-/* Strict safety boundaries: text inputs and splitters */
-textarea,
-[contenteditable=true],
-input:is([type=text], [type=search], [type=url], [type=email], [type=number], [type=password], :not([type])) {
-  cursor: text;
-}
-
-.workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
-  cursor: row-resize;
-}
-
-.workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
-  cursor: col-resize;
-}
-
 /* Global Keyboard Focus Ring (zero-radius hairline) */
 :is(button, a, input, select, textarea, [tabindex], .clickable-icon, .workspace-tab-header, .tree-item-self):focus-visible {
   outline: var(--wf-focus-width, 1px) solid var(--text-normal);
@@ -2135,14 +2095,6 @@ settings:
     title.zh: 界面常驻清晰显示
     description: Disable Bare Chrome idle fading on tabs, ribbon, and sidebars.
     description.zh: 关闭顶栏与侧栏空闲时的淡墨退隐效果，始终保持 100% 实显。
-    type: class-toggle
-    default: false
-
-  - id: wf-system-cursor
-    title: Use System Default Cursor
-    title.zh: 使用系统默认光标
-    description: Replace the shepherd's crook pointer with the OS default arrow cursor.
-    description.zh: 关闭牧羊杖自定义指针，恢复操作系统原生箭头光标。
     type: class-toggle
     default: false
 

@@ -64,8 +64,7 @@ body {
   box-shadow: none;
 }
 
-/* PDF Viewer Isolation: protect native cursor, controls, and page rendering */
+/* PDF Viewer Isolation: protect controls and page rendering */
 .pdf-container {
-  cursor: default;
   font-family: var(--wf-font-ui);
 }
