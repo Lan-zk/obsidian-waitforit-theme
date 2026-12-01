@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.0.0
+ * Waitforit v1.1.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -220,6 +220,18 @@ body {
   --checkbox-radius: 0px;
   --shadow-s: none;
   --shadow-l: none;
+  /*
+   * Obsidian 1.14+ native six-color highlights (`==🔴text==`): pigment slots alias
+   * the Mineral Ink palette, so `.theme-dark` re-inking and the E-Ink `--color-*`
+   * collapse carry through automatically. `--wf-hl-strength` is the wash percentage.
+   */
+  --wf-hl-red: var(--color-red);
+  --wf-hl-orange: var(--color-orange);
+  --wf-hl-yellow: var(--color-yellow);
+  --wf-hl-green: var(--color-green);
+  --wf-hl-blue: var(--color-blue);
+  --wf-hl-purple: var(--color-purple);
+  --wf-hl-strength: 24%;
 }
 
 .theme-light {
@@ -236,7 +248,8 @@ body {
   --text-warning: var(--color-orange);
   --text-success: var(--color-green);
   --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
-  --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 22%, transparent);
+  /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
   --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
 }
@@ -255,7 +268,8 @@ body {
   --text-warning: var(--color-orange);
   --text-success: var(--color-green);
   --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
-  --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 24%, transparent);
+  /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 11%, transparent);
   --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
 }
@@ -271,6 +285,8 @@ body.e-ink {
   --color-purple: var(--wf-ink);
   --color-pink: var(--wf-ink);
   --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 12%, transparent);
+  /* E-Ink: six pigment slots already collapse to ink via --color-*; flatten the wash too */
+  --wf-hl-strength: 10%;
   --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
   --wf-search-match-line: var(--wf-ink);
 }
@@ -858,7 +874,7 @@ body {
 
 /*
  * 30-prose/_selection-and-search.scss
- * Soft ink wash selection, Mineral Ink ==highlight==, and search match underline.
+ * Soft ink wash selection, Mineral Ink highlights (plain wash + native six-color), and search match underline.
  */
 ::selection {
   background-color: var(--text-selection);
@@ -872,6 +888,60 @@ mark,
   color: var(--text-normal);
   border-radius: 0;
   padding-inline: 0.14em;
+}
+
+/*
+ * Obsidian 1.14+ native six-color highlights (`==🔴text==` emoji syntax).
+ * Reading view emits `mark[data-highlight="red"]`; Live Preview `.cm-highlight-red`.
+ * Pigments come from the --wf-hl-* Mineral Ink slots (see 00-tokens); zero inline
+ * padding keeps CM6 formatting-widget fragments seamless inside one highlight.
+ */
+mark[data-highlight=red],
+.cm-s-obsidian span.cm-highlight-red {
+  background-color: color-mix(in oklch, var(--wf-hl-red) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=orange],
+.cm-s-obsidian span.cm-highlight-orange {
+  background-color: color-mix(in oklch, var(--wf-hl-orange) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=yellow],
+.cm-s-obsidian span.cm-highlight-yellow {
+  background-color: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=green],
+.cm-s-obsidian span.cm-highlight-green {
+  background-color: color-mix(in oklch, var(--wf-hl-green) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=blue],
+.cm-s-obsidian span.cm-highlight-blue {
+  background-color: color-mix(in oklch, var(--wf-hl-blue) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=purple],
+.cm-s-obsidian span.cm-highlight-purple {
+  background-color: color-mix(in oklch, var(--wf-hl-purple) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
 }
 
 .search-result-file-matched-text,
@@ -1462,6 +1532,11 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   img,
   .callout {
     break-inside: avoid;
+  }
+  /* Plain wash and six-color Mineral highlights must keep their ink on paper */
+  .markdown-rendered mark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {

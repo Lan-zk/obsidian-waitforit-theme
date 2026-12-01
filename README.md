@@ -20,6 +20,8 @@
   - CJK-first shared punctuation (`“ ” ‘ ’ — … ·`) plus native `text-autospace: normal` and `text-spacing-trim: space-first`.
 - **Editorial Content Blocks（无框学术内容块）**
   - Inverted epigraphs (`> [!epigraph] — Attribution`), `<span class="newthought">` small-caps lead-ins, unboxed `2px` Mineral Ink callouts (`OKLCH c <= 0.08`), Duo-Ink hairline code blocks, **Booktabs** three-rule tables (`lining-nums tabular-nums`), archival Properties colophon ledger, unboxed `#tag`, and 7-state pen-mark checkboxes (`[ ]`, `[x]`, `[/]`, `[-]`, `[>]`, `[!]`, `[?]`).
+- **Six-Color Mineral Highlights（原生六色矿物墨高亮）**
+  - Obsidian `1.14+` native `==🔴colored==` highlights re-inked with low-chroma Mineral pigments in **both Reading View and Live Preview**, with E-Ink mono collapse, A4 print washes, and Obsidian Publish support; plain `==highlights==` render as a faint pencil-ink wash (未分类), visually distinct from keyed 🟡 highlights.
 - **Quiet Bare Chrome & Print Handout（淡墨退隐界面与 A4 双栏讲义打印）**
   - Inactive tabs, ribbon, and sidebars recede to a soft whisper (`30%` light / `38%` dark) while active items remain `>= 78%` legible, restoring to `100%` on hover or keyboard focus (`:focus-within`).
   - Built-in `@media print` exports notes as an A4 Tufte two-column handout (or single-column manuscript via Style Settings).
@@ -50,6 +52,19 @@
 - **Per-note wide tables / images**: add `cssclasses: [table-wide]` or `cssclasses: [img-wide]` (or `fullwidth`) in YAML frontmatter.
 - **Single wide block**: `> [!note|wide] Title` or `![[diagram.svg#full]]` / `![alt|wide](chart.png)`.
 - **Dark-mode chart inversion / paper multiply**: `![[chart.svg#invert]]` (inverts in dark mode) or `![[sketch.png#blend]]` (multiplies onto warm paper in light mode).
+
+### 4. Six-Color Mineral Highlights · 六色矿物墨高亮
+
+Obsidian `1.14+` natively colors a highlight when a color emoji hugs the opening marks:
+
+```markdown
+==🟡若你寻求安宁，少做一些==   ← 🟡 keyed 主旨（mineral yellow wash）
+==🔴周五前重读第二卷==         ← 🔴 keyed 待办（mineral red wash）
+==还有待分类的普通高亮==       ← plain，faint pencil-ink wash（未分类）
+```
+
+- The emoji must sit **immediately after `==`** (one space breaks the highlight entirely); the right-click Format menu, the `==` suggester, and per-color hotkeys are all native interactions.
+- Waitforit re-inks all six slots (`--wf-hl-red/orange/yellow/green/blue/purple`) with Mineral Ink and exposes them, plus a strength slider (`--wf-hl-strength`), in Style Settings — keep custom colors within the same hue neighborhood (vermilion yes, cyan no): the emoji is the color promise stored in the file.
 
 ---
 

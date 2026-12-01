@@ -2,6 +2,18 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.0] — 2026-12-01「六色矿物墨」
+
+### Added
+
+- Re-inked Obsidian `1.14+` native six-color highlights (`==🔴text==` emoji syntax) with low-chroma Mineral Ink pigments in **both Reading View (`mark[data-highlight]`) and Live Preview (`.cm-highlight-*`)**, via `--wf-hl-*` pigment slots aliasing the Mineral palette plus a `--wf-hl-strength` wash percentage (`src/00-tokens/_mineral-and-radii.scss`, `src/30-prose/_selection-and-search.scss`); zero inline padding keeps CM6 formatting-widget fragments seamless inside one highlight.
+- Added bilingual Style Settings section "Six-Color Mineral Highlights": one strength slider (`10–45%`) and six light/dark `variable-themed-color` pigment pickers (`src/style-settings.css`).
+- Added `print-color-adjust: exact` so plain washes and six-color highlights keep their ink on A4 print / PDF export (`src/60-utilities/_print-and-mobile.scss`); `publish.css` inherits the same slots for Obsidian Publish (colored highlights natively rendered since Publish `2026-10-27`).
+
+### Changed
+
+- Plain `==highlights==` now render as a faint pencil-ink wash (`--wf-ink 9%` light / `11%` dark) instead of mineral yellow, visually separating "未分类 first-pass" from keyed 🟡 highlights for two-pass reading; the E-Ink preset collapses the six pigments and the wash to uniform mono ink (`--wf-hl-strength: 10%`).
+
 ## [1.0.0] — 2026-11-27「上架」
 
 ### Added

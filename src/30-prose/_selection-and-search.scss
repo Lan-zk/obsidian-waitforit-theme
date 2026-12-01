@@ -1,6 +1,6 @@
 /*
  * 30-prose/_selection-and-search.scss
- * Soft ink wash selection, Mineral Ink ==highlight==, and search match underline.
+ * Soft ink wash selection, Mineral Ink highlights (plain wash + native six-color), and search match underline.
  */
 ::selection {
   background-color: var(--text-selection);
@@ -14,6 +14,22 @@ mark,
   color: var(--text-normal);
   border-radius: 0;
   padding-inline: 0.14em;
+}
+
+/*
+ * Obsidian 1.14+ native six-color highlights (`==🔴text==` emoji syntax).
+ * Reading view emits `mark[data-highlight="red"]`; Live Preview `.cm-highlight-red`.
+ * Pigments come from the --wf-hl-* Mineral Ink slots (see 00-tokens); zero inline
+ * padding keeps CM6 formatting-widget fragments seamless inside one highlight.
+ */
+@each $name in ("red", "orange", "yellow", "green", "blue", "purple") {
+  mark[data-highlight="#{$name}"],
+  .cm-s-obsidian span.cm-highlight-#{$name} {
+    background-color: color-mix(in oklch, var(--wf-hl-#{$name}) var(--wf-hl-strength), transparent);
+    color: var(--text-normal);
+    border-radius: 0;
+    padding-inline: 0;
+  }
 }
 
 .search-result-file-matched-text,

@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.0.0
+ * Waitforit v1.1.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -264,6 +264,18 @@ body {
   --checkbox-radius: 0px;
   --shadow-s: none;
   --shadow-l: none;
+  /*
+   * Obsidian 1.14+ native six-color highlights (`==🔴text==`): pigment slots alias
+   * the Mineral Ink palette, so `.theme-dark` re-inking and the E-Ink `--color-*`
+   * collapse carry through automatically. `--wf-hl-strength` is the wash percentage.
+   */
+  --wf-hl-red: var(--color-red);
+  --wf-hl-orange: var(--color-orange);
+  --wf-hl-yellow: var(--color-yellow);
+  --wf-hl-green: var(--color-green);
+  --wf-hl-blue: var(--color-blue);
+  --wf-hl-purple: var(--color-purple);
+  --wf-hl-strength: 24%;
 }
 
 .theme-light {
@@ -280,7 +292,8 @@ body {
   --text-warning: var(--color-orange);
   --text-success: var(--color-green);
   --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
-  --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 22%, transparent);
+  /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
   --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
 }
@@ -299,7 +312,8 @@ body {
   --text-warning: var(--color-orange);
   --text-success: var(--color-green);
   --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
-  --text-highlight-bg: color-mix(in oklch, var(--color-yellow) 24%, transparent);
+  /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 11%, transparent);
   --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
 }
@@ -315,6 +329,8 @@ body.e-ink {
   --color-purple: var(--wf-ink);
   --color-pink: var(--wf-ink);
   --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 12%, transparent);
+  /* E-Ink: six pigment slots already collapse to ink via --color-*; flatten the wash too */
+  --wf-hl-strength: 10%;
   --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
   --wf-search-match-line: var(--wf-ink);
 }
@@ -1181,7 +1197,7 @@ body {
 
 /*
  * 30-prose/_selection-and-search.scss
- * Soft ink wash selection, Mineral Ink ==highlight==, and search match underline.
+ * Soft ink wash selection, Mineral Ink highlights (plain wash + native six-color), and search match underline.
  */
 ::selection {
   background-color: var(--text-selection);
@@ -1195,6 +1211,60 @@ mark,
   color: var(--text-normal);
   border-radius: 0;
   padding-inline: 0.14em;
+}
+
+/*
+ * Obsidian 1.14+ native six-color highlights (`==🔴text==` emoji syntax).
+ * Reading view emits `mark[data-highlight="red"]`; Live Preview `.cm-highlight-red`.
+ * Pigments come from the --wf-hl-* Mineral Ink slots (see 00-tokens); zero inline
+ * padding keeps CM6 formatting-widget fragments seamless inside one highlight.
+ */
+mark[data-highlight=red],
+.cm-s-obsidian span.cm-highlight-red {
+  background-color: color-mix(in oklch, var(--wf-hl-red) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=orange],
+.cm-s-obsidian span.cm-highlight-orange {
+  background-color: color-mix(in oklch, var(--wf-hl-orange) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=yellow],
+.cm-s-obsidian span.cm-highlight-yellow {
+  background-color: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=green],
+.cm-s-obsidian span.cm-highlight-green {
+  background-color: color-mix(in oklch, var(--wf-hl-green) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=blue],
+.cm-s-obsidian span.cm-highlight-blue {
+  background-color: color-mix(in oklch, var(--wf-hl-blue) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+mark[data-highlight=purple],
+.cm-s-obsidian span.cm-highlight-purple {
+  background-color: color-mix(in oklch, var(--wf-hl-purple) var(--wf-hl-strength), transparent);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
 }
 
 .search-result-file-matched-text,
@@ -1955,6 +2025,11 @@ body {
   .callout {
     break-inside: avoid;
   }
+  /* Plain wash and six-color Mineral highlights must keep their ink on paper */
+  .markdown-rendered mark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
     width: 63%;
@@ -2285,5 +2360,90 @@ settings:
     description.zh: 导出 A4 PDF 时保持正文对称居中单列，边注收归段下（替代默认双栏眉批印本）。
     type: class-toggle
     default: false
+
+  - id: wf-sec-highlights
+    title: Six-Color Mineral Highlights
+    title.zh: 六色矿物墨高亮
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: wf-hl-strength
+    title: Highlight Ink Strength (%)
+    title.zh: 高亮墨色浓度（%）
+    description: Wash strength of native six-color `==🔴highlights==` over paper; plain ==highlights== follow --text-highlight-bg instead.
+    description.zh: 原生六色高亮 ==🔴== 在纸面的矿物墨冲淡浓度（默认 24，越大越饱和）；无色普通高亮不受此项影响。
+    type: variable-number-slider
+    default: 24
+    min: 10
+    max: 45
+    step: 1
+    format: "%"
+
+  - id: wf-hl-red
+    title: Red Pigment Slot (🔴)
+    title.zh: 红色颜料槽（🔴）
+    description: Mineral pigment for red highlights. Keep edits within the same hue neighborhood (vermilion yes, cyan no) — the emoji is the color promise stored in the file.
+    description.zh: 红色高亮的矿物颜料槽。建议只在同色相邻域内调整（朱砂可以，青色不要）——emoji 是写在文件里的颜色承诺。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#8d4f47"
+    default-dark: "#b07d72"
+
+  - id: wf-hl-orange
+    title: Orange Pigment Slot (🟠)
+    title.zh: 橙色颜料槽（🟠）
+    description: Mineral pigment for orange highlights. Keep edits within the same hue neighborhood.
+    description.zh: 橙色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#96704a"
+    default-dark: "#b89a76"
+
+  - id: wf-hl-yellow
+    title: Yellow Pigment Slot (🟡)
+    title.zh: 黄色颜料槽（🟡）
+    description: Mineral pigment for yellow highlights. Keep edits within the same hue neighborhood.
+    description.zh: 黄色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#a08d52"
+    default-dark: "#c3b284"
+
+  - id: wf-hl-green
+    title: Green Pigment Slot (🟢)
+    title.zh: 绿色颜料槽（🟢）
+    description: Mineral pigment for green highlights. Keep edits within the same hue neighborhood.
+    description.zh: 绿色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#557a61"
+    default-dark: "#83a88f"
+
+  - id: wf-hl-blue
+    title: Blue Pigment Slot (🔵)
+    title.zh: 蓝色颜料槽（🔵）
+    description: Mineral pigment for blue highlights. Keep edits within the same hue neighborhood.
+    description.zh: 蓝色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#536a92"
+    default-dark: "#8ba0c4"
+
+  - id: wf-hl-purple
+    title: Purple Pigment Slot (🟣)
+    title.zh: 紫色颜料槽（🟣）
+    description: Mineral pigment for purple highlights. Keep edits within the same hue neighborhood.
+    description.zh: 紫色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#6f5a86"
+    default-dark: "#a493bb"
 
 */

@@ -214,4 +214,89 @@ settings:
     type: class-toggle
     default: false
 
+  - id: wf-sec-highlights
+    title: Six-Color Mineral Highlights
+    title.zh: 六色矿物墨高亮
+    type: heading
+    level: 1
+    collapsed: false
+
+  - id: wf-hl-strength
+    title: Highlight Ink Strength (%)
+    title.zh: 高亮墨色浓度（%）
+    description: Wash strength of native six-color `==🔴highlights==` over paper; plain ==highlights== follow --text-highlight-bg instead.
+    description.zh: 原生六色高亮 ==🔴== 在纸面的矿物墨冲淡浓度（默认 24，越大越饱和）；无色普通高亮不受此项影响。
+    type: variable-number-slider
+    default: 24
+    min: 10
+    max: 45
+    step: 1
+    format: "%"
+
+  - id: wf-hl-red
+    title: Red Pigment Slot (🔴)
+    title.zh: 红色颜料槽（🔴）
+    description: Mineral pigment for red highlights. Keep edits within the same hue neighborhood (vermilion yes, cyan no) — the emoji is the color promise stored in the file.
+    description.zh: 红色高亮的矿物颜料槽。建议只在同色相邻域内调整（朱砂可以，青色不要）——emoji 是写在文件里的颜色承诺。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#8d4f47"
+    default-dark: "#b07d72"
+
+  - id: wf-hl-orange
+    title: Orange Pigment Slot (🟠)
+    title.zh: 橙色颜料槽（🟠）
+    description: Mineral pigment for orange highlights. Keep edits within the same hue neighborhood.
+    description.zh: 橙色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#96704a"
+    default-dark: "#b89a76"
+
+  - id: wf-hl-yellow
+    title: Yellow Pigment Slot (🟡)
+    title.zh: 黄色颜料槽（🟡）
+    description: Mineral pigment for yellow highlights. Keep edits within the same hue neighborhood.
+    description.zh: 黄色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#a08d52"
+    default-dark: "#c3b284"
+
+  - id: wf-hl-green
+    title: Green Pigment Slot (🟢)
+    title.zh: 绿色颜料槽（🟢）
+    description: Mineral pigment for green highlights. Keep edits within the same hue neighborhood.
+    description.zh: 绿色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#557a61"
+    default-dark: "#83a88f"
+
+  - id: wf-hl-blue
+    title: Blue Pigment Slot (🔵)
+    title.zh: 蓝色颜料槽（🔵）
+    description: Mineral pigment for blue highlights. Keep edits within the same hue neighborhood.
+    description.zh: 蓝色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#536a92"
+    default-dark: "#8ba0c4"
+
+  - id: wf-hl-purple
+    title: Purple Pigment Slot (🟣)
+    title.zh: 紫色颜料槽（🟣）
+    description: Mineral pigment for purple highlights. Keep edits within the same hue neighborhood.
+    description.zh: 紫色高亮的矿物颜料槽。建议只在同色相邻域内调整。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#6f5a86"
+    default-dark: "#a493bb"
+
 */

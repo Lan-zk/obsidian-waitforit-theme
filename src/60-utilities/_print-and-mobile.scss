@@ -47,6 +47,12 @@
     break-inside: avoid;
   }
 
+  /* Plain wash and six-color Mineral highlights must keep their ink on paper */
+  .markdown-rendered mark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
     width: 63%;
