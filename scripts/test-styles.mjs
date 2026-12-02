@@ -946,10 +946,20 @@ await withChrome(async ({ openPage }) => {
     const mdLeaf = document.createElement("div");
     mdLeaf.className = "workspace-leaf-content";
     mdLeaf.setAttribute("data-type", "markdown");
-    mdLeaf.innerHTML = '<div class="view-content"></div>';
+    mdLeaf.innerHTML = '<div class="view-header"></div><div class="view-content"><div class="markdown-preview-sizer"></div></div>';
     document.body.appendChild(mdLeaf);
     const mdViewPadBottom = getComputedStyle(mdLeaf.querySelector(".view-content")).paddingBottom;
+    const mdSizerPadBottom = getComputedStyle(mdLeaf.querySelector(".markdown-preview-sizer")).paddingBottom;
+    const mobileHeaderZ = getComputedStyle(mdLeaf.querySelector(".view-header")).zIndex;
     mdLeaf.remove();
+
+    const outlineLeaf = document.createElement("div");
+    outlineLeaf.className = "workspace-leaf-content";
+    outlineLeaf.setAttribute("data-type", "outline");
+    outlineLeaf.innerHTML = '<div class="view-content"></div>';
+    document.body.appendChild(outlineLeaf);
+    const outlineViewPadBottom = getComputedStyle(outlineLeaf.querySelector(".view-content")).paddingBottom;
+    outlineLeaf.remove();
 
     const bookLeaf = document.createElement("div");
     bookLeaf.className = "workspace-leaf-content";
@@ -983,6 +993,9 @@ await withChrome(async ({ openPage }) => {
       mobileCopyBtnMinW,
       mobileSearchIconMinW,
       mdViewPadBottom,
+      mdSizerPadBottom,
+      mobileHeaderZ,
+      outlineViewPadBottom,
       bookViewPadBottom,
       desktopVeilSizeX,
       desktopTitleSize,
@@ -1000,7 +1013,10 @@ await withChrome(async ({ openPage }) => {
   assert.equal(auditSpec.mobileStatusMinW, "0px", "Mobile touch min-size must exempt reader status icons");
   assert.equal(auditSpec.mobileCopyBtnMinW, "0px", "Mobile touch min-size must exempt code copy button");
   assert.equal(auditSpec.mobileSearchIconMinW, "0px", "Mobile touch min-size must exempt reader search icons");
-  assert.equal(auditSpec.mdViewPadBottom, "40px", "Mobile view-content bottom padding must apply to markdown leaves");
+  assert.notEqual(auditSpec.mdViewPadBottom, "40px", "Mobile markdown outer .view-content must stay flush for bottom scroll-fade");
+  assert.equal(auditSpec.mdSizerPadBottom, "88px", "Mobile markdown .markdown-preview-sizer must carry 5.5rem bottom clearance");
+  assert.equal(auditSpec.mobileHeaderZ, "5", "Mobile floating .view-header must sit above .view-content");
+  assert.equal(auditSpec.outlineViewPadBottom, "40px", "Mobile view-content bottom padding must apply to non-markdown/non-reader leaves");
   assert.notEqual(auditSpec.bookViewPadBottom, "40px", "Mobile view-content bottom padding must exclude Book Reader");
   assert.equal(auditSpec.desktopVeilSizeX, "74%", "Desktop markdown veil size-x must remain 74%");
   assert.equal(auditSpec.desktopTitleSize, "2.1rem", "Desktop inline-title-size must remain 2.1rem");

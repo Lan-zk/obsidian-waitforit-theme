@@ -2,6 +2,13 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.5] — 2026-12-02「移动端顶栏层级与底部渐隐修复」
+
+### Fixed
+
+- Raised mobile floating `.view-header` to `z-index: var(--layer-cover, 5)` while keeping `.is-floating-nav` transparent, fixing Live Preview / Reading View top header buttons being covered and unclickable on iOS (`src/60-utilities/_print-and-mobile.scss`).
+- Moved mobile Markdown bottom safe-area padding from outer `.view-content` into inner `.markdown-preview-sizer` / `.cm-content`, so Companion's bottom scroll-edge fade aligns symmetrically with the bottom of the reading viewport instead of being stranded in outer padding.
+
 ## [1.1.4] — 2026-12-02「移动端体验与布局修复」
 
 ### Fixed

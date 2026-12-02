@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.1.4
+ * Waitforit v1.1.5
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -1677,7 +1677,11 @@ body.is-phone :is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) :is(th, t
   padding: 0.35rem 0.5rem;
 }
 
-body.is-mobile .workspace-leaf-content[data-type]:not([data-type=waitforit-book-reader]) > .view-content {
+body.is-mobile .workspace-leaf-content[data-type=markdown] :is(.markdown-preview-sizer, .cm-content) {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-mobile .workspace-leaf-content[data-type]:not([data-type=waitforit-book-reader], [data-type=markdown]) > .view-content {
   padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -1700,7 +1704,13 @@ body.is-mobile :is(.view-header, .mobile-navbar) {
 }
 
 body.is-mobile .workspace-leaf-content:is([data-type=markdown], [data-type=waitforit-book-reader]) > .view-header {
-  position: absolute;
+  position: var(--view-header-position, absolute);
+  z-index: var(--layer-cover, 5);
+}
+
+body.is-mobile.is-floating-nav .workspace-leaf-content:is([data-type=markdown], [data-type=waitforit-book-reader]) > .view-header {
+  background-color: transparent;
+  border-color: transparent;
 }
 
 body.is-phone .mobile-navbar-action,
