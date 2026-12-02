@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg">
+  <img alt="Waitforit 徽章" src="./assets/logo-light.svg" width="96">
+</picture>
+
 # Waitforit
 
 **一款如暖纸静书般的 Obsidian 阅读与写作主题。**  

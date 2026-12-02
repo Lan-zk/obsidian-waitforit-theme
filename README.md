@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg">
+  <img alt="Waitforit Emblem" src="./assets/logo-light.svg" width="96">
+</picture>
+
 # Waitforit
 
 **An Obsidian reading and writing theme shaped like a quiet printed book resting on warm paper.**  
