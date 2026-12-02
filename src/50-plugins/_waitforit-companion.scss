@@ -74,6 +74,7 @@ body.wf-no-autospace .wf-reader-content {
 .wf-reader-fn-pop,
 .wf-reader-search,
 .wf-md-toc-card,
+.wf-md-toc-preview,
 .wf-anno-topbar,
 .wf-anno-collapse-tab,
 .wf-anno-float,
@@ -127,6 +128,7 @@ body.wf-no-autospace .wf-reader-content {
 
 .wf-reader-toc-item,
 .wf-toc-card-item,
+.wf-md-toc-preview-title,
 .wf-reader-fn {
   font-family: var(--wf-font-prose);
 }
@@ -136,7 +138,8 @@ body.wf-no-autospace .wf-reader-content {
 }
 
 .wf-reader-fn-pop-body,
-.wf-lp-fn-aside {
+.wf-lp-fn-aside,
+.wf-md-toc-preview-body {
   font-family: var(--wf-font-marginalia);
 }
 
@@ -152,7 +155,12 @@ body.wf-no-autospace .wf-reader-content {
   background-color: var(--wf-faint-ink);
 }
 
-.wf-md-toc-tick.is-active::after {
+.wf-md-toc-tick.is-past::after {
+  background-color: var(--wf-muted-ink);
+}
+
+.wf-md-toc-tick.is-active::after,
+.wf-md-toc-tick.is-hovered::after {
   background-color: var(--wf-ink);
 }
 
@@ -160,7 +168,7 @@ body.e-ink .wf-reader-stage.wf-two::after {
   background-color: color-mix(in oklch, var(--wf-ink) 36%, transparent);
 }
 
-body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card, .wf-anno-topbar, .wf-anno-collapse-tab, .wf-anno-float, .wf-anno-note-pop) {
+body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card, .wf-md-toc-preview, .wf-anno-topbar, .wf-anno-collapse-tab, .wf-anno-float, .wf-anno-note-pop) {
   box-shadow: none;
   border-color: var(--wf-ink);
 }

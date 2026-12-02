@@ -2,6 +2,12 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.3] — 2026-12-02「目录浮层与进度刻度适配」
+
+### Added
+
+- Added Waitforit skin and ink-state rules for Companion `.wf-md-toc-preview` floating section preview card and `.wf-md-toc-tick.is-past` / `.is-hovered` progress states across paper and `body.e-ink` modes (`src/50-plugins/_waitforit-companion.scss`).
+
 ## [1.1.2] — 2026-12-02「阅读标注样式与单页背景收敛」
 
 ### Added
