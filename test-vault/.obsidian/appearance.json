@@ -3,5 +3,6 @@
   "showViewHeader": true,
   "theme": "moonstone",
   "enabledCssSnippets": [],
-  "translucency": false
+  "translucency": false,
+  "showRibbon": true
 }

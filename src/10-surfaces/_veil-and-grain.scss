@@ -44,14 +44,14 @@ body {
   background-color: rgb(var(--wf-veil-rgb) / 0.88);
 }
 
-/* Per-leaf centered radial Veil on markdown leaves */
-.workspace-leaf-content[data-type="markdown"] {
+/* Per-leaf centered radial Veil on markdown and companion book reader leaves */
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) {
   position: relative;
   isolation: isolate;
   background-color: transparent;
 }
 
-.workspace-leaf-content[data-type="markdown"]::before {
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -69,8 +69,8 @@ body {
   transition: --wf-veil-rgb var(--wf-motion-theme) var(--wf-ease);
 }
 
-.workspace-leaf-content[data-type="markdown"] > .view-header,
-.workspace-leaf-content[data-type="markdown"] > .view-content {
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-header,
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-content {
   position: relative;
   z-index: 1;
   background-color: transparent;
@@ -100,7 +100,7 @@ body {
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .app-container,
-  .workspace-leaf-content[data-type="markdown"]::before,
+  .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before,
   .workspace::after {
     transition: none;
   }

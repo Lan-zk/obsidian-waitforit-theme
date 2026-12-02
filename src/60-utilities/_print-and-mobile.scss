@@ -21,7 +21,7 @@
 
   body::before,
   body::after,
-  .workspace-leaf-content[data-type="markdown"]::before,
+  .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before,
   .workspace-ribbon,
   .workspace-tab-header-container,
   .view-header,
@@ -48,7 +48,7 @@
   }
 
   /* Plain wash and six-color Mineral highlights must keep their ink on paper */
-  .markdown-rendered mark {
+  :is(.markdown-rendered, .print) mark {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -93,12 +93,16 @@
   }
 
   /* Fullwidth blocks span across both prose and right margin columns on A4 (`63% * 1.56 = 98.3%`) */
-  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view):is(.table-wide, .fullwidth, .wide) .el-table,
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view):is(.table-wide, .fullwidth, .wide, .cards) :is(.el-table, table),
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
     clear: both;
     width: 156%;
     max-width: none;
     inset-inline-start: 0;
+  }
+
+  .markdown-rendered.cards table {
+    break-inside: auto;
   }
 
   .workspace {
@@ -122,12 +126,29 @@
     margin-inline: auto;
   }
 
-  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .callout[data-callout="margin"] {
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) :is(.callout[data-callout="margin"], .sidenote, .marginnote) {
+    display: block;
     float: none;
+    clear: none;
     width: 100%;
     margin-inline: 0;
+    margin-block: 0.35rem 0.55rem;
     padding: 0.1rem 0 0.1rem 0.85rem;
     border-inline-start: 1px solid var(--background-modifier-border);
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle:not(.sidenote-number) {
+    display: none;
+  }
+
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle.sidenote-number {
+    font-size: 0;
+  }
+
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .sidenote::before {
+    content: counter(wf-sidenote) ".\00a0";
   }
 }
 
@@ -147,7 +168,7 @@ body.is-mobile :is(.view-header, .mobile-navbar) {
 }
 
 body.is-phone .mobile-navbar-action,
-body.is-mobile .clickable-icon {
+body.is-mobile .clickable-icon:not(.wf-reader-status .clickable-icon) {
   min-width: 44px;
   min-height: 44px;
 }

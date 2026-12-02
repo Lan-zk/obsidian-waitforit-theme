@@ -1,0 +1,138 @@
+/*
+ * 50-plugins/_waitforit-companion.scss
+ * Waitforit theme skin for Companion book reader columns, overlays & E-Ink mode.
+ */
+.wf-reader-content {
+  --wf-fullwidth: 100%;
+  font-family: var(--wf-font-prose);
+  line-height: var(--line-height-normal);
+  color: var(--wf-ink);
+  text-autospace: normal;
+  text-spacing-trim: space-first;
+}
+
+body.wf-no-autospace .wf-reader-content {
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
+
+.wf-reader-content :is(
+  .el-table,
+  .image-embed[src*="#full"],
+  .image-embed[alt*="wide"],
+  img[src*="#full"],
+  img[alt*="wide"],
+  .callout[data-callout-metadata~="wide"],
+  .callout[data-callout-metadata~="full"]
+) {
+  width: 100%;
+  max-width: 100%;
+  inset-inline-start: 0;
+}
+
+.wf-reader-content .callout[data-callout="epigraph"] {
+  margin-block: 1.25rem 1.5rem;
+  padding-inline: 0.75rem;
+  break-inside: avoid;
+}
+
+.wf-reader-content.markdown-rendered table {
+  width: 100%;
+}
+
+.wf-reader-content :is(tr, thead) {
+  break-inside: avoid;
+}
+
+.wf-reader-content pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.wf-reader-content .wf-reader-doc-title {
+  margin-block: 0 1.35rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--wf-hairline);
+}
+
+.wf-reader-status,
+.wf-reader-toc-head,
+.wf-reader-fn-pop-head {
+  border-color: var(--wf-hairline);
+}
+
+.wf-reader-status {
+  font-family: var(--wf-font-mono);
+}
+
+.wf-reader-meta-btn,
+.wf-reader-meta-label {
+  font-family: var(--wf-font-italic);
+}
+
+.wf-reader-toc,
+.wf-reader-fn-pop,
+.wf-reader-search,
+.wf-md-toc-card {
+  background-color: var(--modal-background);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: var(--wf-menu-shadow);
+}
+
+.wf-reader-toc-title,
+.wf-reader-fn-pop-title,
+.wf-reader-status-actions,
+.wf-toc-card-title {
+  font-family: var(--wf-font-ui);
+}
+
+.wf-reader-viewport input.wf-reader-search-input {
+  font-family: var(--wf-font-ui);
+  color: var(--wf-ink);
+}
+
+.wf-reader-search-count {
+  font-family: var(--wf-font-mono);
+  color: var(--wf-muted-ink);
+}
+
+.wf-reader-toc-item,
+.wf-toc-card-item,
+.wf-reader-fn {
+  font-family: var(--wf-font-prose);
+}
+
+.wf-reader-fn {
+  color: var(--wf-muted-ink);
+}
+
+.wf-reader-fn-pop-body,
+.wf-lp-fn-aside {
+  font-family: var(--wf-font-marginalia);
+}
+
+.wf-lp-fn-num {
+  font-family: var(--wf-font-prose);
+}
+
+.wf-md-toc-tick {
+  background-color: transparent;
+}
+
+.wf-md-toc-tick::after {
+  background-color: var(--wf-faint-ink);
+}
+
+.wf-md-toc-tick.is-active::after {
+  background-color: var(--wf-ink);
+}
+
+body.e-ink .wf-reader-stage.wf-two::after {
+  background-color: color-mix(in oklch, var(--wf-ink) 36%, transparent);
+}
+
+body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card) {
+  box-shadow: none;
+  border-color: var(--wf-ink);
+}

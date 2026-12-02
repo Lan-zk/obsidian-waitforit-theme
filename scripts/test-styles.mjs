@@ -243,6 +243,10 @@ await withChrome(async ({ openPage }) => {
 
     const rvWideTable = document.getElementById("rv-wide-table").getBoundingClientRect();
     const rvWideCallout = document.getElementById("rv-wide-callout").getBoundingClientRect();
+    const stdCaption = document.getElementById("rv-std-caption").getBoundingClientRect();
+    const stdCaptionFloat = getComputedStyle(document.getElementById("rv-std-caption")).cssFloat;
+    const wideCaption = document.getElementById("rv-wide-caption").getBoundingClientRect();
+    const wideCaptionFloat = getComputedStyle(document.getElementById("rv-wide-caption")).cssFloat;
 
     const embedBox = document.getElementById("nested-embed").getBoundingClientRect();
     const embedMargin = document.getElementById("embed-margin").getBoundingClientRect();
@@ -291,6 +295,10 @@ await withChrome(async ({ openPage }) => {
       rvWideTableRight: rvWideTable.right,
       rvWideTableWidth: rvWideTable.width,
       rvWideCalloutWidth: rvWideCallout.width,
+      stdCaptionLeft: stdCaption.left,
+      stdCaptionFloat,
+      wideCaptionLeft: wideCaption.left,
+      wideCaptionFloat,
       embedBoxRight: embedBox.right,
       embedMarginRight: embedMargin.right,
       embedMarginFloat,
@@ -319,9 +327,12 @@ await withChrome(async ({ openPage }) => {
   assert.ok(Math.abs(wide.sizerLeft - (wide.vw - wide.sizerRight)) <= 2, "1600px: Main Column must stay strictly centered");
   assert.ok(wide.fullLineWidth > wide.sizerWidth + 300, "Disabling .is-readable-line-width must expand to full width");
 
-  // Outer right Margin Track (RV + Sidenote + LP unfocused)
+  // Outer right Margin Track (RV + Sidenote + MAR-04 Captions + LP unfocused)
   assert.ok(wide.m1Left >= wide.p1Right + 24, "1600px (RV): margin-1 must float into right Margin Track");
   assert.ok(wide.sn1Left >= wide.p1Right + 24, "1600px (RV): .sidenote must float into right Margin Track");
+  assert.equal(wide.stdCaptionFloat, "right", "1600px (RV): MAR-04 standard image caption must float right");
+  assert.ok(wide.stdCaptionLeft >= wide.p1Right + 24, "1600px (RV): MAR-04 standard image caption must enter Margin Track");
+  assert.equal(wide.wideCaptionFloat, "none", "1600px (RV): MAR-04 #full image caption must stay below image");
   assert.ok(wide.m2Top >= wide.m1Bottom - 1, "1600px (RV): consecutive margin notes must not overlap");
   assert.ok(wide.rvWideTableTop >= wide.m2Bottom - 1, "1600px (RV): Fullwidth Block must clear floated marginalia");
   assert.equal(wide.m2TitleDisplay, "none", "1600px (RV): collapsible margin title hidden when floated wide");
@@ -640,7 +651,9 @@ await withChrome(async ({ openPage }) => {
       "wf-margin-width": "rem",
       "wf-margin-gap": "rem",
       "wf-fullwidth-max": "rem",
+      "wf-cards-min-width": "rem",
       "line-height-normal": "",
+      "wf-hl-strength": "%",
     };
     for (const [fullKey, val] of Object.entries(preset)) {
       const id = fullKey.split("@@")[1];
@@ -659,13 +672,271 @@ await withChrome(async ({ openPage }) => {
     const kaitiProseFont = getComputedStyle(document.getElementById("prose-sample")).fontFamily;
     const songtiMargVar = getComputedStyle(document.body).getPropertyValue("--wf-font-marginalia").trim();
 
-    return { before, after, kaitiProseFont, songtiMargVar };
+    // 1.1.0 highlight checks: formatting delimiter stays un-underlined, scoped light print inside dark resolves light pigment, E-Ink overrides custom pigment
+    const cmRoot = document.createElement("div");
+    cmRoot.className = "cm-s-obsidian";
+    const fmtSpan = document.createElement("span");
+    fmtSpan.className = "cm-formatting cm-formatting-highlight cm-highlight cm-highlight-blue";
+    fmtSpan.textContent = "==";
+    cmRoot.appendChild(fmtSpan);
+    document.body.appendChild(cmRoot);
+    const fmtBorderBottom = getComputedStyle(fmtSpan).borderBottomStyle;
+
+    document.body.classList.remove("theme-light");
+    document.body.classList.add("theme-dark");
+    const darkRedHl = getComputedStyle(document.body).getPropertyValue("--wf-hl-red").trim();
+    const printScope = document.createElement("div");
+    printScope.className = "print theme-light";
+    document.body.appendChild(printScope);
+    const scopedLightRedHl = getComputedStyle(printScope).getPropertyValue("--wf-hl-red").trim();
+
+    document.body.style.removeProperty("--wf-hl-red");
+    const customSheet = document.createElement("style");
+    customSheet.textContent = "body.theme-dark { --wf-hl-red: #ff0055; }";
+    document.head.appendChild(customSheet);
+    document.body.classList.add("e-ink");
+    const einkRedHl = getComputedStyle(document.body).getPropertyValue("--wf-hl-red").trim();
+    const einkInk = getComputedStyle(document.body).getPropertyValue("--wf-ink").trim();
+
+    // ATM-02: book reader companion skin suppresses wide breakout offsets and preserves Waitforit overlay tokens
+    const readerHost = document.createElement("div");
+    readerHost.className = "wf-reader-content markdown-rendered";
+    const wideImg = document.createElement("img");
+    wideImg.setAttribute("src", "chart.png#full");
+    readerHost.appendChild(wideImg);
+    const tocBox = document.createElement("div");
+    tocBox.className = "wf-reader-toc";
+    document.body.appendChild(readerHost);
+    document.body.appendChild(tocBox);
+    const readerImgInset = getComputedStyle(wideImg).insetInlineStart;
+    const tocRadius = getComputedStyle(tocBox).borderRadius;
+    readerHost.remove();
+    tocBox.remove();
+
+    // ECO-01: cssclasses [cards] unboxed grid + nested embed isolation + no Booktabs bottom rule leak
+    const cardsView = document.createElement("div");
+    cardsView.className = "markdown-preview-view markdown-rendered cards";
+    cardsView.style.width = "720px";
+    cardsView.innerHTML =
+      '<div class="markdown-preview-sizer">' +
+      '<div class="el-table"><table id="eco-cards-tbl"><thead><tr><th>Title</th><th>Note</th></tr></thead>' +
+      '<tbody><tr><td>Entry A</td><td>First</td></tr><tr><td>Entry B</td><td>Second</td></tr></tbody></table></div>' +
+      '<div class="markdown-embed"><div class="markdown-embed-content"><div class="markdown-preview-view markdown-rendered">' +
+      '<div class="markdown-preview-sizer"><div class="el-table"><table id="eco-embed-tbl"><tbody><tr><td>Embedded</td></tr></tbody></table></div></div>' +
+      "</div></div></div></div>";
+    document.body.appendChild(cardsView);
+    const cardsTbl = cardsView.querySelector("#eco-cards-tbl");
+    const embedTbl = cardsView.querySelector("#eco-embed-tbl");
+    const cardsTr = cardsTbl.querySelector("tbody tr");
+    const cardsLastTd = cardsTbl.querySelector("tbody tr:last-child td");
+    const cardsMetrics = {
+      theadDisplay: getComputedStyle(cardsTbl.querySelector("thead")).display,
+      tbodyDisplay: getComputedStyle(cardsTbl.querySelector("tbody")).display,
+      trFlexDir: getComputedStyle(cardsTr).flexDirection,
+      trShadow: getComputedStyle(cardsTr).boxShadow,
+      trBorderTopWidth: parseFloat(getComputedStyle(cardsTr).borderTopWidth),
+      lastTdBorderBottomWidth: parseFloat(getComputedStyle(cardsLastTd).borderBottomWidth),
+      embedDisplay: getComputedStyle(embedTbl).display,
+    };
+    cardsView.remove();
+
+    // ECO-02: lightweight plugin skins (Kanban, Omnisearch, Tasks, Excalidraw)
+    const ecoHost = document.createElement("div");
+    ecoHost.innerHTML =
+      '<div class="kanban-plugin__board"><div class="kanban-plugin__item">Card</div></div>' +
+      '<div class="omnisearch-modal"><span class="omnisearch-highlight">hit</span></div>' +
+      '<div class="plugin-tasks-query-result"><div class="tasks-count">2 tasks</div></div>' +
+      '<div class="excalidraw-wrapper"><div class="excalidraw"><div class="Island">Tools</div></div></div>';
+    document.body.appendChild(ecoHost);
+    const kanbanItem = ecoHost.querySelector(".kanban-plugin__item");
+    const omniModal = ecoHost.querySelector(".omnisearch-modal");
+    const omniHl = ecoHost.querySelector(".omnisearch-highlight");
+    const tasksCount = ecoHost.querySelector(".tasks-count");
+    const excalIsland = ecoHost.querySelector(".Island");
+    const ecoMetrics = {
+      kanbanShadow: getComputedStyle(kanbanItem).boxShadow,
+      kanbanRadius: getComputedStyle(kanbanItem).borderRadius,
+      kanbanTopWidth: parseFloat(getComputedStyle(kanbanItem).borderTopWidth),
+      omniModalRadius: getComputedStyle(omniModal).borderRadius,
+      omniHlBottomWidth: parseFloat(getComputedStyle(omniHl).borderBottomWidth),
+      tasksCountTopWidth: parseFloat(getComputedStyle(tasksCount).borderTopWidth),
+      excalIslandRadius: getComputedStyle(excalIsland).borderRadius,
+    };
+    ecoHost.remove();
+
+    return {
+      before,
+      after,
+      kaitiProseFont,
+      songtiMargVar,
+      fmtBorderBottom,
+      darkRedHl,
+      scopedLightRedHl,
+      einkRedHl,
+      einkInk,
+      readerImgInset,
+      tocRadius,
+      cardsMetrics,
+      ecoMetrics,
+    };
   }, defaultPreset);
   await presetPage.close();
 
   assert.deepEqual(eq.after, eq.before, "1.0.0 Default Style Settings preset must match uninstalled theme identically");
   assert.ok(eq.kaitiProseFont.includes("Kaiti"), "Preset 03 wf-prose-kaiti must switch prose to Kaiti stack");
   assert.ok(eq.songtiMargVar.includes("--wf-font-prose-cjk") || eq.songtiMargVar.includes("Songti"), "Preset 02 wf-marginalia-songti must switch marginalia to Songti stack");
+  assert.equal(eq.fmtBorderBottom, "none", "CM6 == formatting delimiters must not inherit search match underline");
+  assert.notEqual(eq.scopedLightRedHl, eq.darkRedHl, "Scoped .print.theme-light inside body.theme-dark must resolve light --wf-hl-red");
+  assert.equal(eq.einkRedHl, eq.einkInk, "body.e-ink must override custom Style Settings --wf-hl-red back to mono ink");
+  assert.equal(eq.readerImgInset, "0px", "ATM-02 book reader skin must suppress wide breakout inset-inline-start");
+  assert.equal(eq.tocRadius, "0px", "ATM-02 book reader TOC overlay must enforce 0px radius");
+  assert.equal(eq.cardsMetrics.theadDisplay, "none", "ECO-01 .cards table must hide table header");
+  assert.equal(eq.cardsMetrics.tbodyDisplay, "grid", "ECO-01 .cards table tbody must lay out as CSS Grid");
+  assert.equal(eq.cardsMetrics.trFlexDir, "column", "ECO-01 .cards row must stack fields vertically as a flex card");
+  assert.equal(eq.cardsMetrics.trShadow, "none", "ECO-01 .cards row must remain shadow-free");
+  assert.equal(eq.cardsMetrics.trBorderTopWidth, 1, "ECO-01 .cards row must draw 1px hairline top rule");
+  assert.equal(eq.cardsMetrics.lastTdBorderBottomWidth, 0, "ECO-01 .cards last cell must not leak Booktabs bottom rule");
+  assert.equal(eq.cardsMetrics.embedDisplay, "table", "ECO-01 .cards must not turn nested .markdown-embed tables into cards");
+  assert.equal(eq.ecoMetrics.kanbanShadow, "none", "ECO-02 Kanban card must have no box-shadow");
+  assert.equal(eq.ecoMetrics.kanbanRadius, "0px", "ECO-02 Kanban card must enforce 0px radius");
+  assert.equal(eq.ecoMetrics.kanbanTopWidth, 1, "ECO-02 Kanban card must draw 1px hairline top divider");
+  assert.equal(eq.ecoMetrics.omniModalRadius, "0px", "ECO-02 Omnisearch modal must enforce 0px radius");
+  assert.equal(eq.ecoMetrics.omniHlBottomWidth, 1, "ECO-02 Omnisearch highlight must draw 1px search underline");
+  assert.equal(eq.ecoMetrics.tasksCountTopWidth, 1, "ECO-02 Tasks count must draw 1px hairline top rule");
+  assert.equal(eq.ecoMetrics.excalIslandRadius, "0px", "ECO-02 Excalidraw Island toolbar must enforce 0px radius");
+
+  // 7. Audit Remediation & Polish Checks (Q15 .cards, MAR-04 inline safety, clear:right, wf-print-single, e-ink, Excalidraw, Reader hit)
+  const cssRaw = fs.readFileSync(path.join(ROOT, "theme.css"), "utf8");
+  assert.ok(!cssRaw.includes("@charset"), "Bundled theme.css must not emit illegal mid-file @charset declarations");
+
+  const auditMarginPage = await openPage(MARGIN_URL, { width: 1600, height: 900 });
+  const auditMargin = await auditMarginPage.evaluate(() => {
+    const sizer = document.getElementById("rv-sizer");
+    const sizerWidth = sizer.getBoundingClientRect().width;
+
+    const rvView = document.getElementById("rv-view");
+    rvView.classList.remove("table-wide");
+    rvView.classList.add("cards");
+    const cardsElTable = document.createElement("div");
+    cardsElTable.className = "el-table";
+    cardsElTable.innerHTML =
+      '<table><thead><tr><th>Title</th><th>Note</th></tr></thead><tbody><tr><td>Row 1</td><td></td></tr></tbody></table>';
+    sizer.appendChild(cardsElTable);
+    const cardsBoxWidth = cardsElTable.querySelector("table").getBoundingClientRect().width;
+    const emptyTdDisplay = getComputedStyle(cardsElTable.querySelector("td:empty")).display;
+    cardsElTable.remove();
+    rvView.classList.remove("cards");
+    rvView.classList.add("table-wide");
+
+    const inlineCapHost = document.createElement("p");
+    inlineCapHost.innerHTML = 'Before <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="x"><em>inline note</em> after';
+    sizer.appendChild(inlineCapHost);
+    const inlineEm = inlineCapHost.querySelector("em");
+    const inlineEmFloat = getComputedStyle(inlineEm).cssFloat;
+    const inlineEmDisplay = getComputedStyle(inlineEm).display;
+    inlineCapHost.remove();
+
+    const brCapHost = document.createElement("p");
+    brCapHost.innerHTML = '<span class="image-embed"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="y"></span><br><em>Br Caption</em>';
+    sizer.appendChild(brCapHost);
+    const brEm = brCapHost.querySelector("em");
+    const brEmFloatDefault = getComputedStyle(brEm).cssFloat;
+    document.body.classList.add("wf-caption-inline");
+    const brEmFloatOptOut = getComputedStyle(brEm).cssFloat;
+    document.body.classList.remove("wf-caption-inline");
+    brCapHost.remove();
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Heading";
+    sizer.appendChild(h2);
+    const h2Clear = getComputedStyle(h2).clear;
+    h2.remove();
+
+    return {
+      sizerWidth,
+      cardsBoxWidth,
+      emptyTdDisplay,
+      inlineEmFloat,
+      inlineEmDisplay,
+      brEmFloatDefault,
+      brEmFloatOptOut,
+      h2Clear,
+    };
+  });
+
+  await auditMarginPage.setEmulatedMedia({ media: "print" });
+  const printSingle = await auditMarginPage.evaluate(() => {
+    document.body.classList.add("wf-print-single");
+    const snDisplay = getComputedStyle(document.getElementById("sidenote-1")).display;
+    const m1Display = getComputedStyle(document.getElementById("margin-1")).display;
+    const m1Float = getComputedStyle(document.getElementById("margin-1")).cssFloat;
+    document.body.classList.remove("wf-print-single");
+    return { snDisplay, m1Display, m1Float };
+  });
+  await auditMarginPage.close();
+
+  assert.ok(auditMargin.cardsBoxWidth > auditMargin.sizerWidth * 1.25, "Q15 .cards table must participate in symmetrical wide breakout");
+  assert.equal(auditMargin.emptyTdDisplay, "none", "ECO-01 .cards empty cells must collapse cleanly");
+  assert.equal(auditMargin.inlineEmFloat, "none", "MAR-04 inline prose <em> adjacent to image must NOT float");
+  assert.equal(auditMargin.inlineEmDisplay, "inline", "MAR-04 inline prose <em> adjacent to image must stay inline");
+  assert.equal(auditMargin.brEmFloatDefault, "right", "MAR-04 standalone image + br + em caption must float to margin");
+  assert.equal(auditMargin.brEmFloatOptOut, "none", "wf-caption-inline must disable margin captions cleanly");
+  assert.equal(auditMargin.h2Clear, "right", "Major headings must clear floated marginalia");
+  assert.notEqual(printSingle.snDisplay, "none", "wf-print-single must preserve sidenotes inline instead of hiding them");
+  assert.notEqual(printSingle.m1Display, "none", "wf-print-single must preserve margin notes inline instead of hiding them");
+  assert.equal(printSingle.m1Float, "none", "wf-print-single must unfloat margin notes into main flow");
+
+  const auditSpecPage = await openPage(SPECIMEN_URL, { width: 1280, height: 800 });
+  const auditSpec = await auditSpecPage.evaluate(() => {
+    document.body.classList.add("e-ink");
+    const einkMenuShadow = getComputedStyle(document.body).getPropertyValue("--wf-menu-shadow").trim();
+    document.body.classList.remove("e-ink");
+
+    document.body.classList.remove("theme-light");
+    document.body.classList.add("theme-dark");
+    const excalWrap = document.createElement("div");
+    excalWrap.className = "excalidraw-wrapper";
+    excalWrap.innerHTML =
+      '<div class="excalidraw" id="ex-light"></div><div class="excalidraw theme--dark" id="ex-dark"></div>';
+    document.body.appendChild(excalWrap);
+    const exLightVar = getComputedStyle(excalWrap.querySelector("#ex-light")).getPropertyValue("--color-surface-low").trim();
+    const exDarkVar = getComputedStyle(excalWrap.querySelector("#ex-dark")).getPropertyValue("--color-surface-low").trim();
+    excalWrap.remove();
+    document.body.classList.remove("theme-dark");
+    document.body.classList.add("theme-light");
+
+    const omni = document.createElement("div");
+    omni.className = "modal omnisearch-modal";
+    document.body.appendChild(omni);
+    const omniShadow = getComputedStyle(omni).boxShadow;
+    omni.remove();
+
+    const hitWrap = document.createElement("div");
+    hitWrap.className = "wf-reader-content markdown-rendered";
+    hitWrap.innerHTML = '<mark class="wf-reader-hit">hit</mark>';
+    document.body.appendChild(hitWrap);
+    const hitPadLeft = getComputedStyle(hitWrap.querySelector("mark")).paddingLeft;
+    hitWrap.remove();
+
+    document.body.classList.add("is-mobile");
+    const statusIconWrap = document.createElement("div");
+    statusIconWrap.className = "wf-reader-status";
+    statusIconWrap.innerHTML = '<button class="clickable-icon">X</button>';
+    document.body.appendChild(statusIconWrap);
+    const mobileStatusMinW = getComputedStyle(statusIconWrap.querySelector(".clickable-icon")).minWidth;
+    statusIconWrap.remove();
+    document.body.classList.remove("is-mobile");
+
+    return { einkMenuShadow, exLightVar, exDarkVar, omniShadow, hitPadLeft, mobileStatusMinW };
+  });
+  await auditSpecPage.close();
+
+  assert.equal(auditSpec.einkMenuShadow, "none", "body.e-ink must set --wf-menu-shadow: none");
+  assert.equal(auditSpec.exLightVar, "", "Dark theme must not overwrite light-canvas Excalidraw toolbar surfaces");
+  assert.notEqual(auditSpec.exDarkVar, "", "Dark theme must skin matching .excalidraw.theme--dark surfaces");
+  assert.equal(auditSpec.omniShadow, "none", "Omnisearch modal must enforce shadow-free surface");
+  assert.equal(auditSpec.hitPadLeft, "0px", "mark.wf-reader-hit must avoid horizontal padding shift");
+  assert.equal(auditSpec.mobileStatusMinW, "0px", "Mobile touch min-size must exempt reader status icons");
 
   console.log(`[test:1.0.0] Style Settings (${settingIds.length}/35 items) default equivalence & 4 presets OK`);
   console.log("[test] PASS — all offline specimen assertions succeeded");

@@ -64,7 +64,7 @@ body {
 }
 
 /* Translucent Window Fallback (`is-translucent`): protect note legibility */
-body.is-translucent .workspace-leaf-content[data-type="markdown"] {
+body.is-translucent .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) {
   background-color: color-mix(in oklch, var(--wf-paper) 92%, transparent);
 }
 

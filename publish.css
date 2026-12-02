@@ -8,14 +8,6 @@
  *   See CREDITS.md and LICENSES/ for full license texts.
  */
 
-@charset "UTF-8";
-/*
- * Publish lightweight entry (omits Base64 fonts and desktop app chrome).
- */
-/*
- * 00-tokens/_primitives.scss
- * Foundational paper, ink, hairline, and motion primitives.
- */
 @property --wf-veil-rgb {
   syntax: "<number>+";
   inherits: true;
@@ -56,30 +48,30 @@ body {
   --wf-menu-shadow: 0 12px 32px rgb(0 0 0 / 0.42);
 }
 
-/*
- * 00-tokens/_typography.scss
- * Tufte three-voice Latin + Songti/Kaiti CJK font stacks, synthesis rules, and type scale.
- */
 body {
   --wf-font-prose-cjk: "Chill Jinshu Song", "Noto Serif SC", "LXGW Neo ZhiSong", "Songti SC", "Source Han Serif SC", "STSong";
   --wf-font-kaiti-cjk: "LXGW WenKai Screen", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi";
   --wf-font-sans-cjk: "Sarasa UI SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI";
-  --wf-font-prose: "ET Book", var(--wf-font-prose-cjk), Georgia, serif;
-  --wf-font-italic: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
-  --wf-font-marginalia: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+  --wf-font-latin-prose: "ET Book";
+  --wf-font-cjk-prose: var(--wf-font-prose-cjk);
+  --wf-font-latin-marginalia: var(--wf-font-latin-prose);
+  --wf-font-cjk-marginalia: var(--wf-font-kaiti-cjk);
+  --wf-font-prose: var(--wf-font-latin-prose), var(--wf-font-cjk-prose), Georgia, serif;
+  --wf-font-italic: var(--wf-font-latin-marginalia), var(--wf-font-cjk-marginalia), Georgia, serif;
+  --wf-font-marginalia: var(--wf-font-latin-marginalia), var(--wf-font-cjk-marginalia), Georgia, serif;
   --wf-font-ui: "Gill Sans", "Gill Sans Nova", "Optima", "Segoe UI", system-ui, var(--wf-font-sans-cjk), sans-serif;
   --wf-font-mono: "Commit Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-text-theme: var(--wf-font-prose);
   --font-interface-theme: var(--wf-font-ui);
   --font-monospace-theme: var(--wf-font-mono);
-  /* ADR-0003: forbid synthetic oblique slant on CJK, preserve synthetic bold on Kaiti */
+  
   font-synthesis-style: none;
   font-synthesis-weight: auto;
   --file-line-width: 41rem;
   --line-height-normal: 1.72;
   --line-height-tight: 1.32;
   --p-spacing: 1.15rem;
-  /* Tufte heading hierarchy */
+  
   --inline-title-font: var(--wf-font-prose);
   --inline-title-size: 2.1rem;
   --inline-title-weight: 400;
@@ -116,7 +108,7 @@ body {
   --h6-style: normal;
   --h6-variant: small-caps;
   --h6-color: var(--text-muted);
-  /* Monochrome link tokens */
+  
   --link-color: var(--text-normal);
   --link-color-hover: var(--text-normal);
   --link-external-color: var(--text-normal);
@@ -133,11 +125,6 @@ body {
   --link-decoration-thickness: 1px;
 }
 
-/*
- * 00-tokens/_obsidian-map.scss
- * Maps Waitforit paper-and-ink primitives to Obsidian 1.14+ CSS variables.
- * Keeps --background-primary strictly opaque to protect modals and popovers.
- */
 .theme-light {
   --background-primary: var(--wf-paper);
   --background-primary-alt: color-mix(in oklch, var(--wf-ink) 3%, var(--wf-paper));
@@ -200,10 +187,6 @@ body {
   --prompt-border-color: var(--wf-hairline);
 }
 
-/*
- * 00-tokens/_mineral-and-radii.scss
- * Zero-radius geometry (except 4px floating menus) and low-chroma OKLCH Mineral Ink (c <= 0.08).
- */
 body {
   --radius-s: 0px;
   --radius-m: 0px;
@@ -220,22 +203,20 @@ body {
   --checkbox-radius: 0px;
   --shadow-s: none;
   --shadow-l: none;
-  /*
-   * Obsidian 1.14+ native six-color highlights (`==🔴text==`): pigment slots alias
-   * the Mineral Ink palette, so `.theme-dark` re-inking and the E-Ink `--color-*`
-   * collapse carry through automatically. `--wf-hl-strength` is the wash percentage.
-   */
+  --wf-hl-strength: 24%;
+}
+
+:is(body, .theme-light, .theme-dark) {
   --wf-hl-red: var(--color-red);
   --wf-hl-orange: var(--color-orange);
   --wf-hl-yellow: var(--color-yellow);
   --wf-hl-green: var(--color-green);
   --wf-hl-blue: var(--color-blue);
   --wf-hl-purple: var(--color-purple);
-  --wf-hl-strength: 24%;
 }
 
 .theme-light {
-  /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
+  
   --color-red: oklch(52% 0.075 28deg);
   --color-orange: oklch(58% 0.07 58deg);
   --color-yellow: oklch(64% 0.068 85deg);
@@ -248,14 +229,14 @@ body {
   --text-warning: var(--color-orange);
   --text-success: var(--color-green);
   --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
-  /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
+  
   --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
   --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
 }
 
 .theme-dark {
-  /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
+  
   --color-red: oklch(70% 0.072 28deg);
   --color-orange: oklch(73% 0.068 58deg);
   --color-yellow: oklch(78% 0.065 85deg);
@@ -268,14 +249,18 @@ body {
   --text-warning: var(--color-orange);
   --text-success: var(--color-green);
   --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
-  /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
+  
   --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 11%, transparent);
   --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
 }
 
-/* E-Ink zero-chroma monochrome override */
-body.e-ink {
+body.wf-hl-plain-yellow:not(.e-ink) {
+  --text-highlight-bg: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
+}
+
+body.e-ink,
+body.e-ink:is(.theme-light, .theme-dark) {
   --color-red: var(--wf-ink);
   --color-orange: var(--wf-ink);
   --color-yellow: var(--wf-ink);
@@ -284,19 +269,19 @@ body.e-ink {
   --color-blue: var(--wf-ink);
   --color-purple: var(--wf-ink);
   --color-pink: var(--wf-ink);
-  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 12%, transparent);
-  /* E-Ink: six pigment slots already collapse to ink via --color-*; flatten the wash too */
-  --wf-hl-strength: 10%;
+  --wf-hl-red: var(--wf-ink);
+  --wf-hl-orange: var(--wf-ink);
+  --wf-hl-yellow: var(--wf-ink);
+  --wf-hl-green: var(--wf-ink);
+  --wf-hl-blue: var(--wf-ink);
+  --wf-hl-purple: var(--wf-ink);
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
+  --wf-hl-strength: 15%;
   --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
   --wf-search-match-line: var(--wf-ink);
+  --wf-menu-shadow: none;
 }
 
-/*
- * 30-prose/_tufte-grid.scss
- * Permanently centered Main Column (ADR-0004) + per-leaf inline-size container
- * for outer right marginalia (>= 68.01rem) and symmetric Fullwidth Blocks.
- * Strictly respects the user's "Readable line length" (.is-readable-line-width) setting.
- */
 body {
   --wf-main-width: 41rem;
   --wf-margin-gap: 1.75rem;
@@ -305,19 +290,16 @@ body {
   --file-line-width: var(--wf-main-width);
 }
 
-/* Establish inline-size query container on markdown note leaves */
 .workspace-leaf-content[data-type=markdown] > .view-content {
   container-type: inline-size;
   container-name: wf-leaf;
 }
 
-/* Sidenote counter scope per rendered section / editor */
 .markdown-preview-sizer,
 .markdown-source-view.mod-cm6 .cm-content {
   counter-reset: wf-sidenote;
 }
 
-/* Centered Main Column only when Readable Line Length is active */
 .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
   width: 100%;
@@ -325,16 +307,11 @@ body {
   margin-inline: auto;
 }
 
-/* Allow outer right marginalia and wide blocks to extend beyond .cm-content without clipping */
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer,
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-content {
   overflow: visible;
 }
 
-/*
- * 30-prose/_headings-rhythm.scss
- * Tufte H1-H6 hierarchy, upright CJK Kaiti emphasis, CJK-Latin autospace, and code voice.
- */
 .markdown-rendered,
 .markdown-source-view.mod-cm6 .cm-scroller {
   font-family: var(--font-text-theme);
@@ -416,7 +393,6 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   color: var(--h6-color);
 }
 
-/* Latin true ET Book Italic + CJK upright Kaiti (zero synthetic slant) */
 .markdown-rendered em,
 .markdown-rendered i,
 .markdown-rendered cite,
@@ -431,18 +407,12 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   font-weight: 700;
 }
 
-/* Quiet monospace Markdown formatting tokens in Live Preview */
 .cm-s-obsidian span.cm-formatting {
   font-family: var(--wf-font-mono);
   font-style: normal;
   color: var(--text-faint);
 }
 
-/*
- * 40-blocks/_epigraph-and-callouts.scss
- * Blockquotes, `span.newthought`, inverted `> [!epigraph] — Attribution`,
- * and unboxed 2px Mineral Ink hairline Callouts.
- */
 body {
   --blockquote-border-thickness: 1px;
   --blockquote-border-color: var(--background-modifier-border);
@@ -453,7 +423,6 @@ body {
   --callout-blend-mode: normal;
 }
 
-/* 1. Editorial Blockquotes (ET Book Italic + upright CJK Kaiti) */
 .markdown-rendered blockquote,
 .cm-s-obsidian .HyperMD-quote {
   font-family: var(--wf-font-italic);
@@ -468,14 +437,12 @@ body {
   border-inline-start: 1px solid var(--background-modifier-border);
 }
 
-/* 2. Tufte Lead-in Small Caps (`<span class="newthought">`) */
 .newthought {
   font-variant-caps: small-caps;
   letter-spacing: 0.05em;
   font-style: normal;
 }
 
-/* 3. Epigraph (`> [!epigraph] — Attribution`): quote body above, right-aligned attribution below */
 .markdown-rendered .callout[data-callout=epigraph] {
   display: flex;
   flex-direction: column-reverse;
@@ -519,7 +486,6 @@ body {
   display: none;
 }
 
-/* 4. Unboxed 2px Mineral Ink Hairline Callouts (excluding margin & epigraph) */
 .markdown-rendered .callout:not([data-callout=margin], [data-callout=epigraph]) {
   --wf-callout-ink: var(--text-muted);
   margin-block: 1.15rem;
@@ -571,15 +537,7 @@ body {
   margin-bottom: 0;
 }
 
-/*
- * 30-prose/_marginalia.scss
- * Margin Notes (`> [!margin]`, `> [!margin]+`) and Sidenotes (`.sidenote`, `.marginnote`):
- *   - Narrow / default / nested / editing state: clean inline Kaiti aside or interactive `⊕` drawer
- *   - Wide root leaf (`>= 68.01rem` with `.is-readable-line-width`): floats into natural right Margin Track
- *   - Nested renders (`.hover-popover`, `.markdown-embed`, `.canvas-node`): isolated inline
- */
-/* 1. Shared base typography for Margin Note callouts (narrow / editing default) */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin] {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin] {
   margin-block: 0.55rem 0.95rem;
   padding: 0.15rem 0 0.15rem 0.9rem;
   border: 0;
@@ -593,20 +551,19 @@ body {
   color: var(--text-muted);
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin] .callout-content > p:first-child {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin] .callout-content > p:first-child {
   margin-top: 0;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin] .callout-content > p:last-child {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin] .callout-content > p:last-child {
   margin-bottom: 0;
 }
 
-/* Hide default callout title on non-foldable [!margin]; turn foldable [!margin]+/- into `⊕ / ⊖` chip */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin]:not(.is-collapsible) > .callout-title {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin]:not(.is-collapsible) > .callout-title {
   display: none;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin].is-collapsible > .callout-title {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin].is-collapsible > .callout-title {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
@@ -618,23 +575,22 @@ body {
   cursor: pointer;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold) {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold) {
   display: none;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin].is-collapsible > .callout-title::before {
-  content: "⊖"; /* ⊖ when expanded */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin].is-collapsible > .callout-title::before {
+  content: "⊖"; 
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
   line-height: 1;
   color: var(--text-normal);
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout=margin].is-collapsible.is-collapsed > .callout-title::before {
-  content: "⊕"; /* ⊕ when collapsed */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout=margin].is-collapsible.is-collapsed > .callout-title::before {
+  content: "⊕"; 
 }
 
-/* 2. Inline HTML / Companion Plugin `.sidenote` and `.marginnote` hooks (narrow default) */
 .wf-margin-check {
   display: none;
 }
@@ -659,10 +615,18 @@ body {
   content: counter(wf-sidenote);
   font-family: var(--wf-font-prose);
   font-size: 0.74rem;
-  vertical-align: super;
+  vertical-align: baseline;
   line-height: 0;
   color: var(--text-muted);
   padding-inline-start: 0.08em;
+}
+
+.wf-auto-sidenote-toggle[data-sidenote-num] {
+  counter-increment: none;
+}
+
+.wf-auto-sidenote-toggle[data-sidenote-num]::after {
+  content: attr(data-sidenote-num);
 }
 
 .sidenote,
@@ -683,9 +647,15 @@ body {
   border-inline-start: 1px solid var(--background-modifier-border);
 }
 
-/* 3. Wide Leaf (`>= 68.01rem`): float Marginalia into natural right Margin Track */
 @container wf-leaf (min-width: 68.01rem) {
-  /* Reading View: dissolve .el-div wrapper so consecutive notes share float context */
+  .markdown-preview-view.is-readable-line-width,
+  .markdown-source-view.mod-cm6.is-readable-line-width {
+    --wf-effective-margin: min(
+      var(--wf-margin-width),
+      calc((100cqi - var(--wf-main-width, 41rem)) / 2 - var(--wf-margin-gap, 1.75rem) - 1rem)
+    );
+  }
+  
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child RV wrapper */
   .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:has(> .callout[data-callout=margin]) {
     display: inline;
@@ -693,8 +663,8 @@ body {
   .markdown-preview-view.is-readable-line-width .callout[data-callout=margin] {
     float: right;
     clear: right;
-    width: var(--wf-margin-width);
-    margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
     margin-block: 0.15rem 0.9rem;
     padding: 0;
     border: 0;
@@ -702,7 +672,7 @@ body {
   .markdown-preview-view.is-readable-line-width .callout[data-callout=margin].is-collapsible:not(.is-collapsed) > .callout-title {
     display: none;
   }
-  /* Live Preview: dissolve unfocused .cm-embed-block; revert inline automatically when editing */
+  
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP embed wrapper */
   .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout=margin]) {
     display: inline;
@@ -724,8 +694,8 @@ body {
     clear: right;
     position: relative;
     z-index: 4;
-    width: var(--wf-margin-width);
-    margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
     margin-block: 0.15rem 0.9rem;
     padding: 0;
     border: 0;
@@ -733,7 +703,7 @@ body {
   .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout=margin].is-collapsible:not(.is-collapsed) > .callout-title {
     display: none;
   }
-  /* Inline .sidenote / .marginnote float into right Margin Track on wide leaves */
+  
   .markdown-preview-view.is-readable-line-width .wf-margin-toggle:not(.sidenote-number),
   .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle:not(.sidenote-number) {
     display: none;
@@ -750,8 +720,8 @@ body {
     display: block;
     float: right;
     clear: right;
-    width: var(--wf-margin-width);
-    margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
     margin-block: 0.1rem 0.85rem;
     padding: 0;
     border: 0;
@@ -763,7 +733,10 @@ body {
     font-size: 0.82em;
     color: var(--text-muted);
   }
-  /* 4. Nested Render Isolation: embeds, hover popovers, and Canvas cards never float outside */
+  .markdown-preview-view.is-readable-line-width .sidenote.wf-auto-sidenote[data-sidenote-num]::before {
+    content: attr(data-sidenote-num) ". ";
+  }
+  
   :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .callout.callout[data-callout=margin],
   :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout.callout[data-callout=margin] {
     float: none;
@@ -785,14 +758,7 @@ body {
     border-inline-start: 1px solid var(--background-modifier-border);
   }
 }
-/*
- * 30-prose/_links.scss
- * Monochrome three-state line semantics across Reading View and CM6 Live Preview:
- *   - Internal resolved: 1px solid hairline underline
- *   - External link: 1px dotted underline + subtle ↗ marker
- *   - Unresolved internal: 1px dashed muted underline
- */
-/* 1. Reset outer CM6 link wrappers and suppress built-in boxy external SVG icon */
+
 .cm-s-obsidian span.cm-link,
 .cm-s-obsidian span.cm-url,
 .cm-s-obsidian span.cm-hmd-internal-link {
@@ -804,7 +770,6 @@ body {
   display: none;
 }
 
-/* 2. Base link styles (Reading View <a> + Live Preview inner .cm-underline) */
 .markdown-rendered a.external-link,
 .cm-s-obsidian .cm-link .cm-underline,
 .cm-s-obsidian .cm-url .cm-underline {
@@ -834,7 +799,6 @@ body {
   margin-inline-start: 0.06em;
 }
 
-/* 3. Hover states */
 .markdown-rendered a.external-link:hover,
 .cm-s-obsidian .cm-link:hover .cm-underline,
 .cm-s-obsidian .cm-url:hover .cm-underline {
@@ -849,7 +813,6 @@ body {
   text-decoration-color: var(--wf-ink);
 }
 
-/* 4. Unresolved internal links (higher specificity) */
 .markdown-rendered a.internal-link.is-unresolved,
 .cm-s-obsidian .cm-hmd-internal-link.is-unresolved,
 .cm-s-obsidian .cm-hmd-internal-link .is-unresolved,
@@ -872,82 +835,92 @@ body {
   text-decoration-color: var(--wf-ink);
 }
 
-/*
- * 30-prose/_selection-and-search.scss
- * Soft ink wash selection, Mineral Ink highlights (plain wash + native six-color), and search match underline.
- */
 ::selection {
   background-color: var(--text-selection);
   color: inherit;
 }
 
 mark,
-.markdown-rendered mark,
+.markdown-rendered mark {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0.12em;
+  box-decoration-break: clone;
+}
+
 .cm-s-obsidian span.cm-highlight {
   background-color: var(--text-highlight-bg);
   color: var(--text-normal);
   border-radius: 0;
-  padding-inline: 0.14em;
+  padding-inline: 0;
 }
 
-/*
- * Obsidian 1.14+ native six-color highlights (`==🔴text==` emoji syntax).
- * Reading view emits `mark[data-highlight="red"]`; Live Preview `.cm-highlight-red`.
- * Pigments come from the --wf-hl-* Mineral Ink slots (see 00-tokens); zero inline
- * padding keeps CM6 formatting-widget fragments seamless inside one highlight.
- */
-mark[data-highlight=red],
-.cm-s-obsidian span.cm-highlight-red {
-  background-color: color-mix(in oklch, var(--wf-hl-red) var(--wf-hl-strength), transparent);
+.cm-s-obsidian :is(span.cm-highlight-red,
+span.cm-highlight-orange,
+span.cm-highlight-yellow,
+span.cm-highlight-green,
+span.cm-highlight-blue,
+span.cm-highlight-purple) {
   color: var(--text-normal);
   border-radius: 0;
   padding-inline: 0;
+}
+
+mark[data-highlight=red],
+.markdown-rendered mark[data-highlight=red],
+.cm-s-obsidian span.cm-highlight-red {
+  background-color: color-mix(in oklch, var(--wf-hl-red) var(--wf-hl-strength), transparent);
 }
 
 mark[data-highlight=orange],
+.markdown-rendered mark[data-highlight=orange],
 .cm-s-obsidian span.cm-highlight-orange {
   background-color: color-mix(in oklch, var(--wf-hl-orange) var(--wf-hl-strength), transparent);
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
 }
 
 mark[data-highlight=yellow],
+.markdown-rendered mark[data-highlight=yellow],
 .cm-s-obsidian span.cm-highlight-yellow {
   background-color: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
 }
 
 mark[data-highlight=green],
+.markdown-rendered mark[data-highlight=green],
 .cm-s-obsidian span.cm-highlight-green {
   background-color: color-mix(in oklch, var(--wf-hl-green) var(--wf-hl-strength), transparent);
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
 }
 
 mark[data-highlight=blue],
+.markdown-rendered mark[data-highlight=blue],
 .cm-s-obsidian span.cm-highlight-blue {
   background-color: color-mix(in oklch, var(--wf-hl-blue) var(--wf-hl-strength), transparent);
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
 }
 
 mark[data-highlight=purple],
+.markdown-rendered mark[data-highlight=purple],
 .cm-s-obsidian span.cm-highlight-purple {
   background-color: color-mix(in oklch, var(--wf-hl-purple) var(--wf-hl-strength), transparent);
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
+}
+
+.cm-s-obsidian span.cm-formatting-highlight {
+  color: var(--text-faint);
+}
+
+body.e-ink :is(mark[data-highlight], .markdown-rendered mark[data-highlight]),
+body.e-ink .cm-s-obsidian :is(span.cm-highlight-red,
+span.cm-highlight-orange,
+span.cm-highlight-yellow,
+span.cm-highlight-green,
+span.cm-highlight-blue,
+span.cm-highlight-purple):not(.cm-formatting) {
+  border-bottom: 1px dotted color-mix(in oklch, var(--wf-ink) 46%, transparent);
 }
 
 .search-result-file-matched-text,
 .markdown-rendered .search-highlight > div,
-.cm-s-obsidian span.cm-formatting-highlight,
-.cm-s-obsidian .cm-searchMatch {
+.cm-s-obsidian .cm-searchMatch,
+mark.wf-reader-hit {
   background-color: var(--wf-search-match-bg);
   color: var(--text-normal);
   border-bottom: 1px solid var(--wf-search-match-line);
@@ -955,18 +928,26 @@ mark[data-highlight=purple],
   box-shadow: none;
 }
 
-/*
- * 40-blocks/_code.scss
- * Unboxed top/bottom 1px hairline code blocks, subtle inline code & keycaps,
- * and D-2a Duo-Ink syntax typography (default) with `body.wf-syntax-mineral` switch.
- */
+mark.wf-reader-hit {
+  padding-inline: 0;
+}
+
+.wf-reader-content.markdown-rendered mark.wf-reader-hit {
+  background-color: var(--wf-search-match-bg);
+  color: var(--text-normal);
+  border-bottom: 1px solid var(--wf-search-match-line);
+  border-radius: 0;
+  padding-inline: 0;
+  box-shadow: none;
+}
+
 body {
   --code-background: transparent;
   --code-border-width: 0px;
   --code-border-color: var(--background-modifier-border);
   --code-radius: 0px;
   --code-size: 0.85em;
-  /* D-2a Default (A): Duo-Ink zero-color syntax palette */
+  
   --code-normal: var(--text-normal);
   --code-comment: var(--text-muted);
   --code-punctuation: var(--text-muted);
@@ -980,7 +961,6 @@ body {
   --code-important: var(--text-normal);
 }
 
-/* Optional Style Settings switch (D-2a-B): low-chroma Mineral Ink syntax */
 body.wf-syntax-mineral {
   --code-keyword: var(--color-purple);
   --code-function: var(--color-blue);
@@ -992,7 +972,6 @@ body.wf-syntax-mineral {
   --code-important: var(--color-orange);
 }
 
-/* 1. Fenced Code Blocks — Reading View */
 .markdown-rendered pre {
   margin-block: 1.25rem;
   padding: 0.85rem 0.25rem;
@@ -1012,7 +991,6 @@ body.wf-syntax-mineral {
   line-height: 1.58;
 }
 
-/* 2. Fenced Code Blocks — Live Preview */
 .cm-s-obsidian div.HyperMD-codeblock-bg {
   background-color: transparent;
   border-inline: 0;
@@ -1028,7 +1006,6 @@ body.wf-syntax-mineral {
   border-radius: 0;
 }
 
-/* 3. Typographic Syntax Role Differentiation (Duo-Ink weight & slant) */
 .markdown-rendered code :is(.token.keyword, .token.important, .token.atrule),
 .cm-s-obsidian :is(.cm-keyword, .cm-strong.HyperMD-codeblock) {
   font-weight: 700;
@@ -1046,7 +1023,6 @@ body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee {
   text-underline-offset: 3px;
 }
 
-/* 4. Inline Code & Keycaps */
 .markdown-rendered :not(pre) > code,
 .cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
   padding: 0.08em 0.32em;
@@ -1070,13 +1046,8 @@ body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee {
   color: var(--text-normal);
 }
 
-/*
- * 40-blocks/_tables-and-ledger.scss
- * Booktabs academic three-rule tables (`tabular-nums`, zero vertical borders)
- * and unboxed Properties metadata ledger.
- */
 body {
-  /* Booktabs table variables */
+  
   --table-background: transparent;
   --table-border-width: 0px;
   --table-column-first-border-width: 0px;
@@ -1090,7 +1061,7 @@ body {
   --table-header-font: var(--wf-font-ui);
   --table-header-weight: 600;
   --table-selection-border-radius: 0px;
-  /* Properties Ledger variables */
+  
   --metadata-background: transparent;
   --metadata-border-width: 0px;
   --metadata-border-radius: 0px;
@@ -1108,7 +1079,6 @@ body {
   --metadata-input-font: var(--wf-font-prose);
 }
 
-/* 1. Booktabs Three-Rule Tables (Reading View & Live Preview) */
 :is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) table {
   border-collapse: collapse;
   font-family: var(--wf-font-ui);
@@ -1121,7 +1091,6 @@ body {
   border: 0;
 }
 
-/* Rule 1 (Top heavy rule) + Rule 2 (Mid header rule) */
 :is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:first-child > th {
   border-top: 1.5px solid var(--text-normal);
 }
@@ -1130,12 +1099,10 @@ body {
   border-bottom: 1px solid var(--text-muted);
 }
 
-/* Rule 3 (Bottom heavy rule) */
 :is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) tbody tr:last-child > td {
   border-bottom: 1.5px solid var(--text-normal);
 }
 
-/* 2. Properties Colophon Ledger (`.metadata-container`) */
 .metadata-container {
   margin-block: 0.25rem 1.65rem;
   padding-block: 0.4rem;
@@ -1160,13 +1127,8 @@ body {
   color: var(--text-muted);
 }
 
-/*
- * 40-blocks/_tags-tasks-lists.scss
- * D-2b unboxed marginal `#tag`, D-2c editorial pen-mark checkboxes (no done strikethrough),
- * and D-2d hover-revealed list indentation guides + centered 26% hairline `---`.
- */
 body {
-  /* D-2b Default (A): Unboxed Marginal Tag */
+  
   --tag-background: transparent;
   --tag-background-hover: transparent;
   --tag-border-width: 0px;
@@ -1178,7 +1140,7 @@ body {
   --tag-size: 0.84em;
   --tag-color: var(--text-normal);
   --tag-color-hover: var(--text-normal);
-  /* D-2c Default (A): Editorial Pen-Mark Checkbox (no strikethrough on completed) */
+  
   --checkbox-radius: 0px;
   --checkbox-size: 0.86rem;
   --checkbox-color: transparent;
@@ -1188,7 +1150,7 @@ body {
   --checkbox-border-color-hover: var(--text-normal);
   --checklist-done-decoration: none;
   --checklist-done-color: var(--text-muted);
-  /* D-2d Default (A): Quiet Hover-Only Indentation Guides + 1px Short Rule */
+  
   --indentation-guide-width: 1px;
   --indentation-guide-width-active: 1px;
   --indentation-guide-color: transparent;
@@ -1199,7 +1161,6 @@ body {
   --hr-color: var(--background-modifier-border);
 }
 
-/* Optional Style Settings switches for D-2b / D-2c / D-2d */
 body.wf-tag-stamp {
   --tag-border-width: 1px;
   --tag-padding-x: 0.42em;
@@ -1219,7 +1180,6 @@ body.wf-list-guides-always {
   --indentation-guide-color: var(--background-modifier-border);
 }
 
-/* 1. Tags (`a.tag` in Reading View, `.cm-hashtag` in Live Preview) */
 .markdown-rendered a.tag,
 .cm-s-obsidian span.cm-hashtag {
   font-family: var(--wf-font-ui);
@@ -1236,12 +1196,10 @@ body:not(.wf-tag-stamp) .cm-s-obsidian span.cm-hashtag.cm-hashtag-begin {
   color: var(--text-faint);
 }
 
-/* 2. Checkboxes & Extended Task Statuses (`[ ]`, `[x]`, `[/]`, `[-]`, `[>]`, `[!]`, `[?]`) */
 body:not(.wf-task-strike) input[type=checkbox]:checked {
   border-color: var(--text-muted);
 }
 
-/* `[/]` In-progress: diagonal half-inked square */
 :is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type=checkbox]:checked {
   background-image: linear-gradient(135deg, var(--text-normal) 50%, transparent 50%);
   border-color: var(--text-normal);
@@ -1251,7 +1209,6 @@ body:not(.wf-task-strike) input[type=checkbox]:checked {
   display: none;
 }
 
-/* `[-]` Cancelled: muted line-through + crisp horizontal pen dash */
 ul > li.task-list-item[data-task="-"],
 .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
   color: var(--text-muted);
@@ -1268,14 +1225,12 @@ ul > li.task-list-item[data-task="-"],
   mask-image: none;
 }
 
-/* `[>]` Rescheduled / Forwarded: right arrow `→` */
 :is(li.task-list-item[data-task=">"], .HyperMD-task-line[data-task=">"]) input[type=checkbox]:checked::after {
   background-color: var(--color-blue);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h7M6.5 3L9.5 6l-3 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
   mask-size: 75%;
 }
 
-/* `[!]` Important: Mineral Red `!` */
 :is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type=checkbox]:checked {
   border-color: var(--color-red);
 }
@@ -1286,7 +1241,6 @@ ul > li.task-list-item[data-task="-"],
   mask-size: 75%;
 }
 
-/* `[?]` Question: Mineral Ochre `?` */
 :is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type=checkbox]:checked {
   border-color: var(--color-orange);
 }
@@ -1297,13 +1251,11 @@ ul > li.task-list-item[data-task="-"],
   mask-size: 78%;
 }
 
-/* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
 .markdown-rendered.show-indentation-guide :is(ul, ol):hover,
 .markdown-source-view.mod-cm6 .HyperMD-list-line:hover {
   --indentation-guide-color: var(--background-modifier-border);
 }
 
-/* 4. Centered Short Hairline Horizontal Rule (`---`) */
 :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
   width: 26%;
   max-width: 9rem;
@@ -1327,17 +1279,12 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   color: var(--text-muted);
 }
 
-/*
- * 40-blocks/_fullwidth-media.scss
- * Symmetric Fullwidth Block breakout around the centered Main Column (ADR-0004),
- * plus dark-mode media filters (`#invert`, `#blend`).
- */
 @container wf-leaf (min-width: 50rem) {
   .markdown-preview-view.is-readable-line-width,
   .markdown-source-view.mod-cm6.is-readable-line-width {
     --wf-fullwidth: min(var(--wf-fullwidth-max, 68rem), calc(100cqi - 4rem));
   }
-  /* 1. Per-callout wide breakout: `> [!note|wide]` or `> [!note|full]` */
+  
   .markdown-preview-view.is-readable-line-width .callout[data-callout-metadata~=wide],
   .markdown-preview-view.is-readable-line-width .callout[data-callout-metadata~=full] {
     clear: both;
@@ -1346,12 +1293,7 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     max-width: none;
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
-  /*
-   * In CM6 Live Preview, Obsidian sets `.cm-content > * { margin: 0 !important }` and
-   * `.cm-content > [contenteditable=false] { contain: paint !important }`. Sizing and
-   * offsetting `.cm-embed-block` itself via `position: relative` + `inset-inline-start`
-   * expands the paint-containment box to `--wf-fullwidth` with zero `!important`.
-   */
+  
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP wide callout */
   .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout:is([data-callout-metadata~=wide], [data-callout-metadata~=full])) {
     clear: both;
@@ -1364,9 +1306,9 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     width: 100%;
     max-width: none;
   }
-  /* 2. Per-image `#full` or `|wide` breakout */
+  
   .markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*=wide], img[src*="#full"], img[alt*=wide]),
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*=wide]) {
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*=wide], img[src*="#full"], img[alt*=wide]) {
     display: block;
     clear: both;
     position: relative;
@@ -1380,13 +1322,13 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     height: auto;
     max-width: none;
   }
-  /* Nested render isolation for wide callouts & images */
+  
   :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout[data-callout-metadata~=wide], .callout[data-callout-metadata~=full], .cm-embed-block.cm-callout, .image-embed[src*="#full"], .image-embed[alt*=wide]) {
     width: 100%;
     inset-inline-start: 0;
   }
 }
-/* Media helper hashes (`#invert` in dark mode, `#blend` paper multiply) */
+
 .theme-dark :is(img[src*="#invert"], .image-embed[src*="#invert"] img) {
   filter: invert(0.88) hue-rotate(180deg);
 }
@@ -1395,10 +1337,9 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   mix-blend-mode: multiply;
 }
 
-/* Image Captions (`figcaption`, `img + em`, `.image-embed + em`) */
 .markdown-rendered figcaption,
-.markdown-rendered :is(img, .image-embed) + em,
-.markdown-rendered :is(img, .image-embed) + br + em {
+.markdown-rendered :is(img, .image-embed):first-child + br + em,
+.markdown-source-view.mod-cm6 .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child {
   display: block;
   margin-top: 0.4rem;
   font-family: var(--wf-font-marginalia);
@@ -1408,7 +1349,31 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   color: var(--text-muted);
 }
 
-/* MathJax Display Equations */
+.markdown-rendered :is(h1, h2, h3, hr) {
+  clear: right;
+}
+
+@container wf-leaf (min-width: 68.01rem) {
+  body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption,
+  :is(img, .image-embed):first-child:not([src*="#full"], [alt*=wide]) + br + em),
+  body:not(.wf-caption-inline) .markdown-source-view.mod-cm6.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) .cm-embed-block.image-embed:not([src*="#full"], [alt*=wide]) + .cm-line:not(.cm-active) > .cm-em:only-child {
+    float: right;
+    clear: right;
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
+    margin-block: 0.2rem 0.85rem;
+  }
+  :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node, table, blockquote, .callout) :is(figcaption,
+  :is(img, .image-embed):first-child + br + em,
+  .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child) {
+    float: none;
+    clear: none;
+    width: auto;
+    margin-inline: 0;
+    margin-block: 0.4rem 0;
+  }
+}
+
 .markdown-rendered .math-block,
 .markdown-source-view.mod-cm6 .cm-embed-block.math-block {
   margin-block: 1.1rem;
@@ -1417,7 +1382,6 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   color: var(--text-normal);
 }
 
-/* Mermaid Diagrams — preserve Obsidian's native light/dark Mermaid theme */
 .markdown-rendered .mermaid,
 .markdown-source-view.mod-cm6 .cm-embed-block > .mermaid {
   margin-block: 1.35rem;
@@ -1429,14 +1393,10 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     filter: invert(1) hue-rotate(180deg);
   }
 }
-/*
- * 60-utilities/_cssclasses.scss
- * Per-note `cssclasses` helper classes (`table-wide`, `img-wide`, `fullwidth`, `wide`).
- * Excluded inside nested embeds, popovers, and Canvas cards.
- */
+
 @container wf-leaf (min-width: 50rem) {
-  /* Reading View wide tables */
-  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .el-table {
+  
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table {
     clear: both;
     position: relative;
     width: var(--wf-fullwidth);
@@ -1444,15 +1404,11 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
     overflow-x: auto;
   }
-  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .el-table > table {
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table > table {
     width: 100%;
   }
-  /*
-   * Live Preview wide tables: expand `.cm-table-widget` itself (`box-sizing: content-box`
-   * preserves Obsidian's `--table-drag-handle-size` padding vs negative margin) so
-   * `.cm-content > [contenteditable=false] { contain: paint !important }` never clips it.
-   */
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget {
+  
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget {
     clear: both;
     box-sizing: content-box;
     position: relative;
@@ -1460,15 +1416,15 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     max-width: none;
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget > .table-wrapper {
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper {
     width: 100%;
     max-width: none;
     overflow-x: auto;
   }
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget > .table-wrapper table {
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper table {
     width: 100%;
   }
-  /* Per-note wide images */
+  
   .markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed,
   .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed {
     display: block;
@@ -1483,18 +1439,82 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     width: 100%;
     max-width: none;
   }
-  /* Reset inside nested embeds / popovers / Canvas cards */
+  
   :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.el-table, .cm-embed-block.cm-table-widget, .table-wrapper, .image-embed) {
     width: 100%;
     inset-inline-start: 0;
   }
 }
-/*
- * 60-utilities/_print-and-mobile.scss
- * D-3 `@media print` A4 Tufte Two-Column Handout (`body.wf-print-single` opt-in single-column)
- * and `.is-mobile` / `.is-phone` safe-area & touch ergonomics (`T4-09`, `T4-12`).
- */
-/* 1. Print / Export to PDF (`@media print` & Obsidian `.print` wrapper) */
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) {
+  display: block;
+  width: 100%;
+  margin-block: 1.35rem;
+  border: 0;
+}
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > thead {
+  display: none;
+}
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--wf-cards-min-width, 13rem), 100%), 1fr));
+  gap: 0.9rem 1.35rem;
+  width: 100%;
+}
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody > tr {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.22rem;
+  min-width: 0;
+  padding: 0.7rem 0.15rem 0.85rem;
+  border: 0;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  break-inside: avoid;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody > tr:hover {
+    border-top-color: var(--text-muted);
+  }
+}
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody > tr > td {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 0;
+  border: 0;
+  text-align: start;
+  font-family: var(--wf-font-ui);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody > tr > td:empty {
+  display: none;
+}
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody > tr > td:first-child {
+  font-family: var(--wf-font-prose);
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--text-normal);
+  margin-bottom: 0.16rem;
+}
+
+:is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table) > tbody > tr > td :is(img, .image-embed) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 @media print {
   body,
   .print .markdown-preview-view {
@@ -1510,7 +1530,7 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   }
   body::before,
   body::after,
-  .workspace-leaf-content[data-type=markdown]::before,
+  .workspace-leaf-content:is([data-type=markdown], [data-type=waitforit-book-reader])::before,
   .workspace-ribbon,
   .workspace-tab-header-container,
   .view-header,
@@ -1519,7 +1539,7 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   .mod-right-split {
     display: none;
   }
-  /* Pagination guards */
+  
   h1,
   h2,
   h3,
@@ -1533,12 +1553,12 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   .callout {
     break-inside: avoid;
   }
-  /* Plain wash and six-color Mineral highlights must keep their ink on paper */
-  .markdown-rendered mark {
+  
+  :is(.markdown-rendered, .print) mark {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
+  
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
     width: 63%;
     max-width: none;
@@ -1571,18 +1591,21 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) .sidenote::before {
     content: counter(wf-sidenote) ". ";
   }
-  /* Fullwidth blocks span across both prose and right margin columns on A4 (`63% * 1.56 = 98.3%`) */
-  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view):is(.table-wide, .fullwidth, .wide) .el-table,
+  
+  body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view):is(.table-wide, .fullwidth, .wide, .cards) :is(.el-table, table),
   body:not(.wf-print-single) :is(.print .markdown-preview-view, .markdown-preview-view) :is(.callout[data-callout-metadata~=wide], .callout[data-callout-metadata~=full], .image-embed[src*="#full"], .image-embed[alt*=wide]) {
     clear: both;
     width: 156%;
     max-width: none;
     inset-inline-start: 0;
   }
+  .markdown-rendered.cards table {
+    break-inside: auto;
+  }
   .workspace {
     background: #ffffff;
   }
-  /* Nested embeds & cards stay inline even when printed */
+  
   body :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout.callout[data-callout=margin], .sidenote.sidenote, .marginnote.marginnote) {
     float: none;
     clear: none;
@@ -1591,21 +1614,35 @@ body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr
     padding: 0.1rem 0 0.1rem 0.85rem;
     border-inline-start: 1px solid var(--background-modifier-border);
   }
-  /* D-3 Opt-in (B): Symmetric Centered Single-Column Manuscript (`body.wf-print-single`) */
+  
   body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
     width: 84%;
     max-width: none;
     margin-inline: auto;
   }
-  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .callout[data-callout=margin] {
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) :is(.callout[data-callout=margin], .sidenote, .marginnote) {
+    display: block;
     float: none;
+    clear: none;
     width: 100%;
     margin-inline: 0;
+    margin-block: 0.35rem 0.55rem;
     padding: 0.1rem 0 0.1rem 0.85rem;
     border-inline-start: 1px solid var(--background-modifier-border);
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle:not(.sidenote-number) {
+    display: none;
+  }
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle.sidenote-number {
+    font-size: 0;
+  }
+  body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .sidenote::before {
+    content: counter(wf-sidenote) ". ";
   }
 }
-/* 2. Mobile Ergonomics & Safe-Area Insets (`.is-mobile`, `.is-phone`, `T4-12`) */
+
 body.is-mobile {
   --wf-chrome-idle-opacity: 0.92;
   --wf-chrome-active-opacity: 1;
@@ -1621,7 +1658,7 @@ body.is-mobile :is(.view-header, .mobile-navbar) {
 }
 
 body.is-phone .mobile-navbar-action,
-body.is-mobile .clickable-icon {
+body.is-mobile .clickable-icon:not(.wf-reader-status .clickable-icon) {
   min-width: 44px;
   min-height: 44px;
 }
@@ -1631,11 +1668,6 @@ body.is-mobile :is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callo
   padding-block: 0.45rem;
 }
 
-/*
- * 60-utilities/_publish-layout.scss
- * Obsidian Publish container adapter (`.published-container`) enabling centered
- * `41rem` prose and outer right marginalia (`>= 68.01rem`) without App chrome.
- */
 .published-container {
   background-color: var(--background-primary);
   color: var(--text-normal);

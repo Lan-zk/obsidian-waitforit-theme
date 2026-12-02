@@ -1,0 +1,187 @@
+/*
+ * 50-plugins/_community-ecosystem.scss
+ * Lightweight paper-and-ink skins (`ECO-02`): Style Settings, Tasks, Omnisearch, Kanban, Excalidraw.
+ */
+
+/* Floating panels & zero-radius interactive items */
+body .excalidraw-wrapper .excalidraw .Island {
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: var(--wf-menu-shadow);
+}
+
+body .modal.omnisearch-modal {
+  background-color: var(--wf-paper);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.e-ink :is(.modal.omnisearch-modal, .excalidraw-wrapper .excalidraw .Island) {
+  box-shadow: none;
+  border-color: var(--wf-ink);
+}
+
+body :is(
+  .omnisearch-modal .omnisearch-result,
+  .kanban-plugin__lane,
+  .kanban-plugin__item,
+  .kanban-plugin__new-item-button,
+  .excalidraw-wrapper .excalidraw .ToolIcon__icon
+) {
+  border-radius: 0;
+}
+
+/* Style Settings */
+body .style-settings-container {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--wf-hairline);
+}
+
+body .style-settings-container .style-settings-heading {
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--wf-hairline);
+  background-color: transparent;
+  font-family: var(--wf-font-ui);
+  font-size: 0.9rem;
+}
+
+body .style-settings-container .setting-item {
+  padding-block: 0.65rem;
+  border-top-color: var(--wf-hairline);
+}
+
+/* Obsidian Tasks */
+body .plugin-tasks-query-result {
+  margin-block: 0.85rem 1.25rem;
+}
+
+body .plugin-tasks-query-result .tasks-group-heading {
+  margin-block: 1rem 0.35rem;
+  padding-bottom: 0.22rem;
+  border-bottom: 1px solid var(--wf-hairline);
+  font-family: var(--wf-font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+body .plugin-tasks-query-result ul.contains-task-list {
+  padding-inline-start: 0;
+}
+
+body .plugin-tasks-query-result li.task-list-item {
+  padding-block: 0.3rem;
+  border-bottom: 1px solid color-mix(in oklch, var(--wf-hairline) 60%, transparent);
+}
+
+body .plugin-tasks-query-result :is(.task-extras, .tasks-backlink, .tasks-edit, .tasks-postpone) {
+  font-family: var(--wf-font-ui);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+body .plugin-tasks-query-result .tasks-count {
+  margin-top: 0.45rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--wf-hairline);
+  font-family: var(--wf-font-mono);
+  font-size: 0.74rem;
+  color: var(--text-faint);
+  text-align: end;
+}
+
+/* Omnisearch */
+body .modal.omnisearch-modal .omnisearch-input-container {
+  background-color: transparent;
+  border-bottom: 1px solid var(--wf-hairline);
+}
+
+body .modal.omnisearch-modal .omnisearch-result {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid color-mix(in oklch, var(--wf-hairline) 65%, transparent);
+}
+
+body .modal.omnisearch-modal .omnisearch-result__title {
+  font-family: var(--wf-font-prose);
+  color: var(--text-normal);
+}
+
+body .modal.omnisearch-modal .omnisearch-result__excerpt {
+  font-family: var(--wf-font-ui);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+body .omnisearch-highlight {
+  background-color: var(--wf-search-match-bg);
+  border-bottom: 1px solid var(--wf-search-match-line);
+  color: var(--text-normal);
+  font-weight: inherit;
+}
+
+body .modal.omnisearch-modal .omnisearch-result.omnisearch-selected {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Kanban */
+body .kanban-plugin__board {
+  background-color: transparent;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+body .kanban-plugin__lane {
+  background-color: transparent;
+  border: 0;
+}
+
+body .kanban-plugin__lane-header-wrapper {
+  padding: 0.35rem 0.1rem 0.45rem;
+  border-bottom: 1.5px solid var(--text-normal);
+  font-family: var(--wf-font-ui);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+body .kanban-plugin__item {
+  padding: 0.55rem 0.15rem;
+  border: 0;
+  border-top: 1px solid var(--wf-hairline);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body :is(.kanban-plugin__item-content-wrapper, .kanban-plugin__item-title-wrapper) {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--wf-font-prose);
+  line-height: 1.55;
+}
+
+body .kanban-plugin__item-button-wrapper {
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--wf-hairline);
+}
+
+body .kanban-plugin__new-item-button {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body :is(.style-settings-container .style-settings-heading, .modal.omnisearch-modal .omnisearch-result, .kanban-plugin__item):hover {
+    background-color: var(--background-modifier-hover);
+  }
+}
+
+/* Excalidraw Chrome — scope surfaces to matching dark/light mode so toolbar icons never turn invisible */
+.theme-light .excalidraw-wrapper .excalidraw:not(.theme--dark),
+.theme-dark .excalidraw-wrapper .excalidraw.theme--dark {
+  --ui-font: var(--wf-font-ui);
+  --color-surface-low: var(--wf-paper);
+  --color-surface-primary-container: var(--background-primary-alt);
+  --default-border-color: var(--wf-hairline);
+}

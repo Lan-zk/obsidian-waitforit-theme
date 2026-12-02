@@ -17,5 +17,9 @@
   "waitforit-settings@@wf-task-strike": false,
   "waitforit-settings@@wf-list-guides-always": false,
   "waitforit-settings@@wf-hr-asterism": false,
-  "waitforit-settings@@wf-print-single": false
+  "waitforit-settings@@wf-print-single": false,
+  "waitforit-settings@@wf-cards-min-width": 13,
+  "waitforit-settings@@wf-caption-inline": false,
+  "waitforit-settings@@wf-hl-strength": 24,
+  "waitforit-settings@@wf-hl-plain-yellow": false
 }

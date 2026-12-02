@@ -7,9 +7,14 @@ body {
   --wf-font-kaiti-cjk: "LXGW WenKai Screen", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi";
   --wf-font-sans-cjk: "Sarasa UI SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI";
 
-  --wf-font-prose: "ET Book", var(--wf-font-prose-cjk), Georgia, serif;
-  --wf-font-italic: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
-  --wf-font-marginalia: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+  --wf-font-latin-prose: "ET Book";
+  --wf-font-cjk-prose: var(--wf-font-prose-cjk);
+  --wf-font-latin-marginalia: var(--wf-font-latin-prose);
+  --wf-font-cjk-marginalia: var(--wf-font-kaiti-cjk);
+
+  --wf-font-prose: var(--wf-font-latin-prose), var(--wf-font-cjk-prose), Georgia, serif;
+  --wf-font-italic: var(--wf-font-latin-marginalia), var(--wf-font-cjk-marginalia), Georgia, serif;
+  --wf-font-marginalia: var(--wf-font-latin-marginalia), var(--wf-font-cjk-marginalia), Georgia, serif;
   --wf-font-ui: "Gill Sans", "Gill Sans Nova", "Optima", "Segoe UI", system-ui, var(--wf-font-sans-cjk), sans-serif;
   --wf-font-mono: "Commit Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, "SFMono-Regular", Menlo, monospace;
 

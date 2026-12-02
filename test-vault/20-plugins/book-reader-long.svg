@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1800" viewBox="0 0 900 1800" fill="none">
+  <style>
+    .paper { fill: #faf9f6; }
+    .ink { fill: #353431; }
+    .muted { fill: #353431; opacity: 0.58; }
+    .faint { fill: #353431; opacity: 0.34; }
+    .rule { stroke: #353431; stroke-opacity: 0.28; stroke-width: 1; }
+    .serif { font-family: Georgia, 'Songti SC', 'Noto Serif SC', serif; }
+    .mono { font-family: 'Commit Mono', 'SF Mono', Menlo, monospace; }
+  </style>
+
+  <rect class="paper" width="900" height="1800"/>
+
+  <text x="72" y="86" class="mono muted" font-size="12" letter-spacing="3">A DAY OF READING · 长图分页测试</text>
+  <text x="72" y="132" class="serif ink" font-size="36">纸上翻页的一日</text>
+  <text x="72" y="164" class="serif muted" font-size="14">Ten quiet stations from first light to midnight.</text>
+  <line x1="72" y1="196" x2="828" y2="196" class="rule"/>
+
+  <line x1="120" y1="238" x2="120" y2="1640" class="rule"/>
+
+  <circle cx="120" cy="260" r="5" class="ink"/>
+  <text x="156" y="256" class="mono muted" font-size="12">06:40</text>
+  <text x="156" y="284" class="serif ink" font-size="20">First Light</text>
+  <text x="156" y="308" class="serif muted" font-size="13">纸页的边缘比屏幕更早醒来</text>
+  <text x="828" y="284" class="mono faint" font-size="12" text-anchor="end">p. 01</text>
+
+  <circle cx="120" cy="410" r="5" class="ink"/>
+  <text x="156" y="406" class="mono muted" font-size="12">07:20</text>
+  <text x="156" y="434" class="serif ink" font-size="20">The First Page</text>
+  <text x="156" y="458" class="serif muted" font-size="13">版心固定，行距略宽</text>
+  <text x="828" y="434" class="mono faint" font-size="12" text-anchor="end">p. 02</text>
+
+  <circle cx="120" cy="560" r="5" class="ink"/>
+  <text x="156" y="556" class="mono muted" font-size="12">08:10</text>
+  <text x="156" y="584" class="serif ink" font-size="20">Marginalia</text>
+  <text x="156" y="608" class="serif muted" font-size="13">页边只留一条窄轨道</text>
+  <text x="828" y="584" class="mono faint" font-size="12" text-anchor="end">p. 03</text>
+
+  <circle cx="120" cy="710" r="5" class="ink"/>
+  <text x="156" y="706" class="mono muted" font-size="12">09:30</text>
+  <text x="156" y="734" class="serif ink" font-size="20">A Single Turn</text>
+  <text x="156" y="758" class="serif muted" font-size="13">一次只翻走一页</text>
+  <text x="828" y="734" class="mono faint" font-size="12" text-anchor="end">p. 04</text>
+
+  <circle cx="120" cy="860" r="5" class="ink"/>
+  <text x="156" y="856" class="mono muted" font-size="12">11:00</text>
+  <text x="156" y="884" class="serif ink" font-size="20">Six Inks</text>
+  <text x="156" y="908" class="serif muted" font-size="13">朱砂、赭石、缃黄、青绿、靛青、紫毫</text>
+  <text x="828" y="884" class="mono faint" font-size="12" text-anchor="end">p. 05</text>
+
+  <circle cx="120" cy="1010" r="5" class="ink"/>
+  <text x="156" y="1006" class="mono muted" font-size="12">13:20</text>
+  <text x="156" y="1034" class="serif ink" font-size="20">Machine Voice</text>
+  <text x="156" y="1058" class="serif muted" font-size="13">代码退到正文之后</text>
+  <text x="828" y="1034" class="mono faint" font-size="12" text-anchor="end">p. 06</text>
+
+  <circle cx="120" cy="1160" r="5" class="ink"/>
+  <text x="156" y="1156" class="mono muted" font-size="12">15:00</text>
+  <text x="156" y="1184" class="serif ink" font-size="20">The Long Figure</text>
+  <text x="156" y="1208" class="serif muted" font-size="13">按页高缩放，完整待在一页</text>
+  <text x="828" y="1184" class="mono faint" font-size="12" text-anchor="end">p. 07</text>
+
+  <circle cx="120" cy="1310" r="5" class="ink"/>
+  <text x="156" y="1306" class="mono muted" font-size="12">17:40</text>
+  <text x="156" y="1334" class="serif ink" font-size="20">Footnotes</text>
+  <text x="156" y="1358" class="serif muted" font-size="13">页底的低声部</text>
+  <text x="828" y="1334" class="mono faint" font-size="12" text-anchor="end">p. 08</text>
+
+  <circle cx="120" cy="1460" r="5" class="ink"/>
+  <text x="156" y="1456" class="mono muted" font-size="12">20:30</text>
+  <text x="156" y="1484" class="serif ink" font-size="20">Night Reading</text>
+  <text x="156" y="1508" class="serif muted" font-size="13">纸色转暗，墨色不刺眼</text>
+  <text x="828" y="1484" class="mono faint" font-size="12" text-anchor="end">p. 09</text>
+
+  <circle cx="120" cy="1610" r="5" class="ink"/>
+  <text x="156" y="1606" class="mono muted" font-size="12">23:50</text>
+  <text x="156" y="1634" class="serif ink" font-size="20">Closing the Book</text>
+  <text x="156" y="1658" class="serif muted" font-size="13">页码停在此处</text>
+  <text x="828" y="1634" class="mono faint" font-size="12" text-anchor="end">p. 10</text>
+
+  <line x1="72" y1="1700" x2="828" y2="1700" class="rule"/>
+  <text x="72" y="1732" class="mono faint" font-size="11">FIGURE 1 — A TALL IMAGE FOR BOOK-READER PAGINATION</text>
+  <text x="828" y="1732" class="mono faint" font-size="11" text-anchor="end">900 × 1800</text>
+</svg>

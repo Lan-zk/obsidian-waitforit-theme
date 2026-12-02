@@ -9,6 +9,7 @@ All notable changes to **Waitforit** are documented in this file.
 - Re-inked Obsidian `1.14+` native six-color highlights (`==🔴text==` emoji syntax) with low-chroma Mineral Ink pigments in **both Reading View (`mark[data-highlight]`) and Live Preview (`.cm-highlight-*`)**, via `--wf-hl-*` pigment slots aliasing the Mineral palette plus a `--wf-hl-strength` wash percentage (`src/00-tokens/_mineral-and-radii.scss`, `src/30-prose/_selection-and-search.scss`); zero inline padding keeps CM6 formatting-widget fragments seamless inside one highlight.
 - Added bilingual Style Settings section "Six-Color Mineral Highlights": one strength slider (`10–45%`) and six light/dark `variable-themed-color` pigment pickers (`src/style-settings.css`).
 - Added `print-color-adjust: exact` so plain washes and six-color highlights keep their ink on A4 print / PDF export (`src/60-utilities/_print-and-mobile.scss`); `publish.css` inherits the same slots for Obsidian Publish (colored highlights natively rendered since Publish `2026-10-27`).
+- Split `--wf-font-latin-*` and `--wf-font-cjk-*` typography token hooks (`src/00-tokens/_typography.scss`, `src/60-utilities/_style-settings-hooks.scss`) and added Waitforit Companion `0.2.0` skin integration (`src/50-plugins/_waitforit-companion.scss`, `src/50-plugins/_community-ecosystem.scss`, `docs/06-companion-theme-contract.md`) covering Book Reader surfaces, left-edge ink rail TOC (`.wf-md-toc-card` / `.wf-md-toc-tick`), static `.wf-reader-meta-label`, and inline search.
 
 ### Changed
 

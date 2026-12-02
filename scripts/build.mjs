@@ -62,6 +62,18 @@ function buildHeader(manifest) {
   ].join("\n");
 }
 
+function stripInternalCssComments(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, (block) => {
+      if (block.startsWith("/*!") || /^\/\*\s*stylelint-/.test(block)) {
+        return block;
+      }
+      return "";
+    })
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export function buildOnce() {
   const t0 = performance.now();
   const manifest = validateManifest();
@@ -73,12 +85,15 @@ export function buildOnce() {
     encodeAssets();
   }
 
-  const compiled = sass.compile(SCSS_ENTRY, {
-    style: "expanded",
-    loadPaths: [path.join(ROOT, "src")],
-  }).css;
+  const compiled = stripInternalCssComments(
+    sass.compile(SCSS_ENTRY, {
+      charset: false,
+      style: "expanded",
+      loadPaths: [path.join(ROOT, "src")],
+    }).css
+  );
 
-  const parts = [header, compiled.trim()];
+  const parts = [header, compiled];
   if (fs.existsSync(STYLE_SETTINGS_PATH)) {
     const styleSettings = fs.readFileSync(STYLE_SETTINGS_PATH, "utf8").trim();
     if (styleSettings.length > 0) {
@@ -90,11 +105,14 @@ export function buildOnce() {
   fs.writeFileSync(OUT_THEME, themeCss, "utf8");
 
   if (fs.existsSync(PUBLISH_ENTRY)) {
-    const publishCompiled = sass.compile(PUBLISH_ENTRY, {
-      style: "expanded",
-      loadPaths: [path.join(ROOT, "src")],
-    }).css;
-    fs.writeFileSync(OUT_PUBLISH, `${header}\n\n${publishCompiled.trim()}\n`, "utf8");
+    const publishCompiled = stripInternalCssComments(
+      sass.compile(PUBLISH_ENTRY, {
+        charset: false,
+        style: "expanded",
+        loadPaths: [path.join(ROOT, "src")],
+      }).css
+    );
+    fs.writeFileSync(OUT_PUBLISH, `${header}\n\n${publishCompiled}\n`, "utf8");
   }
 
   const testVaultRoot = path.join(ROOT, "test-vault");

@@ -6,8 +6,8 @@
  *   - Nested renders (`.hover-popover`, `.markdown-embed`, `.canvas-node`): isolated inline
  */
 
-/* 1. Shared base typography for Margin Note callouts (narrow / editing default) */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"] {
+/* 1. Shared base typography for Margin Note callouts (narrow / book reader / editing default) */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] {
   margin-block: 0.55rem 0.95rem;
   padding: 0.15rem 0 0.15rem 0.9rem;
   border: 0;
@@ -21,20 +21,20 @@
   color: var(--text-muted);
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"] .callout-content > p:first-child {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:first-child {
   margin-top: 0;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"] .callout-content > p:last-child {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:last-child {
   margin-bottom: 0;
 }
 
 /* Hide default callout title on non-foldable [!margin]; turn foldable [!margin]+/- into `⊕ / ⊖` chip */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title {
   display: none;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"].is-collapsible > .callout-title {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
@@ -46,11 +46,11 @@
   cursor: pointer;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold) {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold) {
   display: none;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"].is-collapsible > .callout-title::before {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title::before {
   content: "\2296"; /* ⊖ when expanded */
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
@@ -58,7 +58,7 @@
   color: var(--text-normal);
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before {
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before {
   content: "\2295"; /* ⊕ when collapsed */
 }
 
@@ -87,10 +87,18 @@
   content: counter(wf-sidenote);
   font-family: var(--wf-font-prose);
   font-size: 0.74rem;
-  vertical-align: super;
+  vertical-align: baseline;
   line-height: 0;
   color: var(--text-muted);
   padding-inline-start: 0.08em;
+}
+
+.wf-auto-sidenote-toggle[data-sidenote-num] {
+  counter-increment: none;
+}
+
+.wf-auto-sidenote-toggle[data-sidenote-num]::after {
+  content: attr(data-sidenote-num);
 }
 
 .sidenote,
@@ -113,6 +121,14 @@
 
 /* 3. Wide Leaf (`>= 68.01rem`): float Marginalia into natural right Margin Track */
 @container wf-leaf (min-width: 68.01rem) {
+  .markdown-preview-view.is-readable-line-width,
+  .markdown-source-view.mod-cm6.is-readable-line-width {
+    --wf-effective-margin: min(
+      var(--wf-margin-width),
+      calc((100cqi - var(--wf-main-width, 41rem)) / 2 - var(--wf-margin-gap, 1.75rem) - 1rem)
+    );
+  }
+
   /* Reading View: dissolve .el-div wrapper so consecutive notes share float context */
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child RV wrapper */
   .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:has(> .callout[data-callout="margin"]) {
@@ -122,8 +138,8 @@
   .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] {
     float: right;
     clear: right;
-    width: var(--wf-margin-width);
-    margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
     margin-block: 0.15rem 0.9rem;
     padding: 0;
     border: 0;
@@ -158,8 +174,8 @@
     clear: right;
     position: relative;
     z-index: 4;
-    width: var(--wf-margin-width);
-    margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
     margin-block: 0.15rem 0.9rem;
     padding: 0;
     border: 0;
@@ -188,8 +204,8 @@
     display: block;
     float: right;
     clear: right;
-    width: var(--wf-margin-width);
-    margin-inline: 0 calc(-1 * (var(--wf-margin-width) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin, var(--wf-margin-width));
+    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
     margin-block: 0.1rem 0.85rem;
     padding: 0;
     border: 0;
@@ -201,6 +217,10 @@
     font-family: var(--wf-font-prose);
     font-size: 0.82em;
     color: var(--text-muted);
+  }
+
+  .markdown-preview-view.is-readable-line-width .sidenote.wf-auto-sidenote[data-sidenote-num]::before {
+    content: attr(data-sidenote-num) ".\00a0";
   }
 
   /* 4. Nested Render Isolation: embeds, hover popovers, and Canvas cards never float outside */

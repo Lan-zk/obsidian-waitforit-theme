@@ -14,7 +14,9 @@ node_modules/
 harness/output/
 dist/
 
-# Obsidian test-vault transient workspace state
+# Obsidian test-vault transient workspace state & synced local companion plugin runtime
 test-vault/.obsidian/workspace.json
 test-vault/.obsidian/workspace-mobile.json
 test-vault/.obsidian/cache
+test-vault/.obsidian/plugins/
+test-vault/.obsidian/community-plugins.json

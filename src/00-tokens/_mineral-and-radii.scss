@@ -20,18 +20,22 @@ body {
   --shadow-s: none;
   --shadow-l: none;
 
-  /*
-   * Obsidian 1.14+ native six-color highlights (`==🔴text==`): pigment slots alias
-   * the Mineral Ink palette, so `.theme-dark` re-inking and the E-Ink `--color-*`
-   * collapse carry through automatically. `--wf-hl-strength` is the wash percentage.
-   */
+  --wf-hl-strength: 24%;
+}
+
+/*
+ * Declare pigment aliases on `.theme-light` / `.theme-dark` as well as `body` so
+ * scoped light containers inside dark workspaces (e.g. Obsidian's `.print.theme-light`
+ * PDF exporter and palette probes) resolve local `--color-*` instead of inheriting
+ * `body`'s pre-computed dark pigment.
+ */
+:is(body, .theme-light, .theme-dark) {
   --wf-hl-red: var(--color-red);
   --wf-hl-orange: var(--color-orange);
   --wf-hl-yellow: var(--color-yellow);
   --wf-hl-green: var(--color-green);
   --wf-hl-blue: var(--color-blue);
   --wf-hl-purple: var(--color-purple);
-  --wf-hl-strength: 24%;
 }
 
 .theme-light {
@@ -78,8 +82,14 @@ body {
   --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
 }
 
-/* E-Ink zero-chroma monochrome override */
-body.e-ink {
+/* Optional Style Settings toggle: render plain ==highlights== in warm mineral yellow */
+body.wf-hl-plain-yellow:not(.e-ink) {
+  --text-highlight-bg: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
+}
+
+/* E-Ink zero-chroma monochrome override (beats Style Settings `body.theme-*` custom slots) */
+body.e-ink,
+body.e-ink:is(.theme-light, .theme-dark) {
   --color-red: var(--wf-ink);
   --color-orange: var(--wf-ink);
   --color-yellow: var(--wf-ink);
@@ -88,9 +98,15 @@ body.e-ink {
   --color-blue: var(--wf-ink);
   --color-purple: var(--wf-ink);
   --color-pink: var(--wf-ink);
-  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 12%, transparent);
-  /* E-Ink: six pigment slots already collapse to ink via --color-*; flatten the wash too */
-  --wf-hl-strength: 10%;
+  --wf-hl-red: var(--wf-ink);
+  --wf-hl-orange: var(--wf-ink);
+  --wf-hl-yellow: var(--wf-ink);
+  --wf-hl-green: var(--wf-ink);
+  --wf-hl-blue: var(--wf-ink);
+  --wf-hl-purple: var(--wf-ink);
+  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
+  --wf-hl-strength: 15%;
   --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
   --wf-search-match-line: var(--wf-ink);
+  --wf-menu-shadow: none;
 }

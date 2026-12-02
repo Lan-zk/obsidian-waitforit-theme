@@ -16,6 +16,7 @@ settings:
     description: Hide sidebars, ribbon, and status bar; reveal top tab bar only on hover.
     description.zh: 隐藏功能带、左右侧栏与状态栏，仅在鼠标移至顶部时显影标签栏。
     type: class-toggle
+    addCommand: true
     default: false
 
   - id: wf-chrome-solid
@@ -32,6 +33,7 @@ settings:
     description: Map all Mineral Ink semantic accents to pure monochrome ink.
     description.zh: 将所有矿物墨语义色收束为纯黑白素墨，适配墨水屏阅读。
     type: class-toggle
+    addCommand: true
     default: false
 
   - id: wf-no-grain
@@ -103,6 +105,18 @@ settings:
     min: 54
     max: 84
     step: 2
+    format: rem
+
+  - id: wf-cards-min-width
+    title: Cards Grid Minimum Width (rem)
+    title.zh: 卡片视图最小列宽（rem）
+    description: Minimum column width when `cssclasses: cards` renders a table as a card grid.
+    description.zh: 为笔记启用 `cssclasses: cards` 时，每张卡片列的最小宽度（默认 13rem）。
+    type: variable-number-slider
+    default: 13
+    min: 10
+    max: 22
+    step: 0.5
     format: rem
 
   - id: wf-sec-typography
@@ -214,24 +228,40 @@ settings:
     type: class-toggle
     default: false
 
+  - id: wf-caption-inline
+    title: Inline Image Captions (Disable Margin Captions)
+    title.zh: 图注随图居中内联（取消旁侧图注）
+    description: Keep italic captions inline beneath figures instead of floating into the right margin.
+    description.zh: 将图片紧邻的斜体图注保持在正文内随图排版，不再自动移入右侧边栏（亦可通过 cssclasses: wf-caption-inline 单篇开启）。
+    type: class-toggle
+    default: false
+
   - id: wf-sec-highlights
     title: Six-Color Mineral Highlights
     title.zh: 六色矿物墨高亮
     type: heading
     level: 1
-    collapsed: false
+    collapsed: true
 
   - id: wf-hl-strength
     title: Highlight Ink Strength (%)
     title.zh: 高亮墨色浓度（%）
     description: Wash strength of native six-color `==🔴highlights==` over paper; plain ==highlights== follow --text-highlight-bg instead.
-    description.zh: 原生六色高亮 ==🔴== 在纸面的矿物墨冲淡浓度（默认 24，越大越饱和）；无色普通高亮不受此项影响。
+    description.zh: 原生六色高亮 ==🔴== 在纸面的矿物墨冲淡浓度（默认 24，越大越饱和）；无色普通高亮默认保持铅笔淡墨。
     type: variable-number-slider
     default: 24
     min: 10
     max: 45
     step: 1
     format: "%"
+
+  - id: wf-hl-plain-yellow
+    title: Warm Mineral Yellow for Plain Highlights
+    title.zh: 普通无色高亮改用暖黄矿物墨
+    description: Color plain `==highlights==` with the Yellow Pigment Slot instead of the two-pass faint pencil-ink wash.
+    description.zh: 将未带 emoji 的普通 ==高亮== 渲染为暖黄矿物墨，替代默认的两遍阅读铅笔淡灰底。
+    type: class-toggle
+    default: false
 
   - id: wf-hl-red
     title: Red Pigment Slot (🔴)
@@ -241,8 +271,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#8d4f47"
-    default-dark: "#b07d72"
+    default-light: "#8f5851"
+    default-dark: "#c78e86"
 
   - id: wf-hl-orange
     title: Orange Pigment Slot (🟠)
@@ -252,8 +282,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#96704a"
-    default-dark: "#b89a76"
+    default-light: "#9a7050"
+    default-dark: "#c99e7d"
 
   - id: wf-hl-yellow
     title: Yellow Pigment Slot (🟡)
@@ -263,8 +293,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#a08d52"
-    default-dark: "#c3b284"
+    default-light: "#9f895c"
+    default-dark: "#cbb588"
 
   - id: wf-hl-green
     title: Green Pigment Slot (🟢)
@@ -274,8 +304,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#557a61"
-    default-dark: "#83a88f"
+    default-light: "#517a5f"
+    default-dark: "#88b095"
 
   - id: wf-hl-blue
     title: Blue Pigment Slot (🔵)
@@ -285,8 +315,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#536a92"
-    default-dark: "#8ba0c4"
+    default-light: "#476782"
+    default-dark: "#82a3bf"
 
   - id: wf-hl-purple
     title: Purple Pigment Slot (🟣)
@@ -296,7 +326,7 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#6f5a86"
-    default-dark: "#a493bb"
+    default-light: "#6e6286"
+    default-dark: "#a69abf"
 
 */

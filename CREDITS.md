@@ -26,3 +26,4 @@ To comply with Obsidian's 100% offline theme policy (`data:` URIs only, zero ext
 
 - **[Tufte CSS](https://github.com/edwardtufte/tufte-css)** by Dave Liepmann & Edward Tufte (MIT License) — inspiration for left-anchored prose proportion, unboxed epigraphs, Booktabs tables, and permanent right-hand marginalia track.
 - **[waitforit-theme](https://github.com/Lan-zk)** (MIT License) — surface tokens (`Sheet`, radial `Veil`, `120px` static grain, zero-elevation geometry, and shepherd's-crook cursor language).
+- **[MD Reader (`obsidian-md-reader`)](https://github.com/mrrepac/obsidian-md-reader)** by mrrepac & **[Pagewise (`obsidian-pagewise`)](https://github.com/ttangents/obsidian-pagewise)** by ttangents (MIT License) — architectural reference for the companion plugin's CSS multicolumn pagination, heading-packed render blocks, and debounced ResizeObserver relayout discipline (see `docs/05-pagination-engine-reference.md`).

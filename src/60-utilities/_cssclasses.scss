@@ -4,8 +4,8 @@
  * Excluded inside nested embeds, popovers, and Canvas cards.
  */
 @container wf-leaf (min-width: 50rem) {
-  /* Reading View wide tables */
-  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .el-table {
+  /* Reading View wide tables & cards grids (Q15) */
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table {
     clear: both;
     position: relative;
     width: var(--wf-fullwidth);
@@ -14,16 +14,16 @@
     overflow-x: auto;
   }
 
-  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .el-table > table {
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table > table {
     width: 100%;
   }
 
   /*
-   * Live Preview wide tables: expand `.cm-table-widget` itself (`box-sizing: content-box`
+   * Live Preview wide tables & cards grids: expand `.cm-table-widget` itself (`box-sizing: content-box`
    * preserves Obsidian's `--table-drag-handle-size` padding vs negative margin) so
    * `.cm-content > [contenteditable=false] { contain: paint !important }` never clips it.
    */
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget {
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget {
     clear: both;
     box-sizing: content-box;
     position: relative;
@@ -32,13 +32,13 @@
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget > .table-wrapper {
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper {
     width: 100%;
     max-width: none;
     overflow-x: auto;
   }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide) .cm-embed-block.cm-table-widget > .table-wrapper table {
+  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper table {
     width: 100%;
   }
 
@@ -64,4 +64,77 @@
     width: 100%;
     inset-inline-start: 0;
   }
+}
+
+/* ECO-01: `cssclasses: [cards]` unboxed top-hairline editorial card grid (Reading View, Publish & unfocused LP) */
+$wf-cards-table: ":is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table)";
+
+#{$wf-cards-table} {
+  display: block;
+  width: 100%;
+  margin-block: 1.35rem;
+  border: 0;
+}
+
+#{$wf-cards-table} > thead {
+  display: none;
+}
+
+#{$wf-cards-table} > tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--wf-cards-min-width, 13rem), 100%), 1fr));
+  gap: 0.9rem 1.35rem;
+  width: 100%;
+}
+
+#{$wf-cards-table} > tbody > tr {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.22rem;
+  min-width: 0;
+  padding: 0.7rem 0.15rem 0.85rem;
+  border: 0;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  break-inside: avoid;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #{$wf-cards-table} > tbody > tr:hover {
+    border-top-color: var(--text-muted);
+  }
+}
+
+#{$wf-cards-table} > tbody > tr > td {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 0;
+  border: 0;
+  text-align: start;
+  font-family: var(--wf-font-ui);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+#{$wf-cards-table} > tbody > tr > td:empty {
+  display: none;
+}
+
+#{$wf-cards-table} > tbody > tr > td:first-child {
+  font-family: var(--wf-font-prose);
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--text-normal);
+  margin-bottom: 0.16rem;
+}
+
+#{$wf-cards-table} > tbody > tr > td :is(img, .image-embed) {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }

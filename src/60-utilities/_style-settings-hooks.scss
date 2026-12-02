@@ -4,11 +4,11 @@
  * (`wf-marginalia-songti`, `wf-prose-kaiti`, `wf-no-grain`, `wf-no-veil`).
  */
 body.wf-prose-kaiti {
-  --wf-font-prose: "ET Book", var(--wf-font-kaiti-cjk), Georgia, serif;
+  --wf-font-prose: var(--wf-font-latin-prose), var(--wf-font-kaiti-cjk), Georgia, serif;
 }
 
 body.wf-marginalia-songti {
-  --wf-font-marginalia: "ET Book", var(--wf-font-prose-cjk), Georgia, serif;
+  --wf-font-marginalia: var(--wf-font-latin-marginalia), var(--wf-font-prose-cjk), Georgia, serif;
 }
 
 body.wf-no-grain::after {
@@ -16,6 +16,6 @@ body.wf-no-grain::after {
 }
 
 body.wf-no-veil::before,
-body.wf-no-veil .workspace-leaf-content[data-type="markdown"]::before {
+body.wf-no-veil .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before {
   display: none;
 }

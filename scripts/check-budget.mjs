@@ -6,10 +6,41 @@ import stylelint from "stylelint";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const BUDGETS = {
-  maxThemeBytes: 250 * 1024, // 250 KB hard cap (including Base64 Latin font subsets)
+  maxThemeBytes: 240 * 1024, // 240 KB safe waterline (<= 250 KB store hard cap)
   maxHasCount: 8,            // <= 8 :has() selectors across entire theme
   maxStyleSettings: 35,      // <= 35 Style Settings controls
 };
+
+export const REQUIRED_THEME_CONTRACT = [
+  "--wf-paper",
+  "--wf-ink",
+  "--wf-veil-rgb",
+  "--wf-ease",
+  "--wf-hl-red",
+  "--wf-hl-strength",
+  "--wf-search-match-bg",
+  "--wf-search-match-line",
+  "--wf-menu-shadow",
+  "--wf-font-prose",
+  "--wf-font-marginalia",
+  ".wf-margin-check",
+  ".wf-margin-toggle",
+  ".sidenote-number",
+  ".sidenote",
+  ".wf-reader-content",
+  ".wf-reader-toc",
+  ".wf-reader-fn-pop",
+  ".wf-reader-search",
+  "mark.wf-reader-hit",
+  ".wf-lp-fn-aside",
+  "waitforit-book-reader",
+  "body.e-ink",
+];
+
+export function checkThemeContract(css) {
+  const missing = REQUIRED_THEME_CONTRACT.filter((token) => !css.includes(token));
+  return missing.map((token) => `[contract] theme.css missing shared token/selector "${token}"`);
+}
 
 const DEPRECATED_OBS_VARS_RE =
   /--(?:background-primary-alt-rgb|background-primary-rgb|background-secondary-alt-rgb|background-secondary-rgb|text-normal-rgb|interactive-accent-rgb|accent-[hsl])\b/g;
@@ -153,12 +184,14 @@ if (isMain) {
     : "";
 
   const res = checkCssBudget(css, { styleSettingsRaw });
-  if (res.errors.length > 0) {
-    for (const err of res.errors) console.error(err);
+  const contractErrors = checkThemeContract(css);
+  const allErrors = [...res.errors, ...contractErrors];
+  if (allErrors.length > 0) {
+    for (const err of allErrors) console.error(err);
     process.exit(1);
   }
 
   console.log(
-    `[budget] OK — ${(res.bytes / 1024).toFixed(2)} KB / ${BUDGETS.maxThemeBytes / 1024} KB, :has() = ${res.hasCount}/${BUDGETS.maxHasCount}`
+    `[budget] OK — ${(res.bytes / 1024).toFixed(2)} KB / ${BUDGETS.maxThemeBytes / 1024} KB safe waterline, :has() = ${res.hasCount}/${BUDGETS.maxHasCount}, contract = ${REQUIRED_THEME_CONTRACT.length}/${REQUIRED_THEME_CONTRACT.length}`
   );
 }
