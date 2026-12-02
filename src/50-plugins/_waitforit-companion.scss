@@ -73,11 +73,39 @@ body.wf-no-autospace .wf-reader-content {
 .wf-reader-toc,
 .wf-reader-fn-pop,
 .wf-reader-search,
-.wf-md-toc-card {
+.wf-md-toc-card,
+.wf-anno-topbar,
+.wf-anno-collapse-tab,
+.wf-anno-float,
+.wf-anno-note-pop {
   background-color: var(--modal-background);
   border: 1px solid var(--wf-hairline);
   border-radius: 0;
   box-shadow: var(--wf-menu-shadow);
+}
+
+.workspace-leaf-content[data-type="waitforit-book-reader"].wf-reader-is-single {
+  --wf-veil-size-x: 60%;
+}
+
+.wf-anno-topbar,
+.wf-anno-collapse-tab,
+.wf-anno-float,
+.wf-anno-note-pop {
+  font-family: var(--wf-font-ui);
+  color: var(--wf-ink);
+}
+
+.wf-anno-note-quote {
+  font-family: var(--wf-font-italic);
+  border-inline-start-color: var(--wf-hairline);
+  color: var(--wf-muted-ink);
+}
+
+.wf-anno-note-input {
+  font-family: var(--wf-font-marginalia);
+  border-color: var(--wf-hairline);
+  color: var(--wf-ink);
 }
 
 .wf-reader-toc-title,
@@ -132,7 +160,7 @@ body.e-ink .wf-reader-stage.wf-two::after {
   background-color: color-mix(in oklch, var(--wf-ink) 36%, transparent);
 }
 
-body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card) {
+body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card, .wf-anno-topbar, .wf-anno-collapse-tab, .wf-anno-float, .wf-anno-note-pop) {
   box-shadow: none;
   border-color: var(--wf-ink);
 }

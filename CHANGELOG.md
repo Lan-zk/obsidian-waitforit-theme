@@ -2,6 +2,16 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.2] — 2026-12-02「阅读标注样式与单页背景收敛」
+
+### Added
+
+- Added Waitforit skin styles for Companion annotation bars, floating bar, swatches, inline note popover, and editorial `<u>` underline across Reading View and Book Reader (`src/30-prose/_selection-and-search.scss`, `src/50-plugins/_waitforit-companion.scss`).
+
+### Fixed
+
+- Narrowed single-page Book Reader `--wf-veil-size-x` to `60%` for smoother continuous paper lighting across Windows and macOS (`src/50-plugins/_waitforit-companion.scss`).
+
 ## [1.1.1] — 2026-12-02「跨端细节修复」
 
 ### Fixed

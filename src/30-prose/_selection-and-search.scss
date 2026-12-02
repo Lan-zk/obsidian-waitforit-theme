@@ -54,6 +54,15 @@ mark,
   color: var(--text-faint);
 }
 
+/* Editorial ink underline for <u> annotations across Reading View and Book Reader */
+.markdown-rendered u,
+.wf-reader-content u {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.25px;
+  text-decoration-color: color-mix(in oklch, var(--wf-ink) 62%, transparent);
+  text-underline-offset: 0.22em;
+}
+
 /* E-Ink: add a fine dotted baseline on keyed six-color highlights so they stay distinct from plain wash */
 body.e-ink :is(mark[data-highlight], .markdown-rendered mark[data-highlight]),
 body.e-ink .cm-s-obsidian :is(

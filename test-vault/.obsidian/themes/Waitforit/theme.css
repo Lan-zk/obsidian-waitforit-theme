@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.1.1
+ * Waitforit v1.1.2
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -1196,6 +1196,14 @@ mark[data-highlight=purple],
   color: var(--text-faint);
 }
 
+.markdown-rendered u,
+.wf-reader-content u {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.25px;
+  text-decoration-color: color-mix(in oklch, var(--wf-ink) 62%, transparent);
+  text-underline-offset: 0.22em;
+}
+
 body.e-ink :is(mark[data-highlight], .markdown-rendered mark[data-highlight]),
 body.e-ink .cm-s-obsidian :is(span.cm-highlight-red,
 span.cm-highlight-orange,
@@ -1871,11 +1879,39 @@ img[alt*=wide],
 .wf-reader-toc,
 .wf-reader-fn-pop,
 .wf-reader-search,
-.wf-md-toc-card {
+.wf-md-toc-card,
+.wf-anno-topbar,
+.wf-anno-collapse-tab,
+.wf-anno-float,
+.wf-anno-note-pop {
   background-color: var(--modal-background);
   border: 1px solid var(--wf-hairline);
   border-radius: 0;
   box-shadow: var(--wf-menu-shadow);
+}
+
+.workspace-leaf-content[data-type=waitforit-book-reader].wf-reader-is-single {
+  --wf-veil-size-x: 60%;
+}
+
+.wf-anno-topbar,
+.wf-anno-collapse-tab,
+.wf-anno-float,
+.wf-anno-note-pop {
+  font-family: var(--wf-font-ui);
+  color: var(--wf-ink);
+}
+
+.wf-anno-note-quote {
+  font-family: var(--wf-font-italic);
+  border-inline-start-color: var(--wf-hairline);
+  color: var(--wf-muted-ink);
+}
+
+.wf-anno-note-input {
+  font-family: var(--wf-font-marginalia);
+  border-color: var(--wf-hairline);
+  color: var(--wf-ink);
 }
 
 .wf-reader-toc-title,
@@ -1930,7 +1966,7 @@ body.e-ink .wf-reader-stage.wf-two::after {
   background-color: color-mix(in oklch, var(--wf-ink) 36%, transparent);
 }
 
-body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card) {
+body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card, .wf-anno-topbar, .wf-anno-collapse-tab, .wf-anno-float, .wf-anno-note-pop) {
   box-shadow: none;
   border-color: var(--wf-ink);
 }

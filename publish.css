@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.1.1
+ * Waitforit v1.1.2
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -906,6 +906,14 @@ mark[data-highlight=purple],
 
 .cm-s-obsidian span.cm-formatting-highlight {
   color: var(--text-faint);
+}
+
+.markdown-rendered u,
+.wf-reader-content u {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.25px;
+  text-decoration-color: color-mix(in oklch, var(--wf-ink) 62%, transparent);
+  text-underline-offset: 0.22em;
 }
 
 body.e-ink :is(mark[data-highlight], .markdown-rendered mark[data-highlight]),
