@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.1.0
+ * Waitforit v1.1.1
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -91,9 +91,9 @@ body {
 }
 
 body {
-  --wf-font-prose-cjk: "Chill Jinshu Song", "Noto Serif SC", "LXGW Neo ZhiSong", "Songti SC", "Source Han Serif SC", "STSong";
+  --wf-font-prose-cjk: "Chill Jinshu Song", "Noto Serif SC", "LXGW Neo ZhiSong", "Songti SC", "Source Han Serif SC", "STSong", "SimSun";
   --wf-font-kaiti-cjk: "LXGW WenKai Screen", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi";
-  --wf-font-sans-cjk: "Sarasa UI SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI";
+  --wf-font-sans-cjk: "Sarasa UI SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans CJK SC";
   --wf-font-latin-prose: "ET Book";
   --wf-font-cjk-prose: var(--wf-font-prose-cjk);
   --wf-font-latin-marginalia: var(--wf-font-latin-prose);
@@ -102,7 +102,7 @@ body {
   --wf-font-italic: var(--wf-font-latin-marginalia), var(--wf-font-cjk-marginalia), Georgia, serif;
   --wf-font-marginalia: var(--wf-font-latin-marginalia), var(--wf-font-cjk-marginalia), Georgia, serif;
   --wf-font-ui: "Gill Sans", "Gill Sans Nova", "Optima", "Segoe UI", system-ui, var(--wf-font-sans-cjk), sans-serif;
-  --wf-font-mono: "Commit Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --wf-font-mono: "Commit Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", ui-monospace, "SFMono-Regular", Menlo, "Cascadia Mono", Consolas, monospace;
   --font-text-theme: var(--wf-font-prose);
   --font-interface-theme: var(--wf-font-ui);
   --font-monospace-theme: var(--wf-font-mono);
@@ -239,7 +239,8 @@ body {
   --input-radius: 0px;
   --button-radius: 0px;
   --modal-radius: 0px;
-  --toggle-radius: 0px;
+  
+  --toggle-radius: 18px;
   --tab-radius: 0px;
   --tab-radius-active: 0px;
   --checkbox-radius: 0px;

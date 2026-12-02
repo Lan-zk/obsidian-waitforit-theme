@@ -120,6 +120,8 @@ function collectTokensAndSurfaces() {
     popoverRadius: getComputedStyle(popoverEl).borderTopLeftRadius,
     calloutRadius: getComputedStyle(calloutEl).borderTopLeftRadius,
     menuRadius: getComputedStyle(menuEl).borderTopLeftRadius,
+    toggleRadius: bodyCs.getPropertyValue("--toggle-radius").trim(),
+    checkboxRadius: bodyCs.getPropertyValue("--checkbox-radius").trim(),
     mineralVars,
     selectionToken: bodyCs.getPropertyValue("--text-selection").trim(),
     markBg,
@@ -181,6 +183,8 @@ await withChrome(async ({ openPage }) => {
     assert.equal(data.popoverRadius, "0px");
     assert.equal(data.calloutRadius, "0px");
     assert.equal(data.menuRadius, "4px");
+    assert.equal(data.toggleRadius, "18px");
+    assert.equal(data.checkboxRadius, "0px");
 
     for (const [name, raw] of Object.entries(data.mineralVars)) {
       const m = raw.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+(?:deg)?)\s*\)$/);

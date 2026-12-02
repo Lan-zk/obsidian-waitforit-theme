@@ -1,6 +1,6 @@
 /*
  * 00-tokens/_mineral-and-radii.scss
- * Zero-radius geometry (except 4px floating menus) and low-chroma OKLCH Mineral Ink (c <= 0.08).
+ * Zero-radius geometry (except 4px floating menus and 18px pill switches) and low-chroma OKLCH Mineral Ink (c <= 0.08).
  */
 body {
   --radius-s: 0px;
@@ -12,7 +12,8 @@ body {
   --input-radius: 0px;
   --button-radius: 0px;
   --modal-radius: 0px;
-  --toggle-radius: 0px;
+  /* Keep toggle switches capsule-shaped to match Obsidian's circular knob on all OSes. */
+  --toggle-radius: 18px;
   --tab-radius: 0px;
   --tab-radius-active: 0px;
   --checkbox-radius: 0px;

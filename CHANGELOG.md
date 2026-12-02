@@ -2,6 +2,13 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.1] — 2026-12-02「跨端细节修复」
+
+### Fixed
+
+- Restored capsule `--toggle-radius: 18px` in `src/00-tokens/_mineral-and-radii.scss` so settings switch tracks match the circular thumb cleanly on Windows and Linux while preserving `--checkbox-radius: 0px` for task checkboxes.
+- Added Windows `"SimSun"`, Linux `"Noto Sans CJK SC"`, and `"Cascadia Mono" / Consolas` fallback stacks in `src/00-tokens/_typography.scss`.
+
 ## [1.1.0] — 2026-12-01「六色矿物墨」
 
 ### Added
