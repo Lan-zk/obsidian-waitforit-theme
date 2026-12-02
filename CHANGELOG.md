@@ -2,6 +2,15 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.4] — 2026-12-02「移动端体验与布局修复」
+
+### Fixed
+
+- Preserved Obsidian mobile's native `position: absolute` floating `.view-header` while keeping desktop `.view-header` `position: relative`, eliminating the duplicate 111px top blank gap on mobile (`src/60-utilities/_print-and-mobile.scss`).
+- Excluded `[data-type="waitforit-book-reader"]` from mobile `.view-content` bottom padding so Book Reader manages its own safe-area and navbar clearance cleanly.
+- Exempted `.copy-code-button`, `.wf-reader-search .clickable-icon`, `.wf-reader-fn-pop .clickable-icon`, `.wf-anno-note-pop .clickable-icon`, and `.wf-md-toc-card .clickable-icon` from `44×44px` `.clickable-icon` inflation on mobile.
+- Added `body.is-phone` responsive heading scale (`1.65rem` inline title, `1.52rem` H1), compact table cell padding, widened `--wf-veil-size-x: 96%` paper protection over Meadow, larger mobile task checkboxes (`1.05rem`), enlarged `.wf-margin-toggle` touch hit-targets, and a non-trapping dimmed Focus Mode header/navbar on mobile.
+
 ## [1.1.3] — 2026-12-02「目录浮层与进度刻度适配」
 
 ### Added

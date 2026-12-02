@@ -929,9 +929,66 @@ await withChrome(async ({ openPage }) => {
     document.body.appendChild(statusIconWrap);
     const mobileStatusMinW = getComputedStyle(statusIconWrap.querySelector(".clickable-icon")).minWidth;
     statusIconWrap.remove();
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "copy-code-button clickable-icon";
+    document.body.appendChild(copyBtn);
+    const mobileCopyBtnMinW = getComputedStyle(copyBtn).minWidth;
+    copyBtn.remove();
+
+    const searchWrap = document.createElement("div");
+    searchWrap.className = "wf-reader-search";
+    searchWrap.innerHTML = '<button class="clickable-icon">S</button>';
+    document.body.appendChild(searchWrap);
+    const mobileSearchIconMinW = getComputedStyle(searchWrap.querySelector(".clickable-icon")).minWidth;
+    searchWrap.remove();
+
+    const mdLeaf = document.createElement("div");
+    mdLeaf.className = "workspace-leaf-content";
+    mdLeaf.setAttribute("data-type", "markdown");
+    mdLeaf.innerHTML = '<div class="view-content"></div>';
+    document.body.appendChild(mdLeaf);
+    const mdViewPadBottom = getComputedStyle(mdLeaf.querySelector(".view-content")).paddingBottom;
+    mdLeaf.remove();
+
+    const bookLeaf = document.createElement("div");
+    bookLeaf.className = "workspace-leaf-content";
+    bookLeaf.setAttribute("data-type", "waitforit-book-reader");
+    bookLeaf.innerHTML = '<div class="view-content"></div>';
+    document.body.appendChild(bookLeaf);
+    const bookViewPadBottom = getComputedStyle(bookLeaf.querySelector(".view-content")).paddingBottom;
+    bookLeaf.remove();
+
+    const desktopVeilSizeX = getComputedStyle(document.querySelector('.workspace-leaf-content[data-type="markdown"]') || document.body).getPropertyValue("--wf-veil-size-x").trim();
+    const desktopTitleSize = getComputedStyle(document.body).getPropertyValue("--inline-title-size").trim();
+
+    document.body.classList.add("is-phone");
+    const phoneLeaf = document.createElement("div");
+    phoneLeaf.className = "workspace-leaf-content";
+    phoneLeaf.setAttribute("data-type", "markdown");
+    document.body.appendChild(phoneLeaf);
+    const phoneVeilSizeX = getComputedStyle(phoneLeaf).getPropertyValue("--wf-veil-size-x").trim();
+    const phoneTitleSize = getComputedStyle(document.body).getPropertyValue("--inline-title-size").trim();
+    phoneLeaf.remove();
+    document.body.classList.remove("is-phone");
     document.body.classList.remove("is-mobile");
 
-    return { einkMenuShadow, exLightVar, exDarkVar, omniShadow, hitPadLeft, mobileStatusMinW };
+    return {
+      einkMenuShadow,
+      exLightVar,
+      exDarkVar,
+      omniShadow,
+      hitPadLeft,
+      mobileStatusMinW,
+      mobileCopyBtnMinW,
+      mobileSearchIconMinW,
+      mdViewPadBottom,
+      bookViewPadBottom,
+      desktopVeilSizeX,
+      desktopTitleSize,
+      phoneVeilSizeX,
+      phoneTitleSize,
+    };
   });
   await auditSpecPage.close();
 
@@ -941,6 +998,14 @@ await withChrome(async ({ openPage }) => {
   assert.equal(auditSpec.omniShadow, "none", "Omnisearch modal must enforce shadow-free surface");
   assert.equal(auditSpec.hitPadLeft, "0px", "mark.wf-reader-hit must avoid horizontal padding shift");
   assert.equal(auditSpec.mobileStatusMinW, "0px", "Mobile touch min-size must exempt reader status icons");
+  assert.equal(auditSpec.mobileCopyBtnMinW, "0px", "Mobile touch min-size must exempt code copy button");
+  assert.equal(auditSpec.mobileSearchIconMinW, "0px", "Mobile touch min-size must exempt reader search icons");
+  assert.equal(auditSpec.mdViewPadBottom, "40px", "Mobile view-content bottom padding must apply to markdown leaves");
+  assert.notEqual(auditSpec.bookViewPadBottom, "40px", "Mobile view-content bottom padding must exclude Book Reader");
+  assert.equal(auditSpec.desktopVeilSizeX, "74%", "Desktop markdown veil size-x must remain 74%");
+  assert.equal(auditSpec.desktopTitleSize, "2.1rem", "Desktop inline-title-size must remain 2.1rem");
+  assert.equal(auditSpec.phoneVeilSizeX, "96%", "Phone markdown veil size-x must widen to 96%");
+  assert.equal(auditSpec.phoneTitleSize, "1.65rem", "Phone inline-title-size must tighten to 1.65rem");
 
   console.log(`[test:1.0.0] Style Settings (${settingIds.length}/35 items) default equivalence & 4 presets OK`);
   console.log("[test] PASS — all offline specimen assertions succeeded");
