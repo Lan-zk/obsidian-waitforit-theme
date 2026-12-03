@@ -1,8 +1,18 @@
 /*
  * 20-workspace/_modals-menus.scss
- * Solid opaque protection for modals, prompts, and hover popovers.
+ * Solid opaque protection for modals, prompts, and hover popovers, plus
+ * Waitforit paper-and-ink styling for tooltips, notices, menus, suggestions,
+ * keycaps, and other transient workspace overlays.
  * Context/floating menus are the sole surface permitted 4px radius and subtle backdrop scrim.
  */
+.theme-light .modal-bg {
+  background-color: color-mix(in oklch, var(--wf-ink) 18%, transparent);
+}
+
+.theme-dark .modal-bg {
+  background-color: color-mix(in oklch, #000000 52%, transparent);
+}
+
 .modal,
 .prompt,
 .popover,
@@ -10,7 +20,82 @@
 .suggestion-container {
   background-color: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  box-shadow: var(--wf-menu-shadow);
+}
+
+.modal-title {
+  font-family: var(--wf-font-prose);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.modal-close-button {
+  color: var(--text-muted);
+  border-radius: 0;
+}
+
+.modal-close-button:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
+
+.prompt input.prompt-input {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
   box-shadow: none;
+  font-family: var(--wf-font-ui);
+}
+
+.prompt-instructions {
+  border-top: 1px solid var(--background-modifier-border);
+  color: var(--text-faint);
+  font-family: var(--wf-font-ui);
+  font-size: 0.74rem;
+}
+
+.prompt-instruction-command {
+  font-family: var(--wf-font-mono);
+  color: var(--text-muted);
+}
+
+.suggestion-item {
+  border-radius: 0;
+  font-family: var(--wf-font-ui);
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.suggestion-note,
+.suggestion-aux {
+  color: var(--text-muted);
+}
+
+.suggestion-hotkey,
+.setting-hotkey,
+.modal kbd {
+  font-family: var(--wf-font-mono);
+  font-size: 0.72rem;
+  background-color: var(--background-primary-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.vertical-tab-nav-item {
+  border-radius: 0;
+  font-family: var(--wf-font-ui);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
 }
 
 .menu {
@@ -19,4 +104,125 @@
   border-radius: var(--menu-radius, 4px);
   box-shadow: var(--wf-menu-shadow);
   backdrop-filter: blur(12px);
+  padding: 4px;
+}
+
+.menu-item {
+  font-family: var(--wf-font-ui);
+  font-size: 0.82rem;
+  border-radius: 2px;
+}
+
+.menu-item.selected:not(.is-disabled, .is-label) {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.menu-item-icon {
+  color: var(--text-muted);
+}
+
+.menu-separator {
+  border-bottom-color: var(--background-modifier-border);
+}
+
+/* Tooltips: hairline paper label without raw triangle pointer */
+.tooltip {
+  background-color: var(--wf-menu-scrim);
+  color: var(--wf-ink);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: var(--wf-menu-shadow);
+  backdrop-filter: blur(10px);
+  font-family: var(--wf-font-ui);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+  padding: 0.28rem 0.56rem;
+}
+
+.tooltip .tooltip-arrow {
+  display: none;
+}
+
+.tooltip .tooltip-hotkey {
+  font-family: var(--wf-font-mono);
+  color: var(--text-muted);
+  margin-inline-start: 0.45em;
+}
+
+/* Notices / toasts */
+.notice {
+  background-color: var(--wf-menu-scrim);
+  color: var(--wf-ink);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: var(--wf-menu-shadow);
+  backdrop-filter: blur(12px);
+  font-family: var(--wf-font-ui);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  padding: 0.55rem 0.85rem;
+}
+
+.notice.mod-warning {
+  border-inline-start: 2px solid var(--text-warning);
+}
+
+.notice.mod-error {
+  border-inline-start: 2px solid var(--text-error);
+}
+
+/* In-document search bar, drag ghost, file badges, dropdowns & active icon state */
+.document-search-container {
+  background-color: var(--background-primary);
+  border-bottom: 1px solid var(--wf-hairline);
+}
+
+.drag-ghost {
+  background-color: var(--wf-menu-scrim);
+  color: var(--wf-ink);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: var(--wf-menu-shadow);
+  font-family: var(--wf-font-ui);
+}
+
+.nav-file-tag {
+  font-family: var(--wf-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  background-color: transparent;
+  color: var(--text-faint);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+}
+
+.flair {
+  font-family: var(--wf-font-mono);
+  background-color: var(--background-primary-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+}
+
+select.dropdown {
+  background-color: var(--background-primary);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--wf-font-ui);
+}
+
+.clickable-icon.is-active {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
+
+body.e-ink :is(.tooltip, .notice, .menu, .modal, .prompt, .popover, .hover-popover, .suggestion-container, .drag-ghost) {
+  background-color: var(--wf-paper);
+  border-color: var(--wf-ink);
+  box-shadow: none;
+  backdrop-filter: none;
 }

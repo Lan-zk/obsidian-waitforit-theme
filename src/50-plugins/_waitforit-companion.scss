@@ -76,7 +76,6 @@ body.wf-no-autospace .wf-reader-content {
 .wf-md-toc-card,
 .wf-md-toc-preview,
 .wf-anno-topbar,
-.wf-anno-collapse-tab,
 .wf-anno-float,
 .wf-anno-note-pop {
   background-color: var(--modal-background);
@@ -90,7 +89,6 @@ body.wf-no-autospace .wf-reader-content {
 }
 
 .wf-anno-topbar,
-.wf-anno-collapse-tab,
 .wf-anno-float,
 .wf-anno-note-pop {
   font-family: var(--wf-font-ui);
@@ -168,7 +166,7 @@ body.e-ink .wf-reader-stage.wf-two::after {
   background-color: color-mix(in oklch, var(--wf-ink) 36%, transparent);
 }
 
-body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card, .wf-md-toc-preview, .wf-anno-topbar, .wf-anno-collapse-tab, .wf-anno-float, .wf-anno-note-pop) {
+body.e-ink :is(.wf-reader-toc, .wf-reader-fn-pop, .wf-reader-search, .wf-md-toc-card, .wf-md-toc-preview, .wf-anno-topbar, .wf-anno-float, .wf-anno-note-pop) {
   box-shadow: none;
   border-color: var(--wf-ink);
 }

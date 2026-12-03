@@ -2,6 +2,17 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.1.6] — 2026-12-03「Tooltip 与瞬态组件样式优化及 Canvas 留白修复」
+
+### Added
+
+- Styled `.tooltip` (paper-and-ink scrim, hairline border, hidden raw triangle pointer, monospace hotkey), `.notice`, `.menu-item`/`.menu-separator`, `.modal-bg`/`.modal-title`/`.prompt`/`.suggestion-item`/`.suggestion-hotkey`/`kbd`, `.document-search-container`, `.drag-ghost`, `.nav-file-tag`, `.flair`, `select.dropdown`, and `.clickable-icon.is-active`, with full `body.e-ink` protection (`src/20-workspace/_modals-menus.scss`).
+
+### Fixed
+
+- Added top and bottom vertical padding (`padding-block`) to `.canvas-node-content.markdown-embed` and its inner preview/editor scrollers so Canvas text and embedded note cards preserve breathing room (`src/50-plugins/_core-views-and-pdf.scss`).
+- Removed deprecated `.wf-anno-collapse-tab` skin rules (`src/50-plugins/_waitforit-companion.scss`).
+
 ## [1.1.5] — 2026-12-02「移动端顶栏层级与底部渐隐修复」
 
 ### Fixed

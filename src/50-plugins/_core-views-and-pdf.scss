@@ -32,6 +32,15 @@ body {
   box-shadow: none;
 }
 
+.canvas-node-content.markdown-embed {
+  box-sizing: border-box;
+  padding-block: 0.85rem;
+}
+
+.canvas-node-content.markdown-embed :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller) {
+  padding-block: 0.15rem;
+}
+
 .canvas-controls-group,
 .canvas-card-menu {
   border: 1px solid var(--background-modifier-border);
