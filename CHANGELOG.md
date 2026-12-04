@@ -2,6 +2,20 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.2.0] — 2026-12-04「公式与证明、官方 Snippets、Publish 阅读增强」
+
+### Added
+
+- Styled `[!math]`, `[!theorem]`, `[!lemma]`, and `[!proof]` callouts: unboxed Mineral Ink chrome, italic statement bodies for theorem/lemma, and a QED tombstone for proofs (`src/40-blocks/_epigraph-and-callouts.scss`).
+- Four opt-in official snippets compiled from `src/snippets/` into `snippets/`: `wf-multi-column`, `wf-semantic-checkboxes`, `wf-paper-tints`, and the new `wf-publish-enhance` (Publish footnote hover cards, quiet internal-link lift, print-safe callout/table rhythm).
+- Documented the Theme ↔ Companion configuration priority contract: Style Settings own the base prose/marginalia voices and E-Ink/focus state; Companion presets only override a voice when the user actively picks a non-`default` option.
+- Added a bilingual `test-vault/README.md` describing the reusable Showcase Vault layout (`00-specimen`, `10-stress`, `20-plugins`).
+
+### Changed
+
+- Refreshed the Companion integration list for `0.4.0`: virtual multi-note books, linked mentions, remaining reading time, pinned marginalia references, and editorial HTML export.
+- Synced `manifest.json` / `package.json` to `1.2.0` and added the official-market submission checklist (`docs/07-release-checklist.md`).
+
 ## [1.1.6] — 2026-12-03「Tooltip 与瞬态组件样式优化及 Canvas 留白修复」
 
 ### Added

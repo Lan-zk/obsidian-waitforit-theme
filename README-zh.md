@@ -42,6 +42,9 @@
 - **原生六色矿物墨高亮**
   - 为 Obsidian `1.14+` 原生 `==🔴彩色高亮==` 重绘低饱和矿物墨颜料（同时覆盖**阅读视图与实时预览**），支持 E-Ink 单墨退化、`print-color-adjust: exact` 导出着色与 Obsidian Publish。
   - 无色普通 `==高亮==` 默认呈现铅笔淡墨底色，与带色彩标记的 🟡 主旨高亮形成两遍阅读区分。
+- **公式与证明 Callout + 官方 Snippets**
+  - 为 `[!math]`、`[!theorem]`、`[!lemma]`、`[!proof]` 提供同一套无框矿物墨样式，定理/引理正文采用拉丁斜体，证明末尾自动落 QED 证毕符号。
+  - [`snippets/`](./snippets/) 内置四款可选代码片段（源自 `src/snippets/`）：多栏 Callout 网格、语义复选框、扩展纸色调与 Publish 阅读增强。
 - **淡墨退隐界面与 A4 双栏讲义打印**
   - 非激活标签页、功能带与侧边栏自动退隐为淡墨余影（白昼 `30%` / 夜色 `38%`），当前焦点保持 `>= 78%` 清晰可读，悬停或键盘聚焦（`:focus-within`）时平滑恢复 `100%`。
   - 内置 `@media print` 支持一键导出 A4 Tufte 双栏眉批讲义（也可在 Style Settings 中切换为居中单栏书稿）。
@@ -94,6 +97,19 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 
 > **关于主题强调色（Accent Color）**：Waitforit 采用单色纸墨层级与低饱和矿物墨（`OKLCH c <= 0.08`）表达语义，为避免高饱和霓虹色破坏纸面静谧感，主题有意忽略 Obsidian 自定义强调色选择器。
 
+### 官方 CSS 代码片段
+
+可选片段位于 [`snippets/`](./snippets/README.md)，由 `src/snippets/` 编译并继承主题设计令牌；按需复制到仓库 `.obsidian/snippets/` 并在 **设置 → 外观 → CSS 代码片段** 中启用：
+
+- `wf-multi-column.css` — `> [!multi-column]` 多栏 Callout 网格
+- `wf-semantic-checkboxes.css` — 四种额外几何复选框状态
+- `wf-paper-tints.css` — 扩展宣纸 / 淡竹 / 夜石纸色调
+- `wf-publish-enhance.css` — Publish 脚注悬浮卡与内链微交互
+
+### 配置优先级契约（主题 ↔ 伴侣插件）
+
+主题 Style Settings 是正文、眉批、E-Ink 与专注状态的唯一基准。Waitforit Companion 仅在用户主动选择非 `default` 字体预设时覆写对应声部；保持 `default` 即完整沿用主题的 ET Book + 书宋/文楷字体栈。其动效与着色器会尊重 `body.e-ink`、`body.wf-focus-mode` 与 `prefers-reduced-motion: reduce`。
+
 ## 插件兼容与 Obsidian Publish
 
 - **一级原生精调**：Style Settings、Obsidian Bases、Canvas、Graph、PDF 阅读器、Dataview、[Waitforit Companion](https://github.com/Lan-zk/obsidian-waitforit-companion)。
@@ -107,6 +123,7 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 - **左缘波浪刻度目录**（近邻波浪缩放 + 跟手章节正文预览卡 + 完整目录切换）
 - **阅读与翻书标注系统**（荧光笔、下划线、Markdown `[^r-N]` 批注同步）
 - 阅读视图 **`[^1]` 自动转 Tufte 边注** 与 **24 fps WebGL2 昼夜草地底景**
+- **虚拟合编书籍**（文件夹 / MOC）、书末关联提及、剩余阅读时间、边注双链对照卡与精排 HTML 整册导出
 
 ## 安装方式
 

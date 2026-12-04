@@ -42,6 +42,9 @@ English | [简体中文](./README-zh.md)
 - **Native Six-Color Mineral Highlights**
   - Re-inks Obsidian `1.14+` native `==🔴colored==` highlights with low-chroma Mineral pigments in **both Reading View and Live Preview**, with E-Ink monochrome collapse, `print-color-adjust: exact` print washes, and Obsidian Publish support.
   - Plain `==highlights==` render as a faint pencil-ink wash by default (visually separating unclassified first-pass marks from keyed 🟡 highlights).
+- **Math & Theorem Callouts + Official Snippets**
+  - Styles `[!math]`, `[!theorem]`, `[!lemma]`, and `[!proof]` in the same unboxed Mineral Ink rhythm, with italic statement bodies and a QED tombstone.
+  - Ships four opt-in snippets in [`snippets/`](./snippets/) compiled from `src/snippets/`: multi-column callout grids, semantic checkboxes, extended paper tints, and Publish reading enhancements.
 - **Quiet Bare Chrome & A4 Handout Print**
   - Inactive tabs, ribbon, and sidebars recede to a whisper (`30%` light / `38%` dark) while active items remain `>= 78%` legible, restoring to `100%` on hover or `:focus-within`.
   - Built-in `@media print` exports notes as an A4 Tufte two-column handout (or centered single-column manuscript via Style Settings).
@@ -94,6 +97,19 @@ Waitforit works **100% out of the box without any plugins**. Installing **[Style
 
 > **Design Note on Accent Color**: Waitforit uses a monochrome paper-and-ink hierarchy with low-chroma Mineral Ink (`OKLCH c <= 0.08`) and intentionally ignores Obsidian's custom neon accent color picker.
 
+### Official CSS Snippets
+
+Optional, copy-paste snippets live in [`snippets/`](./snippets/README.md). They are compiled from `src/snippets/` so they inherit the theme's tokens; enable only the ones you need in **Settings → Appearance → CSS snippets**:
+
+- `wf-multi-column.css` — editorial callout grids via `> [!multi-column]`
+- `wf-semantic-checkboxes.css` — four extra geometric checkbox states
+- `wf-paper-tints.css` — extended Xuan / Bamboo / Night Slate paper tints
+- `wf-publish-enhance.css` — Publish footnote hover cards and quiet link lift
+
+### Configuration Priority (Theme ↔ Companion)
+
+Theme Style Settings are the source of truth for prose, marginalia, E-Ink, and focus states. Waitforit Companion only overrides a voice when you actively select a non-`default` font preset in its settings; leaving it on `default` preserves the theme's ET Book + Songti/Kaiti stack. Its shader and motion features respect `body.e-ink`, `body.wf-focus-mode`, and `prefers-reduced-motion: reduce`.
+
 ## Plugin Compatibility & Obsidian Publish
 
 - **Tier 1 (Deeply Styled)**: Style Settings, Obsidian Bases, Canvas, Graph, PDF Viewer, Dataview, [Waitforit Companion](https://github.com/Lan-zk/obsidian-waitforit-companion).
@@ -107,6 +123,7 @@ Pair this theme with **[Waitforit Companion](https://github.com/Lan-zk/obsidian-
 - Left-edge **ink-rail outline** with proximity wave motion and section-excerpt hover preview
 - PDF-style **reading & book annotations** synced to `[^r-N]` Tufte sidenotes
 - Automatic Markdown `[^1]` → **Tufte sidenotes** conversion and **24 fps WebGL2 Meadow** backdrop
+- **Virtual multi-note books** (folder / MOC), book-end linked mentions, remaining reading time, pinned marginalia references, and editorial HTML book export
 
 ## Installation
 

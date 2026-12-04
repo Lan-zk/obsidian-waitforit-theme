@@ -1,5 +1,5 @@
 /*!
- * Waitforit v1.1.6
+ * Waitforit v1.2.0
  * Author: Lan-zk (https://github.com/Lan-zk)
  * Theme Code License: MIT (see LICENSE)
  * Bundled Fonts:
@@ -134,6 +134,8 @@ settings:
   - id: wf-sec-typography
     title: Typography & CJK Voices
     title.zh: 中西文声部与排版节奏
+    description: Theme voices are the base. Waitforit Companion only overrides a voice when you pick a non-default preset there.
+    description.zh: 主题声部是基准；Waitforit Companion 仅在你主动选择非 default 预设时覆写对应声部。
     type: heading
     level: 1
     collapsed: false
