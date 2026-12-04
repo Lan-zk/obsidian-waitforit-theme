@@ -4,6 +4,8 @@
  * for outer right marginalia (>= 68.01rem) and symmetric Fullwidth Blocks.
  * Strictly respects the user's "Readable line length" (.is-readable-line-width) setting.
  */
+@use "../00-tokens/build-target" as target;
+
 body {
   --wf-main-width: 41rem;
   --wf-margin-gap: 1.75rem;
@@ -12,28 +14,30 @@ body {
   --file-line-width: var(--wf-main-width);
 }
 
-/* Establish inline-size query container on markdown note leaves */
-.workspace-leaf-content[data-type="markdown"] > .view-content {
-  container-type: inline-size;
-  container-name: wf-leaf;
+@if not target.$publish {
+  /* Establish inline-size query container on markdown note leaves */
+  .workspace-leaf-content[data-type="markdown"] > .view-content {
+    container-type: inline-size;
+    container-name: wf-leaf;
+  }
 }
 
 /* Sidenote counter scope per rendered section / editor */
-.markdown-preview-sizer,
-.markdown-source-view.mod-cm6 .cm-content {
+#{target.sel(".markdown-preview-sizer", ".markdown-preview-sizer, .markdown-source-view.mod-cm6 .cm-content")} {
   counter-reset: wf-sidenote;
 }
 
 /* Centered Main Column only when Readable Line Length is active */
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+#{target.sel(".markdown-preview-view.is-readable-line-width .markdown-preview-sizer", ".markdown-preview-view.is-readable-line-width .markdown-preview-sizer, .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer")} {
   width: 100%;
   max-width: var(--file-line-width, var(--wf-main-width));
   margin-inline: auto;
 }
 
-/* Allow outer right marginalia and wide blocks to extend beyond .cm-content without clipping */
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-content {
-  overflow: visible;
+@if not target.$publish {
+  /* Allow outer right marginalia and wide blocks to extend beyond .cm-content without clipping */
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer,
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content {
+    overflow: visible;
+  }
 }

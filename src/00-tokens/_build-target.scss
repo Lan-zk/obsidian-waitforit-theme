@@ -1,0 +1,14 @@
+/*
+ * 00-tokens/_build-target.scss
+ * Compile-time target flag so publish.scss can omit CM6 / App-only rules
+ * without changing theme.css cascade or selectors.
+ */
+$publish: false !default;
+
+@function sel($pub, $app) {
+  @if $publish {
+    @return $pub;
+  }
+
+  @return $app;
+}

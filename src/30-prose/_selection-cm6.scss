@@ -1,0 +1,79 @@
+/*
+ * 30-prose/_selection-cm6.scss
+ * CodeMirror 6 Live Preview selection, highlight, E-Ink dotted underline, and Book Reader search match rules.
+ * Excluded from publish.css.
+ */
+
+/* Zero inline padding in CM6 keeps multi-span highlight fragments seamless */
+.cm-s-obsidian span.cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+.cm-s-obsidian :is(
+  span.cm-highlight-red,
+  span.cm-highlight-orange,
+  span.cm-highlight-yellow,
+  span.cm-highlight-green,
+  span.cm-highlight-blue,
+  span.cm-highlight-purple
+) {
+  color: var(--text-normal);
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+@each $name in ("red", "orange", "yellow", "green", "blue", "purple") {
+  .cm-s-obsidian span.cm-highlight-#{$name} {
+    background-color: color-mix(in oklch, var(--wf-hl-#{$name}) var(--wf-hl-strength), transparent);
+  }
+}
+
+/* Keep Live Preview `==` syntax markers quiet instead of inheriting full highlight ink */
+.cm-s-obsidian span.cm-formatting-highlight {
+  color: var(--text-faint);
+}
+
+/* Editorial ink underline for <u> annotations in Book Reader */
+.wf-reader-content u {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.25px;
+  text-decoration-color: color-mix(in oklch, var(--wf-ink) 62%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+/* E-Ink: add a fine dotted baseline on keyed six-color highlights so they stay distinct from plain wash */
+body.e-ink .cm-s-obsidian :is(
+  span.cm-highlight-red,
+  span.cm-highlight-orange,
+  span.cm-highlight-yellow,
+  span.cm-highlight-green,
+  span.cm-highlight-blue,
+  span.cm-highlight-purple
+):not(.cm-formatting) {
+  border-bottom: 1px dotted color-mix(in oklch, var(--wf-ink) 46%, transparent);
+}
+
+.cm-s-obsidian .cm-searchMatch,
+mark.wf-reader-hit {
+  background-color: var(--wf-search-match-bg);
+  color: var(--text-normal);
+  border-bottom: 1px solid var(--wf-search-match-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+mark.wf-reader-hit {
+  padding-inline: 0;
+}
+
+.wf-reader-content.markdown-rendered mark.wf-reader-hit {
+  background-color: var(--wf-search-match-bg);
+  color: var(--text-normal);
+  border-bottom: 1px solid var(--wf-search-match-line);
+  border-radius: 0;
+  padding-inline: 0;
+  box-shadow: none;
+}

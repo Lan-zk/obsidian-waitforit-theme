@@ -5,9 +5,10 @@
  *   - Wide root leaf (`>= 68.01rem` with `.is-readable-line-width`): floats into natural right Margin Track
  *   - Nested renders (`.hover-popover`, `.markdown-embed`, `.canvas-node`): isolated inline
  */
+@use "../00-tokens/build-target" as target;
 
 /* 1. Shared base typography for Margin Note callouts (narrow / book reader / editing default) */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"]', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]')} {
   margin-block: 0.55rem 0.95rem;
   padding: 0.15rem 0 0.15rem 0.9rem;
   border: 0;
@@ -21,20 +22,20 @@
   color: var(--text-muted);
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:first-child {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"] .callout-content > p:first-child', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:first-child')} {
   margin-top: 0;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:last-child {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"] .callout-content > p:last-child', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:last-child')} {
   margin-bottom: 0;
 }
 
 /* Hide default callout title on non-foldable [!margin]; turn foldable [!margin]+/- into `⊕ / ⊖` chip */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title')} {
   display: none;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible > .callout-title', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title')} {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
@@ -46,11 +47,11 @@
   cursor: pointer;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold) {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold)', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold)')} {
   display: none;
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title::before {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible > .callout-title::before', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title::before')} {
   content: "\2296"; /* ⊖ when expanded */
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
@@ -58,7 +59,7 @@
   color: var(--text-normal);
 }
 
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before {
+#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before')} {
   content: "\2295"; /* ⊕ when collapsed */
 }
 
@@ -93,12 +94,14 @@
   padding-inline-start: 0.08em;
 }
 
-.wf-auto-sidenote-toggle[data-sidenote-num] {
-  counter-increment: none;
-}
+@if not target.$publish {
+  .wf-auto-sidenote-toggle[data-sidenote-num] {
+    counter-increment: none;
+  }
 
-.wf-auto-sidenote-toggle[data-sidenote-num]::after {
-  content: attr(data-sidenote-num);
+  .wf-auto-sidenote-toggle[data-sidenote-num]::after {
+    content: attr(data-sidenote-num);
+  }
 }
 
 .sidenote,
@@ -121,8 +124,7 @@
 
 /* 3. Wide Leaf (`>= 68.01rem`): float Marginalia into natural right Margin Track */
 @container wf-leaf (min-width: 68.01rem) {
-  .markdown-preview-view.is-readable-line-width,
-  .markdown-source-view.mod-cm6.is-readable-line-width {
+  #{target.sel(".markdown-preview-view.is-readable-line-width", ".markdown-preview-view.is-readable-line-width, .markdown-source-view.mod-cm6.is-readable-line-width")} {
     --wf-effective-margin: min(
       var(--wf-margin-width),
       calc((100cqi - var(--wf-main-width, 41rem)) / 2 - var(--wf-margin-gap, 1.75rem) - 1rem)
@@ -149,58 +151,55 @@
     display: none;
   }
 
-  /* Live Preview: dissolve unfocused .cm-embed-block; revert inline automatically when editing */
-  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP embed wrapper */
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {
-    display: inline;
-    contain: none;
-    overflow: visible;
-    padding: 0;
-    border: 0;
-  }
+  @if not target.$publish {
+    /* Live Preview: dissolve unfocused .cm-embed-block; revert inline automatically when editing */
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP embed wrapper */
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) {
+      display: inline;
+      contain: none;
+      overflow: visible;
+      padding: 0;
+      border: 0;
+    }
 
-  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP rendered wrapper */
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .markdown-rendered {
-    display: inline;
-  }
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP rendered wrapper */
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .markdown-rendered {
+      display: inline;
+    }
 
-  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP edit button */
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .edit-block-button {
-    display: none;
-  }
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP edit button */
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within):has(> .markdown-rendered > .callout[data-callout="margin"]) > .edit-block-button {
+      display: none;
+    }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout="margin"] {
-    float: right;
-    clear: right;
-    position: relative;
-    z-index: 4;
-    width: var(--wf-effective-margin, var(--wf-margin-width));
-    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
-    margin-block: 0.15rem 0.9rem;
-    padding: 0;
-    border: 0;
-  }
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout="margin"] {
+      float: right;
+      clear: right;
+      position: relative;
+      z-index: 4;
+      width: var(--wf-effective-margin, var(--wf-margin-width));
+      margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
+      margin-block: 0.15rem 0.9rem;
+      padding: 0;
+      border: 0;
+    }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title {
-    display: none;
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title {
+      display: none;
+    }
   }
 
   /* Inline .sidenote / .marginnote float into right Margin Track on wide leaves */
-  .markdown-preview-view.is-readable-line-width .wf-margin-toggle:not(.sidenote-number),
-  .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle:not(.sidenote-number) {
+  #{target.sel(".markdown-preview-view.is-readable-line-width .wf-margin-toggle:not(.sidenote-number)", ".markdown-preview-view.is-readable-line-width .wf-margin-toggle:not(.sidenote-number), .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle:not(.sidenote-number)")} {
     display: none;
   }
 
-  .markdown-preview-view.is-readable-line-width .wf-margin-toggle.sidenote-number,
-  .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle.sidenote-number {
+  #{target.sel(".markdown-preview-view.is-readable-line-width .wf-margin-toggle.sidenote-number", ".markdown-preview-view.is-readable-line-width .wf-margin-toggle.sidenote-number, .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle.sidenote-number")} {
     font-size: 0;
     cursor: default;
   }
 
-  .markdown-preview-view.is-readable-line-width .sidenote,
-  .markdown-preview-view.is-readable-line-width .marginnote,
-  .markdown-source-view.mod-cm6.is-readable-line-width .sidenote,
-  .markdown-source-view.mod-cm6.is-readable-line-width .marginnote {
+  #{target.sel(".markdown-preview-view.is-readable-line-width .sidenote, .markdown-preview-view.is-readable-line-width .marginnote", ".markdown-preview-view.is-readable-line-width .sidenote, .markdown-preview-view.is-readable-line-width .marginnote, .markdown-source-view.mod-cm6.is-readable-line-width .sidenote, .markdown-source-view.mod-cm6.is-readable-line-width .marginnote")} {
     display: block;
     float: right;
     clear: right;
@@ -211,21 +210,21 @@
     border: 0;
   }
 
-  .markdown-preview-view.is-readable-line-width .sidenote::before,
-  .markdown-source-view.mod-cm6.is-readable-line-width .sidenote::before {
+  #{target.sel(".markdown-preview-view.is-readable-line-width .sidenote::before", ".markdown-preview-view.is-readable-line-width .sidenote::before, .markdown-source-view.mod-cm6.is-readable-line-width .sidenote::before")} {
     content: counter(wf-sidenote) ".\00a0";
     font-family: var(--wf-font-prose);
     font-size: 0.82em;
     color: var(--text-muted);
   }
 
-  .markdown-preview-view.is-readable-line-width .sidenote.wf-auto-sidenote[data-sidenote-num]::before {
-    content: attr(data-sidenote-num) ".\00a0";
+  @if not target.$publish {
+    .markdown-preview-view.is-readable-line-width .sidenote.wf-auto-sidenote[data-sidenote-num]::before {
+      content: attr(data-sidenote-num) ".\00a0";
+    }
   }
 
   /* 4. Nested Render Isolation: embeds, hover popovers, and Canvas cards never float outside */
-  :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .callout.callout[data-callout="margin"],
-  :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout.callout[data-callout="margin"] {
+  #{target.sel('.markdown-embed .callout.callout[data-callout="margin"]', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .callout.callout[data-callout="margin"], :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout.callout[data-callout="margin"]')} {
     float: none;
     clear: none;
     width: 100%;
@@ -235,8 +234,7 @@
     border-inline-start: 1px solid var(--background-modifier-border);
   }
 
-  :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .sidenote.sidenote,
-  :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .marginnote.marginnote {
+  #{target.sel('.markdown-embed :is(.sidenote.sidenote, .marginnote.marginnote)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .sidenote.sidenote, :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .marginnote.marginnote')} {
     float: none;
     clear: none;
     width: 100%;

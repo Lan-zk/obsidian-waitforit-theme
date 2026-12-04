@@ -13,6 +13,7 @@
 @use "30-prose/marginalia";
 @use "30-prose/links";
 @use "30-prose/selection-and-search";
+@use "30-prose/selection-cm6";
 @use "40-blocks/code";
 @use "40-blocks/tables-and-ledger";
 @use "40-blocks/tags-tasks-lists";
@@ -23,5 +24,6 @@
 @use "50-plugins/community-ecosystem";
 @use "10-surfaces/focus-and-motion";
 @use "60-utilities/cssclasses";
-@use "60-utilities/print-and-mobile";
+@use "60-utilities/print";
+@use "60-utilities/mobile";
 @use "60-utilities/style-settings-hooks";

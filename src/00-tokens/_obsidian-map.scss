@@ -3,17 +3,14 @@
  * Maps Waitforit paper-and-ink primitives to Obsidian 1.14+ CSS variables.
  * Keeps --background-primary strictly opaque to protect modals and popovers.
  */
+@use "build-target" as target;
+
 .theme-light {
   --background-primary: var(--wf-paper);
   --background-primary-alt: color-mix(in oklch, var(--wf-ink) 3%, var(--wf-paper));
-  --background-secondary: color-mix(in oklch, var(--wf-ink) 4%, var(--wf-paper));
-  --background-secondary-alt: color-mix(in oklch, var(--wf-ink) 6%, var(--wf-paper));
   --background-modifier-hover: color-mix(in oklch, var(--wf-ink) 6%, transparent);
-  --background-modifier-active-hover: color-mix(in oklch, var(--wf-ink) 10%, transparent);
   --background-modifier-border: var(--wf-hairline);
   --background-modifier-border-hover: color-mix(in oklch, var(--wf-ink) 28%, transparent);
-  --background-modifier-border-focus: var(--wf-ink);
-  --background-modifier-form-field: var(--wf-paper);
 
   --text-normal: var(--wf-ink);
   --text-muted: var(--wf-muted-ink);
@@ -21,33 +18,34 @@
   --text-accent: var(--wf-ink);
   --text-accent-hover: var(--wf-ink);
   --text-on-accent: var(--wf-paper);
-  --text-on-accent-inverted: var(--wf-ink);
-
-  --interactive-normal: var(--wf-paper);
-  --interactive-hover: color-mix(in oklch, var(--wf-ink) 5%, var(--wf-paper));
-  --interactive-accent: var(--wf-ink);
-  --interactive-accent-hover: color-mix(in oklch, var(--wf-ink) 86%, var(--wf-paper));
-  --color-accent: var(--wf-ink);
-  --color-accent-1: var(--wf-ink);
-  --color-accent-2: color-mix(in oklch, var(--wf-ink) 82%, var(--wf-paper));
-
   --blockquote-border-color: var(--wf-hairline);
-  --modal-background: var(--wf-paper);
-  --modal-border-color: var(--wf-hairline);
-  --prompt-border-color: var(--wf-hairline);
+
+  @if not target.$publish {
+    --background-secondary: color-mix(in oklch, var(--wf-ink) 4%, var(--wf-paper));
+    --background-secondary-alt: color-mix(in oklch, var(--wf-ink) 6%, var(--wf-paper));
+    --background-modifier-active-hover: color-mix(in oklch, var(--wf-ink) 10%, transparent);
+    --background-modifier-border-focus: var(--wf-ink);
+    --background-modifier-form-field: var(--wf-paper);
+    --text-on-accent-inverted: var(--wf-ink);
+    --interactive-normal: var(--wf-paper);
+    --interactive-hover: color-mix(in oklch, var(--wf-ink) 5%, var(--wf-paper));
+    --interactive-accent: var(--wf-ink);
+    --interactive-accent-hover: color-mix(in oklch, var(--wf-ink) 86%, var(--wf-paper));
+    --color-accent: var(--wf-ink);
+    --color-accent-1: var(--wf-ink);
+    --color-accent-2: color-mix(in oklch, var(--wf-ink) 82%, var(--wf-paper));
+    --modal-background: var(--wf-paper);
+    --modal-border-color: var(--wf-hairline);
+    --prompt-border-color: var(--wf-hairline);
+  }
 }
 
 .theme-dark {
   --background-primary: var(--wf-paper);
   --background-primary-alt: color-mix(in oklch, #ffffff 4%, var(--wf-paper));
-  --background-secondary: color-mix(in oklch, #000000 12%, var(--wf-paper));
-  --background-secondary-alt: color-mix(in oklch, #000000 18%, var(--wf-paper));
   --background-modifier-hover: color-mix(in oklch, #ffffff 6%, transparent);
-  --background-modifier-active-hover: color-mix(in oklch, #ffffff 10%, transparent);
   --background-modifier-border: var(--wf-hairline);
   --background-modifier-border-hover: color-mix(in oklch, #ffffff 28%, transparent);
-  --background-modifier-border-focus: rgb(238 236 231 / 0.90);
-  --background-modifier-form-field: var(--wf-paper);
 
   --text-normal: var(--wf-ink);
   --text-muted: var(--wf-muted-ink);
@@ -55,18 +53,24 @@
   --text-accent: var(--wf-ink);
   --text-accent-hover: var(--wf-ink);
   --text-on-accent: var(--wf-paper);
-  --text-on-accent-inverted: var(--wf-ink);
-
-  --interactive-normal: var(--wf-paper);
-  --interactive-hover: color-mix(in oklch, #ffffff 6%, var(--wf-paper));
-  --interactive-accent: rgb(238 236 231 / 0.90);
-  --interactive-accent-hover: #eeece7;
-  --color-accent: rgb(238 236 231 / 0.90);
-  --color-accent-1: rgb(238 236 231 / 0.90);
-  --color-accent-2: #eeece7;
-
   --blockquote-border-color: var(--wf-hairline);
-  --modal-background: var(--wf-paper);
-  --modal-border-color: var(--wf-hairline);
-  --prompt-border-color: var(--wf-hairline);
+
+  @if not target.$publish {
+    --background-secondary: color-mix(in oklch, #000000 12%, var(--wf-paper));
+    --background-secondary-alt: color-mix(in oklch, #000000 18%, var(--wf-paper));
+    --background-modifier-active-hover: color-mix(in oklch, #ffffff 10%, transparent);
+    --background-modifier-border-focus: rgb(238 236 231 / 0.90);
+    --background-modifier-form-field: var(--wf-paper);
+    --text-on-accent-inverted: var(--wf-ink);
+    --interactive-normal: var(--wf-paper);
+    --interactive-hover: color-mix(in oklch, #ffffff 6%, var(--wf-paper));
+    --interactive-accent: rgb(238 236 231 / 0.90);
+    --interactive-accent-hover: #eeece7;
+    --color-accent: rgb(238 236 231 / 0.90);
+    --color-accent-1: rgb(238 236 231 / 0.90);
+    --color-accent-2: #eeece7;
+    --modal-background: var(--wf-paper);
+    --modal-border-color: var(--wf-hairline);
+    --prompt-border-color: var(--wf-hairline);
+  }
 }

@@ -3,9 +3,10 @@
  * Symmetric Fullwidth Block breakout around the centered Main Column (ADR-0004),
  * plus dark-mode media filters (`#invert`, `#blend`).
  */
+@use "../00-tokens/build-target" as target;
+
 @container wf-leaf (min-width: 50rem) {
-  .markdown-preview-view.is-readable-line-width,
-  .markdown-source-view.mod-cm6.is-readable-line-width {
+  #{target.sel(".markdown-preview-view.is-readable-line-width", ".markdown-preview-view.is-readable-line-width, .markdown-source-view.mod-cm6.is-readable-line-width")} {
     --wf-fullwidth: min(var(--wf-fullwidth-max, 68rem), calc(100cqi - 4rem));
   }
 
@@ -19,29 +20,30 @@
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
 
-  /*
-   * In CM6 Live Preview, Obsidian sets `.cm-content > * { margin: 0 !important }` and
-   * `.cm-content > [contenteditable=false] { contain: paint !important }`. Sizing and
-   * offsetting `.cm-embed-block` itself via `position: relative` + `inset-inline-start`
-   * expands the paint-containment box to `--wf-fullwidth` with zero `!important`.
-   */
-  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP wide callout */
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"])) {
-    clear: both;
-    position: relative;
-    width: var(--wf-fullwidth);
-    max-width: none;
-    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
-  }
+  @if not target.$publish {
+    /*
+     * In CM6 Live Preview, Obsidian sets `.cm-content > * { margin: 0 !important }` and
+     * `.cm-content > [contenteditable=false] { contain: paint !important }`. Sizing and
+     * offsetting `.cm-embed-block` itself via `position: relative` + `inset-inline-start`
+     * expands the paint-containment box to `--wf-fullwidth` with zero `!important`.
+     */
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow direct-child LP wide callout */
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"])) {
+      clear: both;
+      position: relative;
+      width: var(--wf-fullwidth);
+      max-width: none;
+      inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+    }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout > .markdown-rendered > .callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"]) {
-    width: 100%;
-    max-width: none;
+    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout > .markdown-rendered > .callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"]) {
+      width: 100%;
+      max-width: none;
+    }
   }
 
   /* 2. Per-image `#full` or `|wide` breakout */
-  .markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"], img[src*="#full"], img[alt*="wide"]),
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*="wide"], img[src*="#full"], img[alt*="wide"]) {
+  #{target.sel('.markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"], img[src*="#full"], img[alt*="wide"])', '.markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"], img[src*="#full"], img[alt*="wide"]), .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*="wide"], img[src*="#full"], img[alt*="wide"])')} {
     display: block;
     clear: both;
     position: relative;
@@ -50,15 +52,14 @@
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
 
-  .markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg),
-  .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg) {
+  #{target.sel('.markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg)', '.markdown-preview-view.is-readable-line-width :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg), .markdown-source-view.mod-cm6.is-readable-line-width .cm-content :is(.image-embed[src*="#full"], .image-embed[alt*="wide"]) :is(img, svg)')} {
     width: 100%;
     height: auto;
     max-width: none;
   }
 
   /* Nested render isolation for wide callouts & images */
-  :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .cm-embed-block.cm-callout, .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
+  #{target.sel('.markdown-embed :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"])', ':is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .cm-embed-block.cm-callout, .image-embed[src*="#full"], .image-embed[alt*="wide"])')} {
     width: 100%;
     inset-inline-start: 0;
   }
@@ -74,9 +75,7 @@
 }
 
 /* Image Captions (`figcaption`, leading `img + br + em`, and unfocused Live Preview sibling caption) */
-.markdown-rendered figcaption,
-.markdown-rendered :is(img, .image-embed):first-child + br + em,
-.markdown-source-view.mod-cm6 .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child {
+#{target.sel(".markdown-rendered figcaption, .markdown-rendered :is(img, .image-embed):first-child + br + em", ".markdown-rendered figcaption, .markdown-rendered :is(img, .image-embed):first-child + br + em, .markdown-source-view.mod-cm6 .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child")} {
   display: block;
   margin-top: 0.4rem;
   font-family: var(--wf-font-marginalia);
@@ -93,11 +92,7 @@
 
 /* MAR-04: Wide leaves float standard-width figure captions into the right Margin Track */
 @container wf-leaf (min-width: 68.01rem) {
-  body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(
-    figure:not(.fullwidth) > figcaption,
-    :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em
-  ),
-  body:not(.wf-caption-inline) .markdown-source-view.mod-cm6.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) .cm-embed-block.image-embed:not([src*="#full"], [alt*="wide"]) + .cm-line:not(.cm-active) > .cm-em:only-child {
+  #{target.sel('body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption, :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em)', 'body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption, :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em), body:not(.wf-caption-inline) .markdown-source-view.mod-cm6.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) .cm-embed-block.image-embed:not([src*="#full"], [alt*="wide"]) + .cm-line:not(.cm-active) > .cm-em:only-child')} {
     float: right;
     clear: right;
     width: var(--wf-effective-margin, var(--wf-margin-width));
@@ -105,11 +100,7 @@
     margin-block: 0.2rem 0.85rem;
   }
 
-  :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node, table, blockquote, .callout) :is(
-    figcaption,
-    :is(img, .image-embed):first-child + br + em,
-    .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child
-  ) {
+  #{target.sel('.markdown-embed :is(figcaption, :is(img, .image-embed):first-child + br + em), :is(table, blockquote, .callout) :is(figcaption, :is(img, .image-embed):first-child + br + em)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node, table, blockquote, .callout) :is(figcaption, :is(img, .image-embed):first-child + br + em, .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child)')} {
     float: none;
     clear: none;
     width: auto;
@@ -119,8 +110,7 @@
 }
 
 /* MathJax Display Equations */
-.markdown-rendered .math-block,
-.markdown-source-view.mod-cm6 .cm-embed-block.math-block {
+#{target.sel(".markdown-rendered .math-block", ".markdown-rendered .math-block, .markdown-source-view.mod-cm6 .cm-embed-block.math-block")} {
   margin-block: 1.1rem;
   padding-block: 0.65rem;
   overflow-x: auto;
@@ -128,8 +118,7 @@
 }
 
 /* Mermaid Diagrams — preserve Obsidian's native light/dark Mermaid theme */
-.markdown-rendered .mermaid,
-.markdown-source-view.mod-cm6 .cm-embed-block > .mermaid {
+#{target.sel(".markdown-rendered .mermaid", ".markdown-rendered .mermaid, .markdown-source-view.mod-cm6 .cm-embed-block > .mermaid")} {
   margin-block: 1.35rem;
   text-align: center;
 }

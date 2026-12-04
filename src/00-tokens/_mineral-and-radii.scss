@@ -2,26 +2,29 @@
  * 00-tokens/_mineral-and-radii.scss
  * Zero-radius geometry (except 4px floating menus and 18px pill switches) and low-chroma OKLCH Mineral Ink (c <= 0.08).
  */
+@use "build-target" as target;
+
 body {
   --radius-s: 0px;
   --radius-m: 0px;
   --radius-l: 0px;
-  --radius-xl: 0px;
-  --menu-radius: 4px;
   --callout-radius: 0px;
-  --input-radius: 0px;
-  --button-radius: 0px;
-  --modal-radius: 0px;
-  /* Keep toggle switches capsule-shaped to match Obsidian's circular knob on all OSes. */
-  --toggle-radius: 18px;
-  --tab-radius: 0px;
-  --tab-radius-active: 0px;
   --checkbox-radius: 0px;
-
   --shadow-s: none;
   --shadow-l: none;
-
   --wf-hl-strength: 24%;
+
+  @if not target.$publish {
+    --radius-xl: 0px;
+    --menu-radius: 4px;
+    --input-radius: 0px;
+    --button-radius: 0px;
+    --modal-radius: 0px;
+    /* Keep toggle switches capsule-shaped to match Obsidian's circular knob on all OSes. */
+    --toggle-radius: 18px;
+    --tab-radius: 0px;
+    --tab-radius-active: 0px;
+  }
 }
 
 /*
@@ -57,8 +60,11 @@ body {
   --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
   /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
   --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
-  --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
-  --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
+
+  @if not target.$publish {
+    --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 20%, transparent);
+    --wf-search-match-line: color-mix(in oklch, var(--color-orange) 58%, transparent);
+  }
 }
 
 .theme-dark {
@@ -79,35 +85,40 @@ body {
   --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
   /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
   --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 11%, transparent);
-  --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
-  --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
+
+  @if not target.$publish {
+    --wf-search-match-bg: color-mix(in oklch, var(--color-orange) 24%, transparent);
+    --wf-search-match-line: color-mix(in oklch, var(--color-orange) 62%, transparent);
+  }
 }
 
-/* Optional Style Settings toggle: render plain ==highlights== in warm mineral yellow */
-body.wf-hl-plain-yellow:not(.e-ink) {
-  --text-highlight-bg: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
-}
+@if not target.$publish {
+  /* Optional Style Settings toggle: render plain ==highlights== in warm mineral yellow */
+  body.wf-hl-plain-yellow:not(.e-ink) {
+    --text-highlight-bg: color-mix(in oklch, var(--wf-hl-yellow) var(--wf-hl-strength), transparent);
+  }
 
-/* E-Ink zero-chroma monochrome override (beats Style Settings `body.theme-*` custom slots) */
-body.e-ink,
-body.e-ink:is(.theme-light, .theme-dark) {
-  --color-red: var(--wf-ink);
-  --color-orange: var(--wf-ink);
-  --color-yellow: var(--wf-ink);
-  --color-green: var(--wf-ink);
-  --color-cyan: var(--wf-ink);
-  --color-blue: var(--wf-ink);
-  --color-purple: var(--wf-ink);
-  --color-pink: var(--wf-ink);
-  --wf-hl-red: var(--wf-ink);
-  --wf-hl-orange: var(--wf-ink);
-  --wf-hl-yellow: var(--wf-ink);
-  --wf-hl-green: var(--wf-ink);
-  --wf-hl-blue: var(--wf-ink);
-  --wf-hl-purple: var(--wf-ink);
-  --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
-  --wf-hl-strength: 15%;
-  --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
-  --wf-search-match-line: var(--wf-ink);
-  --wf-menu-shadow: none;
+  /* E-Ink zero-chroma monochrome override (beats Style Settings `body.theme-*` custom slots) */
+  body.e-ink,
+  body.e-ink:is(.theme-light, .theme-dark) {
+    --color-red: var(--wf-ink);
+    --color-orange: var(--wf-ink);
+    --color-yellow: var(--wf-ink);
+    --color-green: var(--wf-ink);
+    --color-cyan: var(--wf-ink);
+    --color-blue: var(--wf-ink);
+    --color-purple: var(--wf-ink);
+    --color-pink: var(--wf-ink);
+    --wf-hl-red: var(--wf-ink);
+    --wf-hl-orange: var(--wf-ink);
+    --wf-hl-yellow: var(--wf-ink);
+    --wf-hl-green: var(--wf-ink);
+    --wf-hl-blue: var(--wf-ink);
+    --wf-hl-purple: var(--wf-ink);
+    --text-highlight-bg: color-mix(in oklch, var(--wf-ink) 9%, transparent);
+    --wf-hl-strength: 15%;
+    --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
+    --wf-search-match-line: var(--wf-ink);
+    --wf-menu-shadow: none;
+  }
 }

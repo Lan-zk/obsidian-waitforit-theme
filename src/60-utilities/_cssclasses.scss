@@ -3,6 +3,8 @@
  * Per-note `cssclasses` helper classes (`table-wide`, `img-wide`, `fullwidth`, `wide`).
  * Excluded inside nested embeds, popovers, and Canvas cards.
  */
+@use "../00-tokens/build-target" as target;
+
 @container wf-leaf (min-width: 50rem) {
   /* Reading View wide tables & cards grids (Q15) */
   .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table {
@@ -18,33 +20,34 @@
     width: 100%;
   }
 
-  /*
-   * Live Preview wide tables & cards grids: expand `.cm-table-widget` itself (`box-sizing: content-box`
-   * preserves Obsidian's `--table-drag-handle-size` padding vs negative margin) so
-   * `.cm-content > [contenteditable=false] { contain: paint !important }` never clips it.
-   */
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget {
-    clear: both;
-    box-sizing: content-box;
-    position: relative;
-    width: var(--wf-fullwidth);
-    max-width: none;
-    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
-  }
+  @if not target.$publish {
+    /*
+     * Live Preview wide tables & cards grids: expand `.cm-table-widget` itself (`box-sizing: content-box`
+     * preserves Obsidian's `--table-drag-handle-size` padding vs negative margin) so
+     * `.cm-content > [contenteditable=false] { contain: paint !important }` never clips it.
+     */
+    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget {
+      clear: both;
+      box-sizing: content-box;
+      position: relative;
+      width: var(--wf-fullwidth);
+      max-width: none;
+      inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+    }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper {
-    width: 100%;
-    max-width: none;
-    overflow-x: auto;
-  }
+    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper {
+      width: 100%;
+      max-width: none;
+      overflow-x: auto;
+    }
 
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper table {
-    width: 100%;
+    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper table {
+      width: 100%;
+    }
   }
 
   /* Per-note wide images */
-  .markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed,
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed {
+  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed")} {
     display: block;
     clear: both;
     position: relative;
@@ -53,21 +56,23 @@
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
 
-  .markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed img,
-  .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed img {
+  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed img", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed img, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed img")} {
     width: 100%;
     max-width: none;
   }
 
   /* Reset inside nested embeds / popovers / Canvas cards */
-  :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.el-table, .cm-embed-block.cm-table-widget, .table-wrapper, .image-embed) {
+  #{target.sel(".markdown-embed :is(.el-table, .table-wrapper, .image-embed)", ":is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.el-table, .cm-embed-block.cm-table-widget, .table-wrapper, .image-embed)")} {
     width: 100%;
     inset-inline-start: 0;
   }
 }
 
 /* ECO-01: `cssclasses: [cards]` unboxed top-hairline editorial card grid (Reading View, Publish & unfocused LP) */
-$wf-cards-table: ":is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table)";
+$wf-cards-table: target.sel(
+  ".markdown-rendered.cards table:not(:is(.markdown-embed, .callout) table)",
+  ":is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table)"
+);
 
 #{$wf-cards-table} {
   display: block;

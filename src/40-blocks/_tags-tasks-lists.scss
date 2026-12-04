@@ -3,6 +3,8 @@
  * D-2b unboxed marginal `#tag`, D-2c editorial pen-mark checkboxes (no done strikethrough),
  * and D-2d hover-revealed list indentation guides + centered 26% hairline `---`.
  */
+@use "../00-tokens/build-target" as target;
+
 body {
   /* D-2b Default (A): Unboxed Marginal Tag */
   --tag-background: transparent;
@@ -39,41 +41,43 @@ body {
   --hr-color: var(--background-modifier-border);
 }
 
-/* Optional Style Settings switches for D-2b / D-2c / D-2d */
-body.wf-tag-stamp {
-  --tag-border-width: 1px;
-  --tag-padding-x: 0.42em;
-  --tag-padding-y: 0.06em;
-  --tag-size: 0.78em;
-  --tag-color: var(--text-muted);
-}
+@if not target.$publish {
+  /* Optional Style Settings switches for D-2b / D-2c / D-2d */
+  body.wf-tag-stamp {
+    --tag-border-width: 1px;
+    --tag-padding-x: 0.42em;
+    --tag-padding-y: 0.06em;
+    --tag-size: 0.78em;
+    --tag-color: var(--text-muted);
+  }
 
-body.wf-task-strike {
-  --checkbox-color: var(--wf-ink);
-  --checkbox-color-hover: var(--wf-ink);
-  --checkbox-marker-color: var(--wf-paper);
-  --checklist-done-decoration: line-through;
-}
+  body.wf-task-strike {
+    --checkbox-color: var(--wf-ink);
+    --checkbox-color-hover: var(--wf-ink);
+    --checkbox-marker-color: var(--wf-paper);
+    --checklist-done-decoration: line-through;
+  }
 
-body.wf-list-guides-always {
-  --indentation-guide-color: var(--background-modifier-border);
+  body.wf-list-guides-always {
+    --indentation-guide-color: var(--background-modifier-border);
+  }
 }
 
 /* 1. Tags (`a.tag` in Reading View, `.cm-hashtag` in Live Preview) */
-.markdown-rendered a.tag,
-.cm-s-obsidian span.cm-hashtag {
+#{target.sel(".markdown-rendered a.tag", ".markdown-rendered a.tag, .cm-s-obsidian span.cm-hashtag")} {
   font-family: var(--wf-font-ui);
   text-decoration: none;
 }
 
-.markdown-rendered a.tag:hover,
-.cm-s-obsidian span.cm-hashtag:hover {
+#{target.sel(".markdown-rendered a.tag:hover", ".markdown-rendered a.tag:hover, .cm-s-obsidian span.cm-hashtag:hover")} {
   text-decoration: underline 1px var(--background-modifier-border);
   text-underline-offset: 0.18em;
 }
 
-body:not(.wf-tag-stamp) .cm-s-obsidian span.cm-hashtag.cm-hashtag-begin {
-  color: var(--text-faint);
+@if not target.$publish {
+  body:not(.wf-tag-stamp) .cm-s-obsidian span.cm-hashtag.cm-hashtag-begin {
+    color: var(--text-faint);
+  }
 }
 
 /* 2. Checkboxes & Extended Task Statuses (`[ ]`, `[x]`, `[/]`, `[-]`, `[>]`, `[!]`, `[?]`) */
@@ -82,24 +86,23 @@ body:not(.wf-task-strike) input[type="checkbox"]:checked {
 }
 
 /* `[/]` In-progress: diagonal half-inked square */
-:is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type="checkbox"]:checked {
+#{target.sel('li.task-list-item[data-task="/"] input[type="checkbox"]:checked', ':is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type="checkbox"]:checked')} {
   background-image: linear-gradient(135deg, var(--text-normal) 50%, transparent 50%);
   border-color: var(--text-normal);
 }
 
-:is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type="checkbox"]:checked::after {
+#{target.sel('li.task-list-item[data-task="/"] input[type="checkbox"]:checked::after', ':is(li.task-list-item[data-task="/"], .HyperMD-task-line[data-task="/"]) input[type="checkbox"]:checked::after')} {
   display: none;
 }
 
 /* `[-]` Cancelled: muted line-through + crisp horizontal pen dash */
-ul > li.task-list-item[data-task="-"],
-.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+#{target.sel('ul > li.task-list-item[data-task="-"]', 'ul > li.task-list-item[data-task="-"], .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"]')} {
   color: var(--text-muted);
   text-decoration: line-through;
   text-decoration-color: var(--background-modifier-border-hover);
 }
 
-:is(li.task-list-item[data-task="-"], .HyperMD-task-line[data-task="-"]) input[type="checkbox"]:checked::after {
+#{target.sel('li.task-list-item[data-task="-"] input[type="checkbox"]:checked::after', ':is(li.task-list-item[data-task="-"], .HyperMD-task-line[data-task="-"]) input[type="checkbox"]:checked::after')} {
   top: calc(50% - 0.5px);
   inset-inline: 2px;
   width: auto;
@@ -109,42 +112,41 @@ ul > li.task-list-item[data-task="-"],
 }
 
 /* `[>]` Rescheduled / Forwarded: right arrow `→` */
-:is(li.task-list-item[data-task=">"], .HyperMD-task-line[data-task=">"]) input[type="checkbox"]:checked::after {
+#{target.sel('li.task-list-item[data-task=">"] input[type="checkbox"]:checked::after', ':is(li.task-list-item[data-task=">"], .HyperMD-task-line[data-task=">"]) input[type="checkbox"]:checked::after')} {
   background-color: var(--color-blue);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h7M6.5 3L9.5 6l-3 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
   mask-size: 75%;
 }
 
 /* `[!]` Important: Mineral Red `!` */
-:is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type="checkbox"]:checked {
+#{target.sel('li.task-list-item[data-task="!"] input[type="checkbox"]:checked', ':is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type="checkbox"]:checked')} {
   border-color: var(--color-red);
 }
 
-:is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type="checkbox"]:checked::after {
+#{target.sel('li.task-list-item[data-task="!"] input[type="checkbox"]:checked::after', ':is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) input[type="checkbox"]:checked::after')} {
   background-color: var(--color-red);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2v5.2M6 9.3v1.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='square'/%3E%3C/svg%3E");
   mask-size: 75%;
 }
 
 /* `[?]` Question: Mineral Ochre `?` */
-:is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type="checkbox"]:checked {
+#{target.sel('li.task-list-item[data-task="?"] input[type="checkbox"]:checked', ':is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type="checkbox"]:checked')} {
   border-color: var(--color-orange);
 }
 
-:is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type="checkbox"]:checked::after {
+#{target.sel('li.task-list-item[data-task="?"] input[type="checkbox"]:checked::after', ':is(li.task-list-item[data-task="?"], .HyperMD-task-line[data-task="?"]) input[type="checkbox"]:checked::after')} {
   background-color: var(--color-orange);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.2 4.1a1.9 1.8 0 1 1 2.5 1.7c-.5.3-.7.6-.7 1.3M6 9.2v1.2' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
   mask-size: 78%;
 }
 
 /* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
-.markdown-rendered.show-indentation-guide :is(ul, ol):hover,
-.markdown-source-view.mod-cm6 .HyperMD-list-line:hover {
+#{target.sel(".markdown-rendered.show-indentation-guide :is(ul, ol):hover", ".markdown-rendered.show-indentation-guide :is(ul, ol):hover, .markdown-source-view.mod-cm6 .HyperMD-list-line:hover")} {
   --indentation-guide-color: var(--background-modifier-border);
 }
 
 /* 4. Centered Short Hairline Horizontal Rule (`---`) */
-:is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+#{target.sel(".markdown-rendered hr", ":is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)")} {
   width: 26%;
   max-width: 9rem;
   margin-block: 2.1rem;
@@ -153,14 +155,14 @@ ul > li.task-list-item[data-task="-"],
   border-top: 1px solid var(--hr-color);
 }
 
-body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+#{target.sel("body.wf-hr-asterism .markdown-rendered hr", "body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)")} {
   width: 100%;
   max-width: none;
   border-top: 0;
   text-align: center;
 }
 
-body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)::after {
+#{target.sel("body.wf-hr-asterism .markdown-rendered hr::after", "body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)::after")} {
   content: "\00b7\2003\00b7\2003\00b7";
   font-family: var(--wf-font-prose);
   font-size: 1rem;

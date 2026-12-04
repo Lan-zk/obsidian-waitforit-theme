@@ -2,16 +2,16 @@
  * 30-prose/_headings-rhythm.scss
  * Tufte H1-H6 hierarchy, upright CJK Kaiti emphasis, CJK-Latin autospace, and code voice.
  */
-.markdown-rendered,
-.markdown-source-view.mod-cm6 .cm-scroller {
+@use "../00-tokens/build-target" as target;
+
+#{target.sel(".markdown-rendered", ".markdown-rendered, .markdown-source-view.mod-cm6 .cm-scroller")} {
   font-family: var(--font-text-theme);
   line-height: var(--line-height-normal);
   text-autospace: normal;
   text-spacing-trim: space-first;
 }
 
-body.wf-no-autospace .markdown-rendered,
-body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
+#{target.sel("body.wf-no-autospace .markdown-rendered", "body.wf-no-autospace .markdown-rendered, body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller")} {
   text-autospace: no-autospace;
   text-spacing-trim: space-all;
 }
@@ -25,8 +25,7 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   letter-spacing: -0.005em;
 }
 
-.markdown-rendered h1,
-.HyperMD-header-1 {
+#{target.sel(".markdown-rendered h1", ".markdown-rendered h1, .HyperMD-header-1")} {
   font-family: var(--h1-font);
   font-size: var(--h1-size);
   font-weight: var(--h1-weight);
@@ -34,8 +33,7 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   line-height: var(--h1-line-height);
 }
 
-.markdown-rendered h2,
-.HyperMD-header-2 {
+#{target.sel(".markdown-rendered h2", ".markdown-rendered h2, .HyperMD-header-2")} {
   font-family: var(--h2-font);
   font-size: var(--h2-size);
   font-weight: var(--h2-weight);
@@ -43,8 +41,7 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   line-height: var(--h2-line-height);
 }
 
-.markdown-rendered h3,
-.HyperMD-header-3 {
+#{target.sel(".markdown-rendered h3", ".markdown-rendered h3, .HyperMD-header-3")} {
   font-family: var(--h3-font);
   font-size: var(--h3-size);
   font-weight: var(--h3-weight);
@@ -52,8 +49,7 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   line-height: var(--h3-line-height);
 }
 
-.markdown-rendered h4,
-.HyperMD-header-4 {
+#{target.sel(".markdown-rendered h4", ".markdown-rendered h4, .HyperMD-header-4")} {
   font-family: var(--h4-font);
   font-size: var(--h4-size);
   font-weight: var(--h4-weight);
@@ -62,8 +58,7 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   letter-spacing: 0.04em;
 }
 
-.markdown-rendered h5,
-.HyperMD-header-5 {
+#{target.sel(".markdown-rendered h5", ".markdown-rendered h5, .HyperMD-header-5")} {
   font-family: var(--h5-font);
   font-size: var(--h5-size);
   font-weight: var(--h5-weight);
@@ -72,8 +67,7 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
   letter-spacing: 0.05em;
 }
 
-.markdown-rendered h6,
-.HyperMD-header-6 {
+#{target.sel(".markdown-rendered h6", ".markdown-rendered h6, .HyperMD-header-6")} {
   font-family: var(--h6-font);
   font-size: var(--h6-size);
   font-weight: var(--h6-weight);
@@ -84,23 +78,20 @@ body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller {
 }
 
 /* Latin true ET Book Italic + CJK upright Kaiti (zero synthetic slant) */
-.markdown-rendered em,
-.markdown-rendered i,
-.markdown-rendered cite,
-.cm-s-obsidian span.cm-em {
+#{target.sel(".markdown-rendered em, .markdown-rendered i, .markdown-rendered cite", ".markdown-rendered em, .markdown-rendered i, .markdown-rendered cite, .cm-s-obsidian span.cm-em")} {
   font-family: var(--wf-font-italic);
   font-style: italic;
 }
 
-.markdown-rendered strong,
-.markdown-rendered b,
-.cm-s-obsidian span.cm-strong {
+#{target.sel(".markdown-rendered strong, .markdown-rendered b", ".markdown-rendered strong, .markdown-rendered b, .cm-s-obsidian span.cm-strong")} {
   font-weight: 700;
 }
 
-/* Quiet monospace Markdown formatting tokens in Live Preview */
-.cm-s-obsidian span.cm-formatting {
-  font-family: var(--wf-font-mono);
-  font-style: normal;
-  color: var(--text-faint);
+@if not target.$publish {
+  /* Quiet monospace Markdown formatting tokens in Live Preview */
+  .cm-s-obsidian span.cm-formatting {
+    font-family: var(--wf-font-mono);
+    font-style: normal;
+    color: var(--text-faint);
+  }
 }

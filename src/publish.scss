@@ -1,6 +1,7 @@
 /*
- * Publish lightweight entry (omits Base64 fonts and desktop app chrome).
+ * Publish lightweight entry (omits Base64 fonts, desktop/mobile App chrome, and CM6 editor rules).
  */
+@use "00-tokens/build-target" with ($publish: true);
 @use "00-tokens/primitives";
 @use "00-tokens/typography";
 @use "00-tokens/obsidian-map";
@@ -16,5 +17,5 @@
 @use "40-blocks/tags-tasks-lists";
 @use "40-blocks/fullwidth-media";
 @use "60-utilities/cssclasses";
-@use "60-utilities/print-and-mobile";
+@use "60-utilities/print";
 @use "60-utilities/publish-layout";

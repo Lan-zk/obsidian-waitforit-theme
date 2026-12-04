@@ -3,6 +3,8 @@
  * Booktabs academic three-rule tables (`tabular-nums`, zero vertical borders)
  * and unboxed Properties metadata ledger.
  */
+@use "../00-tokens/build-target" as target;
+
 body {
   /* Booktabs table variables */
   --table-background: transparent;
@@ -19,72 +21,76 @@ body {
   --table-header-weight: 600;
   --table-selection-border-radius: 0px;
 
-  /* Properties Ledger variables */
-  --metadata-background: transparent;
-  --metadata-border-width: 0px;
-  --metadata-border-radius: 0px;
-  --metadata-divider-width: 1px;
-  --metadata-divider-color: var(--background-modifier-border);
-  --metadata-divider-color-hover: var(--background-modifier-border);
-  --metadata-divider-color-focus: var(--text-muted);
-  --metadata-property-radius: 0px;
-  --metadata-property-radius-hover: 0px;
-  --metadata-property-radius-focus: 0px;
-  --metadata-property-background: transparent;
-  --metadata-property-background-hover: transparent;
-  --metadata-label-font: var(--wf-font-ui);
-  --metadata-label-text-color: var(--text-muted);
-  --metadata-input-font: var(--wf-font-prose);
+  @if not target.$publish {
+    /* Properties Ledger variables */
+    --metadata-background: transparent;
+    --metadata-border-width: 0px;
+    --metadata-border-radius: 0px;
+    --metadata-divider-width: 1px;
+    --metadata-divider-color: var(--background-modifier-border);
+    --metadata-divider-color-hover: var(--background-modifier-border);
+    --metadata-divider-color-focus: var(--text-muted);
+    --metadata-property-radius: 0px;
+    --metadata-property-radius-hover: 0px;
+    --metadata-property-radius-focus: 0px;
+    --metadata-property-background: transparent;
+    --metadata-property-background-hover: transparent;
+    --metadata-label-font: var(--wf-font-ui);
+    --metadata-label-text-color: var(--text-muted);
+    --metadata-input-font: var(--wf-font-prose);
+  }
 }
 
 /* 1. Booktabs Three-Rule Tables (Reading View & Live Preview) */
-:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) table {
+#{target.sel(".markdown-rendered table", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) table")} {
   border-collapse: collapse;
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) :is(th, td) {
+#{target.sel(".markdown-rendered :is(th, td)", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) :is(th, td)")} {
   padding: 0.45rem 0.75rem;
   border: 0;
 }
 
 /* Rule 1 (Top heavy rule) + Rule 2 (Mid header rule) */
-:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:first-child > th {
+#{target.sel(".markdown-rendered thead tr:first-child > th", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:first-child > th")} {
   border-top: 1.5px solid var(--text-normal);
 }
 
-:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:last-child > th {
+#{target.sel(".markdown-rendered thead tr:last-child > th", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) thead tr:last-child > th")} {
   border-bottom: 1px solid var(--text-muted);
 }
 
 /* Rule 3 (Bottom heavy rule) */
-:is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) tbody tr:last-child > td {
+#{target.sel(".markdown-rendered tbody tr:last-child > td", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) tbody tr:last-child > td")} {
   border-bottom: 1.5px solid var(--text-normal);
 }
 
-/* 2. Properties Colophon Ledger (`.metadata-container`) */
-.metadata-container {
-  margin-block: 0.25rem 1.65rem;
-  padding-block: 0.4rem;
-  border-block: 1px solid var(--background-modifier-border);
-  background: transparent;
-}
+@if not target.$publish {
+  /* 2. Properties Colophon Ledger (`.metadata-container`) */
+  .metadata-container {
+    margin-block: 0.25rem 1.65rem;
+    padding-block: 0.4rem;
+    border-block: 1px solid var(--background-modifier-border);
+    background: transparent;
+  }
 
-.metadata-properties-heading {
-  margin-bottom: 0.25rem;
-  font-family: var(--wf-font-ui);
-  font-size: 0.76rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+  .metadata-properties-heading {
+    margin-bottom: 0.25rem;
+    font-family: var(--wf-font-ui);
+    font-size: 0.76rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
 
-.metadata-add-button {
-  padding-inline: 0;
-  font-family: var(--wf-font-ui);
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  .metadata-add-button {
+    padding-inline: 0;
+    font-family: var(--wf-font-ui);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
 }

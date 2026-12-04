@@ -1,0 +1,157 @@
+/*
+ * 60-utilities/_print.scss
+ * D-3 `@media print` A4 Tufte Two-Column Handout (`body.wf-print-single` opt-in single-column).
+ */
+@use "../00-tokens/build-target" as target;
+
+$rv-print-scope: target.sel(".markdown-preview-view", ":is(.print .markdown-preview-view, .markdown-preview-view)");
+
+@media print {
+  #{target.sel("body", "body, .print .markdown-preview-view")} {
+    --wf-paper: #ffffff;
+    --wf-ink: #1f1e1c;
+    --text-normal: #1f1e1c;
+    --text-muted: rgb(31 30 28 / 0.66);
+    --background-primary: #ffffff;
+    --background-modifier-border: rgb(31 30 28 / 0.22);
+    background: #ffffff;
+    color: #1f1e1c;
+    font-size: 10.5pt;
+  }
+
+  @if not target.$publish {
+    body::before,
+    body::after,
+    .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before,
+    .workspace-ribbon,
+    .workspace-tab-header-container,
+    .view-header,
+    .status-bar,
+    .mod-left-split,
+    .mod-right-split {
+      display: none;
+    }
+  }
+
+  /* Pagination guards */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  pre,
+  blockquote,
+  table,
+  img,
+  .callout {
+    break-inside: avoid;
+  }
+
+  /* Plain wash and six-color Mineral highlights must keep their ink on paper */
+  #{target.sel(".markdown-rendered mark", ":is(.markdown-rendered, .print) mark")} {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
+  body:not(.wf-print-single) #{$rv-print-scope} .markdown-preview-sizer {
+    width: 63%;
+    max-width: none;
+    margin-inline: 0 auto;
+  }
+
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow print RV wrapper */
+  body:not(.wf-print-single) #{$rv-print-scope} .markdown-preview-sizer > div:has(> .callout[data-callout="margin"]) {
+    display: inline;
+  }
+
+  body:not(.wf-print-single) #{$rv-print-scope} .callout[data-callout="margin"],
+  body:not(.wf-print-single) #{$rv-print-scope} :is(.sidenote, .marginnote) {
+    display: block;
+    float: right;
+    clear: right;
+    width: 48%;
+    margin-inline: 0 -56%;
+    margin-block: 0.1rem 0.75rem;
+    padding: 0;
+    border: 0;
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+
+  body:not(.wf-print-single) #{$rv-print-scope} .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title,
+  body:not(.wf-print-single) #{$rv-print-scope} .wf-margin-toggle:not(.sidenote-number) {
+    display: none;
+  }
+
+  body:not(.wf-print-single) #{$rv-print-scope} .wf-margin-toggle.sidenote-number {
+    font-size: 0;
+  }
+
+  body:not(.wf-print-single) #{$rv-print-scope} .sidenote::before {
+    content: counter(wf-sidenote) ".\00a0";
+  }
+
+  /* Fullwidth blocks span across both prose and right margin columns on A4 (`63% * 1.56 = 98.3%`) */
+  body:not(.wf-print-single) #{$rv-print-scope}:is(.table-wide, .fullwidth, .wide, .cards) :is(.el-table, table),
+  body:not(.wf-print-single) #{$rv-print-scope} :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
+    clear: both;
+    width: 156%;
+    max-width: none;
+    inset-inline-start: 0;
+  }
+
+  .markdown-rendered.cards table {
+    break-inside: auto;
+  }
+
+  @if not target.$publish {
+    .workspace {
+      background: #ffffff;
+    }
+
+    /* Nested embeds & cards stay inline even when printed */
+    body :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout.callout[data-callout="margin"], .sidenote.sidenote, .marginnote.marginnote) {
+      float: none;
+      clear: none;
+      width: 100%;
+      margin-inline: 0;
+      padding: 0.1rem 0 0.1rem 0.85rem;
+      border-inline-start: 1px solid var(--background-modifier-border);
+    }
+
+    /* D-3 Opt-in (B): Symmetric Centered Single-Column Manuscript (`body.wf-print-single`) */
+    body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .markdown-preview-sizer {
+      width: 84%;
+      max-width: none;
+      margin-inline: auto;
+    }
+
+    body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) :is(.callout[data-callout="margin"], .sidenote, .marginnote) {
+      display: block;
+      float: none;
+      clear: none;
+      width: 100%;
+      margin-inline: 0;
+      margin-block: 0.35rem 0.55rem;
+      padding: 0.1rem 0 0.1rem 0.85rem;
+      border-inline-start: 1px solid var(--background-modifier-border);
+      font-size: 8.5pt;
+      line-height: 1.5;
+    }
+
+    body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle:not(.sidenote-number) {
+      display: none;
+    }
+
+    body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .wf-margin-toggle.sidenote-number {
+      font-size: 0;
+    }
+
+    body.wf-print-single :is(.print .markdown-preview-view, .markdown-preview-view) .sidenote::before {
+      content: counter(wf-sidenote) ".\00a0";
+    }
+  }
+}

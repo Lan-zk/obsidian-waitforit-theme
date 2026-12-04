@@ -3,6 +3,8 @@
  * Blockquotes, `span.newthought`, inverted `> [!epigraph] — Attribution`,
  * and unboxed 2px Mineral Ink hairline Callouts.
  */
+@use "../00-tokens/build-target" as target;
+
 body {
   --blockquote-border-thickness: 1px;
   --blockquote-border-color: var(--background-modifier-border);
@@ -14,8 +16,7 @@ body {
 }
 
 /* 1. Editorial Blockquotes (ET Book Italic + upright CJK Kaiti) */
-.markdown-rendered blockquote,
-.cm-s-obsidian .HyperMD-quote {
+#{target.sel(".markdown-rendered blockquote", ".markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote")} {
   font-family: var(--wf-font-italic);
   font-style: italic;
   color: var(--text-normal);

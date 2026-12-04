@@ -3,6 +3,8 @@
  * Unboxed top/bottom 1px hairline code blocks, subtle inline code & keycaps,
  * and D-2a Duo-Ink syntax typography (default) with `body.wf-syntax-mineral` switch.
  */
+@use "../00-tokens/build-target" as target;
+
 body {
   --code-background: transparent;
   --code-border-width: 0px;
@@ -56,43 +58,41 @@ body.wf-syntax-mineral {
   line-height: 1.58;
 }
 
-/* 2. Fenced Code Blocks — Live Preview */
-.cm-s-obsidian div.HyperMD-codeblock-bg {
-  background-color: transparent;
-  border-inline: 0;
-}
+@if not target.$publish {
+  /* 2. Fenced Code Blocks — Live Preview */
+  .cm-s-obsidian div.HyperMD-codeblock-bg {
+    background-color: transparent;
+    border-inline: 0;
+  }
 
-.cm-s-obsidian div.HyperMD-codeblock-begin-bg {
-  border-top: 1px solid var(--background-modifier-border);
-  border-radius: 0;
-}
+  .cm-s-obsidian div.HyperMD-codeblock-begin-bg {
+    border-top: 1px solid var(--background-modifier-border);
+    border-radius: 0;
+  }
 
-.cm-s-obsidian div.HyperMD-codeblock-end-bg {
-  border-bottom: 1px solid var(--background-modifier-border);
-  border-radius: 0;
+  .cm-s-obsidian div.HyperMD-codeblock-end-bg {
+    border-bottom: 1px solid var(--background-modifier-border);
+    border-radius: 0;
+  }
 }
 
 /* 3. Typographic Syntax Role Differentiation (Duo-Ink weight & slant) */
-.markdown-rendered code :is(.token.keyword, .token.important, .token.atrule),
-.cm-s-obsidian :is(.cm-keyword, .cm-strong.HyperMD-codeblock) {
+#{target.sel(".markdown-rendered code :is(.token.keyword, .token.important, .token.atrule)", ".markdown-rendered code :is(.token.keyword, .token.important, .token.atrule), .cm-s-obsidian :is(.cm-keyword, .cm-strong.HyperMD-codeblock)")} {
   font-weight: 700;
 }
 
-.markdown-rendered code .token.comment,
-.cm-s-obsidian .cm-comment {
+#{target.sel(".markdown-rendered code .token.comment", ".markdown-rendered code .token.comment, .cm-s-obsidian .cm-comment")} {
   font-style: italic;
   color: var(--code-comment);
 }
 
-body:not(.wf-syntax-mineral) .markdown-rendered code .token.function,
-body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee {
+#{target.sel("body:not(.wf-syntax-mineral) .markdown-rendered code .token.function", "body:not(.wf-syntax-mineral) .markdown-rendered code .token.function, body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee")} {
   text-decoration: underline 1px var(--background-modifier-border);
   text-underline-offset: 3px;
 }
 
 /* 4. Inline Code & Keycaps */
-.markdown-rendered :not(pre) > code,
-.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+#{target.sel(".markdown-rendered :not(pre) > code", ".markdown-rendered :not(pre) > code, .cm-s-obsidian span.cm-inline-code:not(.cm-formatting)")} {
   padding: 0.08em 0.32em;
   border: 0;
   border-radius: 0;
@@ -102,8 +102,7 @@ body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee {
   color: var(--text-normal);
 }
 
-.markdown-rendered kbd,
-.cm-s-obsidian kbd {
+#{target.sel(".markdown-rendered kbd", ".markdown-rendered kbd, .cm-s-obsidian kbd")} {
   padding: 0.06em 0.36em;
   border: 1px solid var(--background-modifier-border);
   border-bottom-width: 2px;

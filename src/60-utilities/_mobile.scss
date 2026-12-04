@@ -1,0 +1,89 @@
+/*
+ * 60-utilities/_mobile.scss
+ * Mobile Ergonomics & Safe-Area Insets (`.is-mobile`, `.is-phone`, `T4-09`, `T4-12`).
+ */
+body.is-mobile {
+  --wf-chrome-idle-opacity: 0.92;
+  --wf-chrome-active-opacity: 1;
+  --checkbox-size: 1.05rem;
+}
+
+body.is-phone {
+  --inline-title-size: 1.65rem;
+  --h1-size: 1.52rem;
+  --h2-size: 1.28rem;
+  --h3-size: 1.12rem;
+}
+
+body.is-phone .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]),
+body.is-phone .workspace-leaf-content[data-type="waitforit-book-reader"].wf-reader-is-single {
+  --wf-veil-size-x: 96%;
+  --wf-veil-alpha-mid: 0.97;
+  --wf-veil-alpha-far: 0.88;
+  --wf-veil-alpha-near: 0.62;
+}
+
+body.is-phone :is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) :is(th, td) {
+  padding: 0.35rem 0.5rem;
+}
+
+body.is-mobile .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-sizer, .cm-content) {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-mobile .workspace-leaf-content[data-type]:not([data-type="waitforit-book-reader"], [data-type="markdown"]) > .view-content {
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-mobile.wf-focus-mode .view-header {
+  display: flex;
+  opacity: 0.38;
+}
+
+body.is-mobile.wf-focus-mode .mobile-navbar {
+  opacity: 0.38;
+}
+
+body.is-mobile.wf-focus-mode :is(.view-header, .mobile-navbar):is(:active, :focus-within) {
+  opacity: 1;
+}
+
+body.is-mobile :is(.view-header, .mobile-navbar) {
+  background-color: var(--background-primary);
+  border-color: var(--background-modifier-border);
+}
+
+body.is-mobile .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-header {
+  position: var(--view-header-position, absolute);
+  z-index: var(--layer-cover, 5);
+}
+
+body.is-mobile.is-floating-nav .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-header {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+body.is-phone .mobile-navbar-action,
+body.is-mobile .clickable-icon:not(
+  .wf-reader-status .clickable-icon,
+  .wf-reader-search .clickable-icon,
+  .wf-reader-fn-pop .clickable-icon,
+  .wf-anno-note-pop .clickable-icon,
+  .wf-md-toc-card .clickable-icon,
+  .copy-code-button
+) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+body.is-mobile .wf-margin-toggle {
+  display: inline-block;
+  padding: 0.35em 0.32em;
+  margin: -0.35em -0.14em;
+  line-height: 1;
+}
+
+body.is-mobile :is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout[data-callout="margin"].is-collapsible > .callout-title {
+  min-height: 44px;
+  padding-block: 0.45rem;
+}

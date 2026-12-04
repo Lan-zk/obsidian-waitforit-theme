@@ -2,6 +2,8 @@
  * 30-prose/_selection-and-search.scss
  * Soft ink wash selection, Mineral Ink highlights (plain wash + native six-color), and search match underline.
  */
+@use "../00-tokens/build-target" as target;
+
 ::selection {
   background-color: var(--text-selection);
   color: inherit;
@@ -16,86 +18,37 @@ mark,
   box-decoration-break: clone;
 }
 
-/* Zero inline padding in CM6 keeps multi-span highlight fragments seamless */
-.cm-s-obsidian span.cm-highlight {
-  background-color: var(--text-highlight-bg);
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
-}
-
 /*
  * Obsidian 1.14+ native six-color highlights (`==🔴text==` emoji syntax).
- * Reading view emits `mark[data-highlight="red"]`; Live Preview `.cm-highlight-red`.
+ * Reading view emits `mark[data-highlight="red"]`.
  */
-.cm-s-obsidian :is(
-  span.cm-highlight-red,
-  span.cm-highlight-orange,
-  span.cm-highlight-yellow,
-  span.cm-highlight-green,
-  span.cm-highlight-blue,
-  span.cm-highlight-purple
-) {
-  color: var(--text-normal);
-  border-radius: 0;
-  padding-inline: 0;
-}
-
 @each $name in ("red", "orange", "yellow", "green", "blue", "purple") {
   mark[data-highlight="#{$name}"],
-  .markdown-rendered mark[data-highlight="#{$name}"],
-  .cm-s-obsidian span.cm-highlight-#{$name} {
+  .markdown-rendered mark[data-highlight="#{$name}"] {
     background-color: color-mix(in oklch, var(--wf-hl-#{$name}) var(--wf-hl-strength), transparent);
   }
 }
 
-/* Keep Live Preview `==` syntax markers quiet instead of inheriting full highlight ink */
-.cm-s-obsidian span.cm-formatting-highlight {
-  color: var(--text-faint);
-}
-
-/* Editorial ink underline for <u> annotations across Reading View and Book Reader */
-.markdown-rendered u,
-.wf-reader-content u {
+/* Editorial ink underline for <u> annotations across Reading View */
+.markdown-rendered u {
   text-decoration-line: underline;
   text-decoration-thickness: 1.25px;
   text-decoration-color: color-mix(in oklch, var(--wf-ink) 62%, transparent);
   text-underline-offset: 0.22em;
 }
 
-/* E-Ink: add a fine dotted baseline on keyed six-color highlights so they stay distinct from plain wash */
-body.e-ink :is(mark[data-highlight], .markdown-rendered mark[data-highlight]),
-body.e-ink .cm-s-obsidian :is(
-  span.cm-highlight-red,
-  span.cm-highlight-orange,
-  span.cm-highlight-yellow,
-  span.cm-highlight-green,
-  span.cm-highlight-blue,
-  span.cm-highlight-purple
-):not(.cm-formatting) {
-  border-bottom: 1px dotted color-mix(in oklch, var(--wf-ink) 46%, transparent);
-}
+@if not target.$publish {
+  /* E-Ink: add a fine dotted baseline on keyed six-color highlights so they stay distinct from plain wash */
+  body.e-ink :is(mark[data-highlight], .markdown-rendered mark[data-highlight]) {
+    border-bottom: 1px dotted color-mix(in oklch, var(--wf-ink) 46%, transparent);
+  }
 
-.search-result-file-matched-text,
-.markdown-rendered .search-highlight > div,
-.cm-s-obsidian .cm-searchMatch,
-mark.wf-reader-hit {
-  background-color: var(--wf-search-match-bg);
-  color: var(--text-normal);
-  border-bottom: 1px solid var(--wf-search-match-line);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-mark.wf-reader-hit {
-  padding-inline: 0;
-}
-
-.wf-reader-content.markdown-rendered mark.wf-reader-hit {
-  background-color: var(--wf-search-match-bg);
-  color: var(--text-normal);
-  border-bottom: 1px solid var(--wf-search-match-line);
-  border-radius: 0;
-  padding-inline: 0;
-  box-shadow: none;
+  .search-result-file-matched-text,
+  .markdown-rendered .search-highlight > div {
+    background-color: var(--wf-search-match-bg);
+    color: var(--text-normal);
+    border-bottom: 1px solid var(--wf-search-match-line);
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
