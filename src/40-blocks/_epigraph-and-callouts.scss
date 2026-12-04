@@ -116,6 +116,22 @@ body {
   --wf-callout-ink: var(--color-purple);
 }
 
+.markdown-rendered .callout:is([data-callout="math"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="proof"]) {
+  --wf-callout-ink: var(--text-normal);
+}
+
+.markdown-rendered .callout:is([data-callout="theorem"], [data-callout="lemma"]) > .callout-content {
+  font-family: var(--wf-font-italic);
+  font-style: italic;
+}
+
+.markdown-rendered .callout[data-callout="proof"] > .callout-content > p:last-child::after {
+  content: "\00a0□";
+  font-style: normal;
+  color: var(--text-muted);
+  float: inline-end;
+}
+
 .markdown-rendered .callout:not([data-callout="margin"], [data-callout="epigraph"]) > .callout-title {
   gap: 0.4em;
   font-family: var(--wf-font-ui);

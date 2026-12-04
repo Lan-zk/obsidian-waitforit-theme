@@ -155,16 +155,18 @@ body:not(.wf-task-strike) input[type="checkbox"]:checked {
   border-top: 1px solid var(--hr-color);
 }
 
-#{target.sel("body.wf-hr-asterism .markdown-rendered hr", "body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)")} {
-  width: 100%;
-  max-width: none;
-  border-top: 0;
-  text-align: center;
-}
+@if not target.$publish {
+  body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr) {
+    width: 100%;
+    max-width: none;
+    border-top: 0;
+    text-align: center;
+  }
 
-#{target.sel("body.wf-hr-asterism .markdown-rendered hr::after", "body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)::after")} {
-  content: "\00b7\2003\00b7\2003\00b7";
-  font-family: var(--wf-font-prose);
-  font-size: 1rem;
-  color: var(--text-muted);
+  body.wf-hr-asterism :is(.markdown-rendered hr, .markdown-source-view.mod-cm6 .hr > hr)::after {
+    content: "\00b7\2003\00b7\2003\00b7";
+    font-family: var(--wf-font-prose);
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
 }

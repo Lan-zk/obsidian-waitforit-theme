@@ -1,0 +1,70 @@
+/* Waitforit Official Snippet: wf-semantic-checkboxes */
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task="/"].task-list-item-checkbox:checked,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task="/"] > input.task-list-item-checkbox {
+  background: linear-gradient(135deg, var(--wf-ink, var(--text-normal)) 50%, transparent 50%);
+  border-color: var(--wf-ink, var(--text-normal));
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task="-"],
+:is(.markdown-rendered, .cm-s-obsidian) .HyperMD-task-line[data-task="-"] {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task="-"].task-list-item-checkbox,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task="-"] > input.task-list-item-checkbox {
+  background-color: transparent;
+  border-color: var(--text-faint);
+  position: relative;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task="-"].task-list-item-checkbox::after,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task="-"] > input.task-list-item-checkbox::after {
+  content: "";
+  position: absolute;
+  inset: 50% 2px auto 2px;
+  height: 1px;
+  background-color: var(--text-faint);
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task=">"].task-list-item-checkbox,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task=">"] > input.task-list-item-checkbox {
+  background-color: transparent;
+  border-color: var(--color-blue, var(--wf-ink));
+  position: relative;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task=">"].task-list-item-checkbox::after,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task=">"] > input.task-list-item-checkbox::after {
+  content: "›";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78em;
+  line-height: 1;
+  color: var(--color-blue, var(--wf-ink));
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task="?"].task-list-item-checkbox,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task="?"] > input.task-list-item-checkbox {
+  background-color: transparent;
+  border-color: var(--color-orange, var(--wf-ink));
+  position: relative;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) input[data-task="?"].task-list-item-checkbox::after,
+:is(.markdown-rendered, .cm-s-obsidian) li[data-task="?"] > input.task-list-item-checkbox::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7em;
+  line-height: 1;
+  color: var(--color-orange, var(--wf-ink));
+}

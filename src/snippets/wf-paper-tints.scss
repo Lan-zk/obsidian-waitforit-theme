@@ -1,0 +1,28 @@
+/*
+ * Waitforit Official Snippet — Extended Paper Tints
+ * Optional per-note classes or body tints:
+ *   cssclasses: [tint-warm-xuan]   -> Warm antique Xuan paper (#F6F1E5)
+ *   cssclasses: [tint-bamboo]      -> Quiet celadon bamboo tint (#F3F5EF)
+ *   Dark soft slate variant via body.theme-dark.wf-tint-night-slate
+ */
+.theme-light .markdown-reading-view.tint-warm-xuan,
+.theme-light .markdown-source-view.tint-warm-xuan {
+  --wf-paper: #f6f1e5;
+  --wf-veil-rgb: 246 241 229;
+  --background-primary: #f6f1e5;
+}
+
+.theme-light .markdown-reading-view.tint-bamboo,
+.theme-light .markdown-source-view.tint-bamboo {
+  --wf-paper: #f3f5ef;
+  --wf-veil-rgb: 243 245 239;
+  --background-primary: #f3f5ef;
+}
+
+.theme-dark.wf-tint-night-slate,
+.theme-dark .markdown-reading-view.tint-night-slate,
+.theme-dark .markdown-source-view.tint-night-slate {
+  --wf-paper: #232527;
+  --wf-veil-rgb: 35 37 39;
+  --background-primary: #232527;
+}

@@ -6,7 +6,7 @@ import stylelint from "stylelint";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const BUDGETS = {
-  maxThemeBytes: 240 * 1024, // 240 KB safe waterline (<= 250 KB store hard cap)
+  maxThemeBytes: 225 * 1024, // 225 KB Wave 2 waterline (<= 250 KB store hard cap)
   maxPublishBytes: 32 * 1024, // 32 KB Publish lightweight cap
   maxHasCount: 8,             // <= 8 :has() selectors across entire theme
   maxStyleSettings: 35,       // <= 35 Style Settings controls

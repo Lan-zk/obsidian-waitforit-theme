@@ -1,0 +1,23 @@
+/* Waitforit Official Snippet: wf-paper-tints */
+
+.theme-light .markdown-reading-view.tint-warm-xuan,
+.theme-light .markdown-source-view.tint-warm-xuan {
+  --wf-paper: #f6f1e5;
+  --wf-veil-rgb: 246 241 229;
+  --background-primary: #f6f1e5;
+}
+
+.theme-light .markdown-reading-view.tint-bamboo,
+.theme-light .markdown-source-view.tint-bamboo {
+  --wf-paper: #f3f5ef;
+  --wf-veil-rgb: 243 245 239;
+  --background-primary: #f3f5ef;
+}
+
+.theme-dark.wf-tint-night-slate,
+.theme-dark .markdown-reading-view.tint-night-slate,
+.theme-dark .markdown-source-view.tint-night-slate {
+  --wf-paper: #232527;
+  --wf-veil-rgb: 35 37 39;
+  --background-primary: #232527;
+}

@@ -39,6 +39,18 @@ body {
   color: var(--text-muted);
 }
 
+/* `cssclasses: [bases-plain]` suppresses toolbar headers inside embedded Bases blocks */
+.bases-plain :is(.bases-header, .bases-toolbar),
+.markdown-rendered.bases-plain :is(.bases-header, .bases-toolbar) {
+  display: none;
+}
+
+.bases-plain .bases-view,
+.markdown-rendered.bases-plain .bases-view {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* 2. Dataview — Booktabs Tables & Quiet Task/List Blocks */
 .block-language-dataview .table-view-table {
   width: 100%;

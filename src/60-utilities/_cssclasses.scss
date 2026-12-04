@@ -7,7 +7,7 @@
 
 @container wf-leaf (min-width: 50rem) {
   /* Reading View wide tables & cards grids (Q15) */
-  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table {
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .el-table {
     clear: both;
     position: relative;
     width: var(--wf-fullwidth);
@@ -16,7 +16,7 @@
     overflow-x: auto;
   }
 
-  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .el-table > table {
+  .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .el-table > table {
     width: 100%;
   }
 
@@ -26,7 +26,7 @@
      * preserves Obsidian's `--table-drag-handle-size` padding vs negative margin) so
      * `.cm-content > [contenteditable=false] { contain: paint !important }` never clips it.
      */
-    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget {
+    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .cm-embed-block.cm-table-widget {
       clear: both;
       box-sizing: content-box;
       position: relative;
@@ -35,19 +35,19 @@
       inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
     }
 
-    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper {
+    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .cm-embed-block.cm-table-widget > .table-wrapper {
       width: 100%;
       max-width: none;
       overflow-x: auto;
     }
 
-    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards) .cm-embed-block.cm-table-widget > .table-wrapper table {
+    .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .cm-embed-block.cm-table-widget > .table-wrapper table {
       width: 100%;
     }
   }
 
   /* Per-note wide images */
-  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed")} {
+  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .cm-content .image-embed")} {
     display: block;
     clear: both;
     position: relative;
@@ -56,7 +56,7 @@
     inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
   }
 
-  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed img", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth) .image-embed img, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth) .cm-content .image-embed img")} {
+  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed img", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed img, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .cm-content .image-embed img")} {
     width: 100%;
     max-width: none;
   }
@@ -70,8 +70,8 @@
 
 /* ECO-01: `cssclasses: [cards]` unboxed top-hairline editorial card grid (Reading View, Publish & unfocused LP) */
 $wf-cards-table: target.sel(
-  ".markdown-rendered.cards table:not(:is(.markdown-embed, .callout) table)",
-  ":is(.markdown-rendered.cards, .markdown-source-view.mod-cm6.cards .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table)"
+  ".markdown-rendered.cards:not(.override) table:not(:is(.markdown-embed, .callout) table)",
+  ":is(.markdown-rendered.cards:not(.override), .markdown-source-view.mod-cm6.cards:not(.override) .cm-embed-block.cm-table-widget:not(.cm-active, :focus-within)) table:not(:is(.markdown-embed, .callout, .hover-popover, .popover, .canvas-node) table)"
 );
 
 #{$wf-cards-table} {
