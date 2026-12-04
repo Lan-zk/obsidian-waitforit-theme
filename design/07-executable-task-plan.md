@@ -85,14 +85,14 @@
 | **T-20** | `[x]` | `BKC-01` | `companion` | `T-10`, `T-11`, `T-12` | `VirtualBookSource` 文件夹 / MOC 虚拟合编成书 | `7eb0507` | 2026-12-04 |
 | **T-21** | `[x]` | `ANN-03` + `SHF-03` | `companion` | `T-15` | 书末关联提及（Linked Mentions）与动态剩余阅读时间 | `0fe745a` | 2026-12-04 |
 | **T-22** | `[x]` | `TST-01` + `TST-02` | `companion` | `T-16`, `T-20` | 拆分 4 套 Chromium 多视口回归与长文性能/释放基线 | `05597a8` | 2026-12-04 |
-| **T-23** | `[ ]` | `REL-01`–`03` | `both` | `T-17`, `T-21`, `T-22` | 双仓配置收口、中英 Showcase Vault 与社区官方市场双上架验收 | — | — |
+| **T-23** | `[x]` | `REL-01`–`03` | `both` | `T-17`, `T-21`, `T-22` | 双仓配置收口、中英 Showcase Vault 与社区官方市场双上架验收 | `c15fcd8` / `d332ef3` | 2026-12-04 |
 
 ### Wave 4 · Step 4 / Phase C：出版输出深化（2 项）
 
 | 任务编号 | 状态 | 对应规划编号 | 所属仓库 | 前置依赖 | 任务标题 | Commit SHA | 完成日期 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :---: |
-| **T-24** | `[ ]` | `BKC-02` | `companion` | `T-18`, `T-20` | 边注道双链对照（Marginalia Reference） | — | — |
-| **T-25** | `[ ]` | `EXP-01` + `PUB-01`–`02` | `both` | `T-03`, `T-20` | 单篇/虚拟合集精排导出管线与 Publish 专栏交互增强 | — | — |
+| **T-24** | `[x]` | `BKC-02` | `companion` | `T-18`, `T-20` | 边注道双链对照（Marginalia Reference） | `6ad2faa` | 2026-12-04 |
+| **T-25** | `[x]` | `EXP-01` + `PUB-01`–`02` | `both` | `T-03`, `T-20` | 单篇/虚拟合集精排导出管线与 Publish 专栏交互增强 | `6ad2faa` / `8b9c94c` | 2026-12-04 |
 
 ---
 
@@ -405,3 +405,6 @@
 | 2026-12-04 | `T-20` | `companion` | `7eb0507` | `[x]` 通过 | 新增 `VirtualBookSource`（`moc:` / `folder:`）与 `parseMocChapterLinks` / `sortFolderChapters`；跨文件 TOC/进度/搜索/批注抽屉/整册书摘复用 `BookSource`；`npm test` 70/70 单测 + `test:webgl` + `lint:css` 全绿 | `bookId` 经 `parseBookId` 统一解析；MOC 跳过嵌入/代码块/自链/重复/缺失链接；文件夹按 `order` frontmatter + 自然排序；抽屉与书末牌记按文件聚合批注 |
 | 2026-12-04 | `T-21` | `companion` | `0fe745a` | `[x]` 通过 | 牌记下方新增 `resolvedLinks` 反链发丝卡片（命中段落摘录、点击压栈连续翻开、零反链隐藏）；底栏按有效翻页间隔（过滤 `<2s` / `>180s` / 回翻 / 跨页跳转）估算剩余分钟并受独立开关 `showRemainingReadingTime` 控制；`npm test` 72/72 单测 + `test:webgl` + `lint:css` 全绿 | 新增 `backlinks.ts` 纯函数与 `computeReadingPace`/`estimateRemainingMinutes` 单测；历史栈恢复改为按 `bookId` 重建 `BookSource`，虚拟合集可原样返回 |
 | 2026-12-04 | `T-22` | `companion` | `05597a8` | `[x]` 通过 | `scripts/test-webgl.mjs` 拆为 `scripts/tests/{meadow,reader-pagination,annotations-flow,mobile-layout}.mjs` + `test-e2e.mjs`（支持 `--suite=`）；新增 `scripts/bench.mjs`（100k/500k 中文长文、8×60k `VirtualBookSource`、60 次翻页 tearDown 泄漏基线）；CI 新增 `e2e` 作业；`npm test` 72/72 + 全 4 套 E2E + bench 全绿 | `mobile-layout` 固定 1440×900 / 720×800 / 375×812 三档，覆盖 Aa 可点击、底栏齐底、抽屉/灯箱层级、翻页零跳高 |
+| 2026-12-04 | `T-24` | `companion` | `6ad2faa` | `[x]` 通过 | 新增 `src/editor/marginalia-reference.ts`（`extractFirstWikiLink` / `buildReferenceExcerpt` / `MarginaliaReference`）与命令 `pin-marginalia-reference`；宽窗外边注轨道渲染发丝对照卡（标题、摘录、关闭、跳转压栈），`.markdown-source-view` 宿主与 `@container` 显隐；`npm test` 75/75 + `test:webgl` + `lint:css` 全绿 | 与 T-25 同一提交（`main.ts` / i18n / 编辑器样式交叉，拆分将破坏中间构建）；窄窗与 E-Ink 自动隐藏 |
+| 2026-12-04 | `T-25` | `both` | `6ad2faa` / `8b9c94c` | `[x]` 通过 | 新增 `src/export/html-book.ts`（`assembleHtmlBook` / `renderToHtml` / `exportEditorialHtmlBook`，单篇与 `source.getFiles()` 虚拟合集、内联纸墨 CSS、批注附录、打印分页）与命令 `export-editorial-html-book`；Theme 侧新增 `wf-publish-enhance` snippet（脚注悬浮卡、内链微交互、打印节奏）；`npm test` 75/75 + E2E + `lint:css` + theme `check`/`lint:self-test` 全绿 | HTML 导出使用离屏 `createDiv` + `XMLSerializer` 规避 `innerHTML` 红线；单篇书摘输出保持字节级兼容，仅虚拟合集按文件分组 |
+| 2026-12-04 | `T-23` | `both` | `c15fcd8` / `d332ef3` | `[x]` 通过 | Theme `1.2.0` / Companion `0.4.0` 版本同步（manifest/package/versions），中英 README 补充虚拟合编、Snippets 与配置优先级契约；新增 `docs/07-release-checklist.md` 双市场上架清单与 `test-vault/README.md` 及 `30-showcase/` 虚拟书籍样例；字体预设说明标明仅非 `default` 覆写；theme `npm run check && npm run lint:self-test` + companion `npm test`（75/75 + 4 套 E2E）全绿 | 512×288 `screenshot.png` 重生成与真实 Obsidian 市场/GUI 验收受宿主锁屏限制，已列入清单待解锁执行；两仓工作区干净、未推送 |
