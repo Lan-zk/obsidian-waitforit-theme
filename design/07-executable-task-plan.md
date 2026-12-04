@@ -53,36 +53,36 @@
 
 | 任务编号 | 状态 | 对应规划编号 | 所属仓库 | 前置依赖 | 任务标题 | Commit SHA | 完成日期 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :---: |
-| **T-01** | `[ ]` | `BUD-01` | `theme` | 无 | 构建压缩与 `stylelint` 展开态校验解耦 | — | — |
-| **T-02** | `[ ]` | `BUD-02` | `theme` | `T-01` | 内嵌字体与纹理资产瘦身审计与优化 | — | — |
-| **T-03** | `[ ]` | `BUD-03` | `theme` | `T-01` | `publish.css` 拆分剥离 App 移动端与 CM6 规则 | — | — |
-| **T-04** | `[ ]` | `BUD-04` | `theme` | `T-01` | 官方 `snippets/` 编译管线与 4 段字节明细报表 | — | — |
-| **T-05** | `[ ]` | `CTR-02` | `companion` | 无 | 修补 `lint.mjs` `i18n.ts` Sentence Case 盲区与双语对称校验 | — | — |
-| **T-06** | `[ ]` | `ARC-01` | `companion` | `T-05` | 拆解 `BookReaderView` 并抽象 `BookSource` 接口 | — | — |
-| **T-07** | `[ ]` | `ARC-02` | `companion` | `T-05` | 拆解 `annotations.ts` 为批注 IR 与双端 `AnnotationHostAdapter` | — | — |
-| **T-08** | `[ ]` | `ARC-03` 边界 + `CSS-01`–`02` | `companion` | `T-05` | 迁出 `src/editor/`、`styles.css` SCSS 模块化与专属令牌收口 | — | — |
-| **T-09** | `[ ]` | `CTR-01` | `both` | `T-04`, `T-08` | 双仓契约 v2 升级与对称校验 | — | — |
+| **T-01** | `[x]` | `BUD-01` | `theme` | 无 | 构建压缩与 `stylelint` 展开态校验解耦 | `99b3541` | 2026-12-04 |
+| **T-02** | `[x]` | `BUD-02` | `theme` | `T-01` | 内嵌字体与纹理资产瘦身审计与优化 | `4a6b08c` | 2026-12-04 |
+| **T-03** | `[x]` | `BUD-03` | `theme` | `T-01` | `publish.css` 拆分剥离 App 移动端与 CM6 规则 | `37e3491` | 2026-12-04 |
+| **T-04** | `[x]` | `BUD-04` | `theme` | `T-01` | 官方 `snippets/` 编译管线与 4 段字节明细报表 | `e283d05` | 2026-12-04 |
+| **T-05** | `[x]` | `CTR-02` | `companion` | 无 | 修补 `lint.mjs` `i18n.ts` Sentence Case 盲区与双语对称校验 | `d2f6eea` | 2026-12-04 |
+| **T-06** | `[x]` | `ARC-01` | `companion` | `T-05` | 拆解 `BookReaderView` 并抽象 `BookSource` 接口 | `5ca1b8d` | 2026-12-04 |
+| **T-07** | `[x]` | `ARC-02` | `companion` | `T-05` | 拆解 `annotations.ts` 为批注 IR 与双端 `AnnotationHostAdapter` | `e2a9fb3` | 2026-12-04 |
+| **T-08** | `[x]` | `ARC-03` 边界 + `CSS-01`–`02` | `companion` | `T-05` | 迁出 `src/editor/`、`styles.css` SCSS 模块化与专属令牌收口 | `44c8aa5` | 2026-12-04 |
+| **T-09** | `[x]` | `CTR-01` | `both` | `T-04`, `T-08` | 双仓契约 v2 升级与对称校验 | `1e2a7f1` / `ed34fa7` | 2026-12-04 |
 
 ### Wave 2 · Step 2 / Phase A：聚焦收尾深读批注闭环 & Theme 1.2（8 项）
 
 | 任务编号 | 状态 | 对应规划编号 | 所属仓库 | 前置依赖 | 任务标题 | Commit SHA | 完成日期 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :---: |
-| **T-10** | `[ ]` | `DAT-01` | `companion` | `T-06` | `data.json` Schema v2 与统一 `bookId` 命名空间 | — | — |
-| **T-11** | `[ ]` | `ANN-01` | `companion` | `T-07`, `T-08` | 批注总览抽屉（Annotations Index） | — | — |
-| **T-12** | `[ ]` | `ANN-02` | `companion` | `T-07` | 一键导出标准 Markdown 书摘笔记（Export Digest） | — | — |
-| **T-13** | `[ ]` | `SHF-01` | `companion` | `T-10` | 书架与一键续读面板（Shelf & Continue Reading） | — | — |
-| **T-14** | `[ ]` | `SHF-02` | `companion` | `T-10` | 显式书签、底部进度条拖拽预览与按章步进 | — | — |
-| **T-15** | `[ ]` | `RDR-01` + `RDR-02` | `companion` | `T-12`, `T-13` | 页内 `Aa` 快速外观浮层与书末牌记（Colophon） | — | — |
-| **T-16** | `[ ]` | `RDR-03` | `companion` | `T-06`, `T-08` | 图片与 Mermaid 纸墨 Lightbox | — | — |
-| **T-17** | `[ ]` | `THM-01` + `THM-02` | `theme` | `T-02`, `T-03`, `T-04` | Theme 1.2 核心排印补齐与首批官方 `snippets/` | — | — |
+| **T-10** | `[x]` | `DAT-01` | `companion` | `T-06` | `data.json` Schema v2 与统一 `bookId` 命名空间 | `535b945` | 2026-12-04 |
+| **T-11** | `[x]` | `ANN-01` | `companion` | `T-07`, `T-08` | 批注总览抽屉（Annotations Index） | `72cf033` | 2026-12-04 |
+| **T-12** | `[x]` | `ANN-02` | `companion` | `T-07` | 一键导出标准 Markdown 书摘笔记（Export Digest） | `2fc4311` | 2026-12-04 |
+| **T-13** | `[x]` | `SHF-01` | `companion` | `T-10` | 书架与一键续读面板（Shelf & Continue Reading） | `edc8b64` | 2026-12-04 |
+| **T-14** | `[x]` | `SHF-02` | `companion` | `T-10` | 显式书签、底部进度条拖拽预览与按章步进 | `03dbfa7` | 2026-12-04 |
+| **T-15** | `[x]` | `RDR-01` + `RDR-02` | `companion` | `T-12`, `T-13` | 页内 `Aa` 快速外观浮层与书末牌记（Colophon） | `9e68006` | 2026-12-04 |
+| **T-16** | `[x]` | `RDR-03` | `companion` | `T-06`, `T-08` | 图片与 Mermaid 纸墨 Lightbox | `8ef64b3` | 2026-12-04 |
+| **T-17** | `[x]` | `THM-01` + `THM-02` | `theme` | `T-02`, `T-03`, `T-04` | Theme 1.2 核心排印补齐与首批官方 `snippets/` | `0767396` | 2026-12-04 |
 
 ### Wave 3 · Step 3 / Phase B：静心写作 × 合编成书 × 社区 1.0 上架（6 项）
 
 | 任务编号 | 状态 | 对应规划编号 | 所属仓库 | 前置依赖 | 任务标题 | Commit SHA | 完成日期 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :---: |
-| **T-18** | `[ ]` | `WRT-01` + `ANN-04` | `companion` | `T-07`, `T-08` | Live Preview 边注快捷写作流与 `[^r-N]` 批注回看增强 | — | — |
-| **T-19** | `[ ]` | `WRT-02` + `WRT-03` | `companion` | `T-08`, `T-09` | 沉浸执笔模式（打字机滚动 + 段落柔光聚焦）与墨迹写作结构仪 | — | — |
-| **T-20** | `[ ]` | `BKC-01` | `companion` | `T-10`, `T-11`, `T-12` | `VirtualBookSource` 文件夹 / MOC 虚拟合编成书 | — | — |
+| **T-18** | `[x]` | `WRT-01` + `ANN-04` | `companion` | `T-07`, `T-08` | Live Preview 边注快捷写作流与 `[^r-N]` 批注回看增强 | `c9b62fd` | 2026-12-04 |
+| **T-19** | `[x]` | `WRT-02` + `WRT-03` | `companion` | `T-08`, `T-09` | 沉浸执笔模式（打字机滚动 + 段落柔光聚焦）与墨迹写作结构仪 | `d94b4cb` | 2026-12-04 |
+| **T-20** | `[x]` | `BKC-01` | `companion` | `T-10`, `T-11`, `T-12` | `VirtualBookSource` 文件夹 / MOC 虚拟合编成书 | `7eb0507` | 2026-12-04 |
 | **T-21** | `[ ]` | `ANN-03` + `SHF-03` | `companion` | `T-15` | 书末关联提及（Linked Mentions）与动态剩余阅读时间 | — | — |
 | **T-22** | `[ ]` | `TST-01` + `TST-02` | `companion` | `T-16`, `T-20` | 拆分 4 套 Chromium 多视口回归与长文性能/释放基线 | — | — |
 | **T-23** | `[ ]` | `REL-01`–`03` | `both` | `T-17`, `T-21`, `T-22` | 双仓配置收口、中英 Showcase Vault 与社区官方市场双上架验收 | — | — |
@@ -383,3 +383,23 @@
 | 日期 | 任务编号 | 仓库 | Commit SHA | 执行结果 | 关键指标 / 测试摘要 | 备注 |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | 2026-12-04 | `INIT` | `both` | — | 初始化 | 建立 25 项原子任务（4 个 Wave）与 Hydrogen 执行/回写协议 | 可直接并行启动 `T-01`（theme）与 `T-05`（companion） |
+| 2026-12-04 | `T-01` | `theme` | `99b3541` | `[x]` 通过 | `theme.css` 237.05 KB → 227.82 KB，含 157 KB 不可压资产/YAML；`publish.css` 50.82 KB；`check` + `lint:self-test` 全绿 | `dist/theme.expanded.css` 供 `stylelint` 行级校验；YAML 缩进完整无损 |
+| 2026-12-04 | `T-05` | `companion` | `d2f6eea` | `[x]` 通过 | `lint:self-test` 拦截 8/8 负例；`npm test` 46/46 单测 + `test:webgl` 全绿 | 发现 7 个历史未引用 i18n key 已标为 `[lint:warn]`；EN/ZH 100% 对称 |
+| 2026-12-04 | `T-02` | `theme` | `4a6b08c` | `[x]` 通过 | `theme.css` 227.82 KB → **217.00 KB**（`<= 220 KB`）；纹理 18.86 KB → 7.79 KB base64；`check` + `lint:self-test` 全绿 | 本机无 `fonttools`/`pyftsubset`，5 枚 `.woff2`（93.33 KB）原样保留，已将字体裁剪建议记录至 `08-pending-decisions.md` |
+| 2026-12-04 | `T-03` | `theme` | `37e3491` | `[x]` 通过 | `publish.css` 50.82 KB → **31.58 KB**（`<= 32 KB`），残余 CM6/App 规则 0 条；`theme.css` 217.93 KB；`check` + `lint:self-test` 全绿 | 拆出 `_print.scss`、`_mobile.scss`、`_selection-cm6.scss` 与 `_build-target.scss` 条件编译开关 |
+| 2026-12-04 | `T-04` | `theme` | `e283d05` | `[x]` 通过 | `check` + `lint:self-test` 全绿；输出 4 段明细 `fonts=125.69 KB / assets=7.85 KB / style-settings=12.15 KB / css-rules=72.24 KB / publish.css=31.58 KB` | `build.mjs` 已支持编译 `src/snippets/*.scss` 并由 `stylelint` 与 `check-budget.mjs` 双校验 |
+| 2026-12-04 | `T-06` | `companion` | `5ca1b8d` | `[x]` 通过 | `src/reader/view.ts` 2503 行 → **598 行**（`<= 600`）；`npm test` 49/49 单测 + `test:webgl` 全绿 | 拆出 `book-source.ts`、`gestures.ts`、`paginator.ts`、`navigation.ts` 并补单测 |
+| 2026-12-04 | `T-07` | `companion` | `e2a9fb3` | `[x]` 通过 | `annotations.ts` 拆为 `types/source-map/mutator/index`；`npm test` 50/50 单测 + `test:webgl` 全绿 | 新增 `extractAnnotationsIndex`、`renderAnnotationsDigest` 与双端 `AnnotationHostAdapter` |
+| 2026-12-04 | `T-08` | `companion` | `44c8aa5` | `[x]` 通过 | `lp-footnotes.ts` 迁至 `src/editor/`；`styles.css` 拆为 9 个 SCSS 局部文件并接入 `stylelint` (`--max-warnings 0`)；`npm test` 51/51 单测 + `test:webgl` + `lint:css` 全绿 | 新增非 Waitforit 主题设置页温和提示并同步更新 `test-vault` |
+| 2026-12-04 | `T-09` | `both` | `1e2a7f1` / `ed34fa7` | `[x]` 通过 | Theme `npm run check && npm run lint:self-test` (`217.93 KB` / `33/33` 契约) + Companion `npm test` (`51/51` + `test:webgl` + `lint:css`) 全绿 | `docs/06-companion-theme-contract.md` 升级至 v2；Wave 1 验收时 `orca computer` 仍呈 `screen_locked`，按约定不阻塞推进 |
+| 2026-12-04 | `T-10` | `companion` | `535b945` | `[x]` 通过 | 新增 `src/storage.ts`（`schemaVersion: 2`、v1→v2 无损迁移、300 LRU、1000ms 防抖合写、文件夹重命名/删除同步、Vault 就绪后 GC）；`test/storage.test.mjs` 3 用例 + `npm test` 54/54 全绿 | 所有读写均兼容 `file:`/`moc:`/`folder:` 命名空间 |
+| 2026-12-04 | `T-11` | `companion` | `72cf033` | `[x]` 通过 | 新增 `src/reader/annotation-drawer.ts`（按标题分组、全部/笔记/7色筛选、跨章跳转脉冲与就地增删改 `[^r-N]`）；`npm test` 54/54 单测 + `test:webgl` + `lint:css` 全绿 | 抽屉双端接入 BookReaderView 与 ReadingView 并受手势白名单保护 |
+| 2026-12-04 | `T-12` | `companion` | `2fc4311` | `[x]` 通过 | 新增 `digest-core.ts` 与 `digest-export.ts`（`waitforit_digest: true` 标记与非 Waitforit 笔记覆盖保护弹窗）；新增 `digestFolder` 设置与 `test/digest-export.test.mjs`；`npm test` 57/57 全绿 | 支持从批注抽屉与命令面板导出完整书摘或追加选中摘录 |
+| 2026-12-04 | `T-13` | `companion` | `edc8b64` | `[x]` 通过 | 新增 `shelf-core.ts` 与 `ReadingShelfModal`（按最近阅读倒序 + `readingFolder` 融合、即时筛选、无死链）；注册书架与续读命令；`npm test` 58/58 全绿 | 使用 `--wf-shelf-progress` CSS 变量呈现进度条，严守零 `.style.*` 红线 |
+| 2026-12-04 | `T-14` | `companion` | `03dbfa7` | `[x]` 通过 | 新增锚点书签（`BookRecord.bookmarks` + 目录抽屉“书签”标签页）、底栏进度条拖拽预览并压入历史栈、`Shift+←/→` 按目录步进；`npm test` 59/59 全绿 | `navigation.ts` 与 `BookTocRail` 均保留纯函数单元覆盖与零 `.style.*` |
+| 2026-12-04 | `T-15` | `companion` | `9e68006` | `[x]` 通过 | 新增底栏 `Aa` 快速外观浮层（字号倍率、单双页、翻页质感、动效）与末章书末牌记（字数/页数/批注数 + 3 枚发丝线按钮）；`npm test` 60/60 全绿 | 调整字号与版式通过 `retainLayoutAnchor` 原位保位，`anchors.ts` 自动跳过 `.wf-reader-colophon` |
+| 2026-12-04 | `T-16` | `companion` | `8ef64b3` | `[x]` 通过 | 新增 `PaperLightbox`（滚轮缩放、双击复位、拖拽平移、`Escape`/遮罩关闭、焦点与翻书快捷键恢复，兼容 BookReader 与 ReadingView）；`npm test` 61/61 全绿 | 样式采用 `--wf-lb-*` CSS 变量与 `e-ink` 零阴影约束，避免与点击翻页手势冲突 |
+| 2026-12-04 | `T-17` | `theme` | `0767396` | `[x]` 通过 | 新增 `[!math]`/`theorem`/`lemma`/`proof` 学术块、`:not(.override)` 豁免与 `.bases-plain`，交付 `wf-multi-column` / `wf-semantic-checkboxes` / `wf-paper-tints` 与 `snippets/README.md`；`check` (`theme.css 218.99 KB / publish.css 31.75 KB`) + `lint:self-test` 全绿 | 同步清理 Publish 冗余 token 并收紧 `maxThemeBytes` 至 `225 KB` |
+| 2026-12-04 | `T-18` | `companion` | `c9b62fd` | `[x]` 通过 | 新增 `marginalia-authoring.ts`（`insert-sidenote-footnote`、`insert-margin-callout`，单 CM6 事务可一步撤销）与 LP 旁注就地编辑/回跳（含 `[^r-N]`）；`npm test` 64/64 + `test:webgl` + `lint:css` 全绿 | 点击旁注打开就地编辑，`Cmd/Ctrl+点击` 跳定义 |
+| 2026-12-04 | `T-19` | `companion` | `d94b4cb` | `[x]` 通过 | 新增 `typewriter-focus.ts`（IME 组合输入期不滚动、`e-ink`/减动退避）、命令 `toggle-typewriter-mode` / `toggle-paragraph-focus`、设置项；墨迹轨刻痕按章节篇幅加权（`--wf-tick-len`）；`npm test` 65/65 全绿 | 契约预留类 `wf-typewriter-mode` / `wf-para-focus` 已启用 |
+| 2026-12-04 | `T-20` | `companion` | `7eb0507` | `[x]` 通过 | 新增 `VirtualBookSource`（`moc:` / `folder:`）与 `parseMocChapterLinks` / `sortFolderChapters`；跨文件 TOC/进度/搜索/批注抽屉/整册书摘复用 `BookSource`；`npm test` 70/70 单测 + `test:webgl` + `lint:css` 全绿 | `bookId` 经 `parseBookId` 统一解析；MOC 跳过嵌入/代码块/自链/重复/缺失链接；文件夹按 `order` frontmatter + 自然排序；抽屉与书末牌记按文件聚合批注 |

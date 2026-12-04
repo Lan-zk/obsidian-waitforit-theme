@@ -1,0 +1,26 @@
+# Waitforit 待人工裁决与默认实现沉淀账本
+
+> **使用规则**：
+> - 在连续推进 [`design/07-executable-task-plan.md`](./07-executable-task-plan.md)（Wave 1–4）过程中，遇到**局部可逆**的细节决策，不打断自动化执行，采用最符合路线图与美学红线的保守默认值先行落地，并将决策上下文、采用方案与备选方案记录于本文档，供事后集中审阅与微调。
+> - 仅当遇到**不可逆且严重阻塞后续迭代**的问题时才停机升级（并在 `07` 总账标为 `[!]`）。
+
+---
+
+## 一、异步待审阅决策记录（Reversible Decisions Log）
+
+| 编号 | 任务 | 决策主题 | 已采用的默认方案 | 备选方案 / 影响范围 | 是否可逆 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `D-01` | `T-02` | 纸纹纹理与内嵌字体瘦身方式 | 将 `grain-light.png` / `grain-dark.png`（120×120）量化为 4 色阶 2-bit 索引 PNG（14.3 KB → 5.98 KB raw，Base64 18.86 KB → 7.79 KB），保持 PNG 契约与 `test-styles.mjs` 断言零改动；因本机未安装 `fonttools`/`pyftsubset`，5 枚 `.woff2`（93.33 KB raw / 124.45 KB Base64）保持原样，已将 `theme.css` 压至 `217.00 KB <= 220 KB` | 若希望极简 SVG `feTurbulence` 进一步降至 <1 KB，或后续在安装 `fonttools` 后对 `et-book` / `commit-mono` 按 `ET_BOOK_UNICODE_RANGE` 与冗余 OpenType 表做二次裁剪，随时可从 Git 历史 `99b3541` 恢复原 16 色阶 PNG 或重跑 `npm run encode` | 完全可逆 |
+| `D-02` | `T-08` | `companion` SCSS 模块化与 `stylelint` 规则收口 | `_tokens-bind.scss` 保留 `:where(...)` 安全兜底以保证无主题安装及 `test:webgl` 独立沙箱全绿；`stylelint.config.mjs` 继承 `stylelint-config-obsidianmd` 并关闭与 Sass 编译输出及 Waitforit 命名冲突的非功能格式项（`rgba()` 别名、`--wf-*`/`--day` 类名），硬拦截 `!important`、命名颜色、`all`、`url(http/https/file)` 与非 `.wf-*` 全局规则 | 若未来要求更严格的颜色函数格式可改用 PostCSS 插件转换 Sass 输出；随时可编辑 `stylelint.config.mjs` | 完全可逆 |
+| `D-04` | `T-20` | 虚拟合编成书（MOC / 文件夹）解析与书摘口径 | MOC 仅提取正文有序内部 `[[双链]]`：跳过 `![[嵌入]]`、代码围栏、自链、重复链接与不存在文件；文件夹按 `order` frontmatter 升序（有 order 优先），其余按路径自然排序；整册书摘合并为单篇笔记，多文件时按「文件名 · 章节标题」分组并回链各自源文件；文件夹默认序列化 `folder:<path>`，`folder:` 记录在 `garbageCollectBooks` 中按文件夹存在性校验 | 若需 MOC 中嵌入也作为章节、或按 `weight`/日期排序、或整册书摘拆分为多篇，可在 `parseMocChapterLinks` / `sortFolderChapters` / `exportBookDigest` 局部调整 | 完全可逆 |
+| `D-03` | `T-10` | `data.json` Schema v2 持久化与 GC 策略 | 采用 `PersistedPluginDataV2 { schemaVersion: 2, settings, layoutRate, books }`；`MAX_BOOK_RECORDS = 300` 按 `lastReadAt` LRU 裁剪；`saveReadingPosition` 保留 `1000ms` 防抖合写并在 `onunload` 强制落盘；悬空路径 GC 仅在 `app.workspace.onLayoutReady` 且 `vault.getFiles().length > 0` 时触发 | 若需更大历史书目保留可调整 `MAX_BOOK_RECORDS`；v1 字段结构随时可从 `migrateStorageData` 映射回退 | 完全可逆 |
+
+---
+
+## 二、真机 Obsidian GUI 验证记录（Orca Computer Use / Cua-Driver）
+
+| 日期 | 检查点 | 工具 | 结果 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-04 | 初始预检 | `orca status` + `cua-driver list_windows` + `get_window_state` | `screen_locked`（预检受限） | `test-vault` 已开启（Obsidian `pid 59894`, `window_id 4500`）；主机处于锁屏状态，暂不唤醒 |
+| 2026-12-04 | Wave 1 结束 | `orca computer permissions --json` | `screen_locked`（延后至可用时） | Wave 1 全部自动化校验（Theme `check` + Companion Playwright `test:webgl` + 51 单测）已全绿 |
+| 2026-12-04 | Wave 2 结束 | `orca computer permissions --json` | `screen_locked`（延后至可用时） | Wave 2 全部自动化校验（Companion 61 单测 + `test:webgl` + Theme `check` & 3 枚 snippets `stylelint`）即将或已全绿 |
