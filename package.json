@@ -9,7 +9,7 @@
     "encode": "node scripts/encode-assets.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
-    "lint": "stylelint \"dist/theme.expanded.css\" --max-warnings 0 && node scripts/check-budget.mjs",
+    "lint": "stylelint \"dist/theme.expanded.css\" \"snippets/*.css\" --allow-empty-input --max-warnings 0 && node scripts/check-budget.mjs",
     "lint:self-test": "node scripts/check-budget.mjs --self-test",
     "test": "node scripts/test-styles.mjs",
     "shots": "node scripts/shots.mjs",

@@ -7,8 +7,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const BUDGETS = {
   maxThemeBytes: 240 * 1024, // 240 KB safe waterline (<= 250 KB store hard cap)
-  maxHasCount: 8,            // <= 8 :has() selectors across entire theme
-  maxStyleSettings: 35,      // <= 35 Style Settings controls
+  maxPublishBytes: 32 * 1024, // 32 KB Publish lightweight cap
+  maxHasCount: 8,             // <= 8 :has() selectors across entire theme
+  maxStyleSettings: 35,       // <= 35 Style Settings controls
 };
 
 export const REQUIRED_THEME_CONTRACT = [
@@ -51,7 +52,35 @@ function stripComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, "");
 }
 
-export function checkCssBudget(css, { styleSettingsRaw = "" } = {}) {
+export function computeSizeBreakdown(css, publishCss = "") {
+  const totalBytes = Buffer.byteLength(css, "utf8");
+
+  let fontsBytes = 0;
+  for (const match of css.matchAll(/@font-face\s*\{[^}]*\}/g)) {
+    fontsBytes += Buffer.byteLength(match[0], "utf8");
+  }
+
+  let assetsBytes = 0;
+  for (const match of css.matchAll(/url\(\s*["']?data:image\/[^)"']+["']?\s*\)/gi)) {
+    assetsBytes += Buffer.byteLength(match[0], "utf8");
+  }
+
+  const settingsMatch = css.match(/\/\*\s*@settings[\s\S]*?\*\//);
+  const styleSettingsBytes = settingsMatch ? Buffer.byteLength(settingsMatch[0], "utf8") : 0;
+  const cssRulesBytes = Math.max(0, totalBytes - fontsBytes - assetsBytes - styleSettingsBytes);
+  const publishBytes = publishCss ? Buffer.byteLength(publishCss, "utf8") : 0;
+
+  return {
+    totalBytes,
+    fontsBytes,
+    assetsBytes,
+    styleSettingsBytes,
+    cssRulesBytes,
+    publishBytes,
+  };
+}
+
+export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } = {}) {
   const errors = [];
   const bytes = Buffer.byteLength(css, "utf8");
 
@@ -59,6 +88,14 @@ export function checkCssBudget(css, { styleSettingsRaw = "" } = {}) {
     errors.push(
       `[budget] theme.css size ${(bytes / 1024).toFixed(2)} KB exceeds ${BUDGETS.maxThemeBytes / 1024} KB limit`
     );
+  }
+  if (publishCss) {
+    const pubBytes = Buffer.byteLength(publishCss, "utf8");
+    if (pubBytes > BUDGETS.maxPublishBytes) {
+      errors.push(
+        `[budget] publish.css size ${(pubBytes / 1024).toFixed(2)} KB exceeds ${BUDGETS.maxPublishBytes / 1024} KB limit`
+      );
+    }
   }
 
   const code = stripComments(css);
@@ -177,21 +214,39 @@ if (isMain) {
   }
 
   const themePath = path.join(ROOT, "theme.css");
+  const publishPath = path.join(ROOT, "publish.css");
   const styleSettingsPath = path.join(ROOT, "src", "style-settings.css");
   const css = fs.readFileSync(themePath, "utf8");
+  const publishCss = fs.existsSync(publishPath) ? fs.readFileSync(publishPath, "utf8") : "";
   const styleSettingsRaw = fs.existsSync(styleSettingsPath)
     ? fs.readFileSync(styleSettingsPath, "utf8")
     : "";
 
-  const res = checkCssBudget(css, { styleSettingsRaw });
+  const res = checkCssBudget(css, { styleSettingsRaw, publishCss });
   const contractErrors = checkThemeContract(css);
-  const allErrors = [...res.errors, ...contractErrors];
+  const snippetErrors = [];
+  const snippetsDir = path.join(ROOT, "snippets");
+  if (fs.existsSync(snippetsDir)) {
+    for (const name of fs.readdirSync(snippetsDir).filter((f) => f.endsWith(".css")).sort()) {
+      const sCss = fs.readFileSync(path.join(snippetsDir, name), "utf8");
+      const sRes = checkCssBudget(sCss);
+      for (const err of sRes.errors) {
+        snippetErrors.push(`[snippet:${name}] ${err}`);
+      }
+    }
+  }
+  const allErrors = [...res.errors, ...contractErrors, ...snippetErrors];
   if (allErrors.length > 0) {
     for (const err of allErrors) console.error(err);
     process.exit(1);
   }
 
+  const breakdown = computeSizeBreakdown(css, publishCss);
+  const toKb = (n) => `${(n / 1024).toFixed(2)} KB`;
   console.log(
-    `[budget] OK — ${(res.bytes / 1024).toFixed(2)} KB / ${BUDGETS.maxThemeBytes / 1024} KB safe waterline, :has() = ${res.hasCount}/${BUDGETS.maxHasCount}, contract = ${REQUIRED_THEME_CONTRACT.length}/${REQUIRED_THEME_CONTRACT.length}`
+    `[budget] OK — ${toKb(res.bytes)} / ${BUDGETS.maxThemeBytes / 1024} KB safe waterline, :has() = ${res.hasCount}/${BUDGETS.maxHasCount}, contract = ${REQUIRED_THEME_CONTRACT.length}/${REQUIRED_THEME_CONTRACT.length}`
+  );
+  console.log(
+    `[budget:breakdown] fonts=${toKb(breakdown.fontsBytes)} | assets=${toKb(breakdown.assetsBytes)} | style-settings=${toKb(breakdown.styleSettingsBytes)} | css-rules=${toKb(breakdown.cssRulesBytes)} | publish.css=${toKb(breakdown.publishBytes)}`
   );
 }

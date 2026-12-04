@@ -13,6 +13,8 @@ const STYLE_SETTINGS_PATH = path.join(ROOT, "src", "style-settings.css");
 const OUT_THEME = path.join(ROOT, "theme.css");
 const OUT_THEME_EXPANDED = path.join(ROOT, "dist", "theme.expanded.css");
 const OUT_PUBLISH = path.join(ROOT, "publish.css");
+const SNIPPETS_SRC_DIR = path.join(ROOT, "src", "snippets");
+const SNIPPETS_OUT_DIR = path.join(ROOT, "snippets");
 
 function validateManifest() {
   const raw = fs.readFileSync(MANIFEST_PATH, "utf8");
@@ -134,6 +136,36 @@ export function buildOnce() {
     fs.writeFileSync(OUT_PUBLISH, `${header}\n\n${publishCompiled}\n`, "utf8");
   }
 
+  // Compile optional official snippets (`src/snippets/*.scss` -> `snippets/*.css`)
+  let snippetCount = 0;
+  if (fs.existsSync(SNIPPETS_SRC_DIR)) {
+    const snippetFiles = fs
+      .readdirSync(SNIPPETS_SRC_DIR, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".scss") && !entry.name.startsWith("_"))
+      .map((entry) => entry.name)
+      .sort();
+    if (snippetFiles.length > 0) {
+      fs.mkdirSync(SNIPPETS_OUT_DIR, { recursive: true });
+      for (const fileName of snippetFiles) {
+        const name = fileName.slice(0, -5);
+        const compiledSnippet = stripInternalCssComments(
+          sass.compile(path.join(SNIPPETS_SRC_DIR, fileName), {
+            charset: false,
+            style: "expanded",
+            loadPaths,
+          }).css,
+          { keepStylelint: true }
+        );
+        fs.writeFileSync(
+          path.join(SNIPPETS_OUT_DIR, `${name}.css`),
+          `/* Waitforit Official Snippet: ${name} */\n\n${compiledSnippet}\n`,
+          "utf8"
+        );
+        snippetCount++;
+      }
+    }
+  }
+
   const testVaultRoot = path.join(ROOT, "test-vault");
   if (fs.existsSync(testVaultRoot)) {
     const vaultThemeDir = path.join(testVaultRoot, ".obsidian", "themes", manifest.name);
@@ -148,7 +180,8 @@ export function buildOnce() {
 
   const bytes = Buffer.byteLength(themeCss, "utf8");
   const ms = (performance.now() - t0).toFixed(1);
-  console.log(`[build] theme.css (${(bytes / 1024).toFixed(2)} KB) built in ${ms}ms`);
+  const snippetSuffix = snippetCount > 0 ? ` + ${snippetCount} snippet(s)` : "";
+  console.log(`[build] theme.css (${(bytes / 1024).toFixed(2)} KB)${snippetSuffix} built in ${ms}ms`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
