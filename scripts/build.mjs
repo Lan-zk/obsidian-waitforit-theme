@@ -11,6 +11,7 @@ const SCSS_ENTRY = path.join(ROOT, "src", "theme.scss");
 const PUBLISH_ENTRY = path.join(ROOT, "src", "publish.scss");
 const STYLE_SETTINGS_PATH = path.join(ROOT, "src", "style-settings.css");
 const OUT_THEME = path.join(ROOT, "theme.css");
+const OUT_THEME_EXPANDED = path.join(ROOT, "dist", "theme.expanded.css");
 const OUT_PUBLISH = path.join(ROOT, "publish.css");
 
 function validateManifest() {
@@ -62,12 +63,11 @@ function buildHeader(manifest) {
   ].join("\n");
 }
 
-function stripInternalCssComments(css) {
+function stripInternalCssComments(css, { keepStylelint = true } = {}) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, (block) => {
-      if (block.startsWith("/*!") || /^\/\*\s*stylelint-/.test(block)) {
-        return block;
-      }
+      if (block.startsWith("/*!")) return block;
+      if (keepStylelint && /^\/\*\s*stylelint-/.test(block)) return block;
       return "";
     })
     .replace(/\n{3,}/g, "\n\n")
@@ -85,20 +85,38 @@ export function buildOnce() {
     encodeAssets();
   }
 
-  const compiled = stripInternalCssComments(
+  const loadPaths = [path.join(ROOT, "src")];
+  const styleSettings = fs.existsSync(STYLE_SETTINGS_PATH)
+    ? fs.readFileSync(STYLE_SETTINGS_PATH, "utf8").trim()
+    : "";
+
+  // Expanded artifact for line-accurate stylelint checks (preserves /* stylelint-* */ comments)
+  const expandedCompiled = stripInternalCssComments(
     sass.compile(SCSS_ENTRY, {
       charset: false,
       style: "expanded",
-      loadPaths: [path.join(ROOT, "src")],
-    }).css
+      loadPaths,
+    }).css,
+    { keepStylelint: true }
+  );
+  const expandedParts = [header, expandedCompiled];
+  if (styleSettings.length > 0) expandedParts.push(styleSettings);
+  fs.mkdirSync(path.dirname(OUT_THEME_EXPANDED), { recursive: true });
+  fs.writeFileSync(OUT_THEME_EXPANDED, expandedParts.join("\n\n") + "\n", "utf8");
+
+  // Compressed production theme.css with verbatim /* @settings */ YAML preserved
+  const compiled = stripInternalCssComments(
+    sass.compile(SCSS_ENTRY, {
+      charset: false,
+      style: "compressed",
+      loadPaths,
+    }).css,
+    { keepStylelint: false }
   );
 
   const parts = [header, compiled];
-  if (fs.existsSync(STYLE_SETTINGS_PATH)) {
-    const styleSettings = fs.readFileSync(STYLE_SETTINGS_PATH, "utf8").trim();
-    if (styleSettings.length > 0) {
-      parts.push(styleSettings);
-    }
+  if (styleSettings.length > 0) {
+    parts.push(styleSettings);
   }
 
   const themeCss = parts.join("\n\n") + "\n";
@@ -108,9 +126,10 @@ export function buildOnce() {
     const publishCompiled = stripInternalCssComments(
       sass.compile(PUBLISH_ENTRY, {
         charset: false,
-        style: "expanded",
-        loadPaths: [path.join(ROOT, "src")],
-      }).css
+        style: "compressed",
+        loadPaths,
+      }).css,
+      { keepStylelint: false }
     );
     fs.writeFileSync(OUT_PUBLISH, `${header}\n\n${publishCompiled}\n`, "utf8");
   }
