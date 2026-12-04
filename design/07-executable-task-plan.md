@@ -84,7 +84,7 @@
 | **T-19** | `[x]` | `WRT-02` + `WRT-03` | `companion` | `T-08`, `T-09` | 沉浸执笔模式（打字机滚动 + 段落柔光聚焦）与墨迹写作结构仪 | `d94b4cb` | 2026-12-04 |
 | **T-20** | `[x]` | `BKC-01` | `companion` | `T-10`, `T-11`, `T-12` | `VirtualBookSource` 文件夹 / MOC 虚拟合编成书 | `7eb0507` | 2026-12-04 |
 | **T-21** | `[x]` | `ANN-03` + `SHF-03` | `companion` | `T-15` | 书末关联提及（Linked Mentions）与动态剩余阅读时间 | `0fe745a` | 2026-12-04 |
-| **T-22** | `[ ]` | `TST-01` + `TST-02` | `companion` | `T-16`, `T-20` | 拆分 4 套 Chromium 多视口回归与长文性能/释放基线 | — | — |
+| **T-22** | `[x]` | `TST-01` + `TST-02` | `companion` | `T-16`, `T-20` | 拆分 4 套 Chromium 多视口回归与长文性能/释放基线 | `05597a8` | 2026-12-04 |
 | **T-23** | `[ ]` | `REL-01`–`03` | `both` | `T-17`, `T-21`, `T-22` | 双仓配置收口、中英 Showcase Vault 与社区官方市场双上架验收 | — | — |
 
 ### Wave 4 · Step 4 / Phase C：出版输出深化（2 项）
@@ -404,3 +404,4 @@
 | 2026-12-04 | `T-19` | `companion` | `d94b4cb` | `[x]` 通过 | 新增 `typewriter-focus.ts`（IME 组合输入期不滚动、`e-ink`/减动退避）、命令 `toggle-typewriter-mode` / `toggle-paragraph-focus`、设置项；墨迹轨刻痕按章节篇幅加权（`--wf-tick-len`）；`npm test` 65/65 全绿 | 契约预留类 `wf-typewriter-mode` / `wf-para-focus` 已启用 |
 | 2026-12-04 | `T-20` | `companion` | `7eb0507` | `[x]` 通过 | 新增 `VirtualBookSource`（`moc:` / `folder:`）与 `parseMocChapterLinks` / `sortFolderChapters`；跨文件 TOC/进度/搜索/批注抽屉/整册书摘复用 `BookSource`；`npm test` 70/70 单测 + `test:webgl` + `lint:css` 全绿 | `bookId` 经 `parseBookId` 统一解析；MOC 跳过嵌入/代码块/自链/重复/缺失链接；文件夹按 `order` frontmatter + 自然排序；抽屉与书末牌记按文件聚合批注 |
 | 2026-12-04 | `T-21` | `companion` | `0fe745a` | `[x]` 通过 | 牌记下方新增 `resolvedLinks` 反链发丝卡片（命中段落摘录、点击压栈连续翻开、零反链隐藏）；底栏按有效翻页间隔（过滤 `<2s` / `>180s` / 回翻 / 跨页跳转）估算剩余分钟并受独立开关 `showRemainingReadingTime` 控制；`npm test` 72/72 单测 + `test:webgl` + `lint:css` 全绿 | 新增 `backlinks.ts` 纯函数与 `computeReadingPace`/`estimateRemainingMinutes` 单测；历史栈恢复改为按 `bookId` 重建 `BookSource`，虚拟合集可原样返回 |
+| 2026-12-04 | `T-22` | `companion` | `05597a8` | `[x]` 通过 | `scripts/test-webgl.mjs` 拆为 `scripts/tests/{meadow,reader-pagination,annotations-flow,mobile-layout}.mjs` + `test-e2e.mjs`（支持 `--suite=`）；新增 `scripts/bench.mjs`（100k/500k 中文长文、8×60k `VirtualBookSource`、60 次翻页 tearDown 泄漏基线）；CI 新增 `e2e` 作业；`npm test` 72/72 + 全 4 套 E2E + bench 全绿 | `mobile-layout` 固定 1440×900 / 720×800 / 375×812 三档，覆盖 Aa 可点击、底栏齐底、抽屉/灯箱层级、翻页零跳高 |
