@@ -1,0 +1,57 @@
+/*
+ * Waitforit Official Snippet — Publish Reading Enhancements
+ * Lightweight interactions for Obsidian Publish article pages:
+ *   - hairline footnote hover cards instead of instant jumps
+ *   - quiet hover lift for internal links
+ *   - print-friendly callout and table rhythm
+ * Copy into your vault's `.obsidian/snippets/` and enable it for published sites.
+ */
+.published-container .markdown-rendered .footnote-ref {
+  position: relative;
+  border-bottom: 1px dotted var(--background-modifier-border);
+  text-decoration: none;
+}
+
+.published-container .markdown-rendered .footnote-ref:hover::after {
+  content: attr(data-footnote-text);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.4rem);
+  transform: translateX(-50%);
+  z-index: 8;
+  width: min(18rem, 70vw);
+  padding: 0.45rem 0.6rem;
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  border: 1px solid var(--background-modifier-border);
+  font-family: var(--font-text-theme, var(--font-text));
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.published-container .markdown-rendered a.internal-link {
+  text-decoration-color: var(--background-modifier-border);
+  text-underline-offset: 0.2em;
+}
+
+.published-container .markdown-rendered a.internal-link:hover {
+  text-decoration-color: var(--text-accent, var(--text-normal));
+}
+
+.published-container .markdown-rendered .callout {
+  margin-block: 1.4em;
+}
+
+@media print {
+  .published-container .markdown-rendered .footnote-ref:hover::after,
+  .published-container .markdown-rendered .callout-title-fold {
+    display: none;
+  }
+
+  .published-container .markdown-rendered .callout,
+  .published-container .markdown-rendered table {
+    break-inside: avoid;
+  }
+}
