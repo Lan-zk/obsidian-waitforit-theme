@@ -137,6 +137,9 @@ export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } =
     if (pubHas.length > BUDGETS.maxHasCount) {
       errors.push(`[budget:publish.css] :has() count ${pubHas.length} exceeds limit ${BUDGETS.maxHasCount}`);
     }
+    if (/\.markdown-source-view\b|\.cm-/m.test(pubCode)) {
+      errors.push("[budget:publish.css] editor-only selectors (.markdown-source-view / .cm-*) must not ship in publish.css");
+    }
   }
 
   const code = stripComments(css);
@@ -259,7 +262,13 @@ async function runSelfTest() {
   if (settingsSelfRes.errors.length === 0) {
     throw new Error("[self-test] FAILED to block violation case: banned Chinese term in Style Settings");
   }
-  console.log(`[lint:self-test] all ${cases.length + 1} intentional violation cases were blocked`);
+  const pubSelfRes = checkCssBudget("", {
+    publishCss: ".markdown-source-view .cm-callout { color: var(--wf-ink); }",
+  });
+  if (pubSelfRes.errors.length === 0) {
+    throw new Error("[self-test] FAILED to block violation case: editor-only selector in publish.css");
+  }
+  console.log(`[lint:self-test] all ${cases.length + 2} intentional violation cases were blocked`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

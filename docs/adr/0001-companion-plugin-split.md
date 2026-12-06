@@ -1,3 +1,0 @@
-# Split pure theme and optional Companion Plugin
-
-Obsidian prohibits community themes from running JavaScript or loading external assets, which makes a living WebGL2 Meadow and automatic relocation of standard Markdown `[^1]` footnotes impossible inside `theme.css` alone. We decided to ship `Waitforit` as a standalone, 100% offline-compliant community theme (providing the Paper Sheet, Veil, static grain, and block-based Margin Notes out of the box), paired with an optional Companion Plugin that adds the WebGL2 Meadow and automatic footnote-to-Sidenote alignment. This preserves zero-dependency store compliance and clean Markdown portability without sacrificing the signature atmosphere.

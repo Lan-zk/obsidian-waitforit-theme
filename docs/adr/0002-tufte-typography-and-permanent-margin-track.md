@@ -1,3 +1,0 @@
-# Adopt Tufte ET Book typography and permanent left-anchored Main Column
-
-Although this theme shares the `Waitforit` name and paper-veil surface architecture with `waitforit-theme` (which uses `Newsreader + Commit Mono` and a centered `760px` column), long-form note-taking and dense marginalia in Obsidian require stronger typographic hierarchy and dedicated margin space. We decided to adopt Tufte's `ET Book` serif with sans-serif UI chrome (`Q3-B`) and a permanently left-anchored Main Column with an always-present right Margin Track on wide viewports (`Q4-B`), rather than centering notes without sidenotes. Future contributors should not "fix" the left-aligned prose back to center or replace `ET Book` with `Newsreader` as the default voice.
