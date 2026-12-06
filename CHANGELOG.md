@@ -2,6 +2,21 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.2.1] — 2026-12-06「移动端书架顶栏修复与跨端自动化门禁」
+
+### Fixed
+
+- Included `[data-type="waitforit-bookshelf"]` in mobile floating `.view-header` (`position: absolute; z-index: 5`) and phone paper veil coverage (`src/60-utilities/_mobile.scss`), preventing mobile bookshelf pane headers from squeezing content or showing seams.
+
+### Added
+
+- Added cross-repo verification (`npm run verify:all`) and expanded `scripts/check-budget.mjs` + `scripts/lint-self-test.mjs` with historical Obsidian/cross-platform regression gates: banning `@layer`, raw `100vh`, `scrollbar-width: thin`, `--toggle-radius: 0`, CM6/app selectors in `publish.css`, awkward Chinese copy terms, and missing Windows/Linux CJK/mono font fallbacks (`SimSun`, `Noto Sans CJK SC`, `Consolas`).
+- Added Bookshelf veil/typography and mobile floating `.view-header` assertions to `scripts/test-styles.mjs`.
+
+### Changed
+
+- Pruned unreferenced design/architecture docs after a 3×3 blinded ablation eval and replaced root instructions with a minimal `AGENTS.md`.
+
 ## [1.2.0] — 2026-12-06「公式与证明、官方 Snippets、Publish 阅读增强与独立书架适配」
 
 ### Added
