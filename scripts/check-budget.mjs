@@ -57,6 +57,9 @@ export const REQUIRED_THEME_CONTRACT = [
   "waitforit-book-reader",
   "waitforit-bookshelf",
   ".wf-bookshelf-view",
+  "SimSun",
+  "Noto Sans CJK SC",
+  "Consolas",
   "body.wf-focus-mode",
   "body.wf-no-veil",
   "body.e-ink",
@@ -140,6 +143,9 @@ export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } =
     if (/\.markdown-source-view\b|\.cm-/m.test(pubCode)) {
       errors.push("[budget:publish.css] editor-only selectors (.markdown-source-view / .cm-*) must not ship in publish.css");
     }
+    if (/@layer\b/i.test(pubCode)) {
+      errors.push("[budget:publish.css] @layer is disallowed (Obsidian CSS is unlayered)");
+    }
   }
 
   const code = stripComments(css);
@@ -183,6 +189,20 @@ export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } =
   const monoMatches = code.match(FORBIDDEN_MONO_OVERRIDE_RE) ?? [];
   if (monoMatches.length > 0) {
     errors.push("[budget] overriding --mono-0 or --mono-100 is forbidden by Obsidian guidelines");
+  }
+
+  // 5b. Historical Obsidian / cross-platform regressions
+  if (/@layer\b/i.test(code)) {
+    errors.push("[compat] @layer is disallowed (loses cascade against unlayered Obsidian app.css)");
+  }
+  if (/\b100vh\b/i.test(code)) {
+    errors.push("[compat] 100vh is disallowed (use 100dvh or 100% for mobile toolbar safety)");
+  }
+  if (/scrollbar-width\s*:\s*thin\b/i.test(code)) {
+    errors.push("[compat] scrollbar-width: thin is disallowed (forces Win32 arrowed scrollbars on Windows)");
+  }
+  if (/--toggle-radius\s*:\s*0(?:px)?\s*[;}]/i.test(code)) {
+    errors.push("[compat] --toggle-radius must remain capsule-shaped (do not set to 0)");
   }
 
   // 6. Style Settings item count <= 35 & Chinese copy jargon guard
@@ -239,6 +259,22 @@ async function runSelfTest() {
     {
       name: "forbidden --mono-0 override",
       css: ".theme-light { --mono-0: #000000; }\n",
+    },
+    {
+      name: "@layer cascade trap",
+      css: "@layer theme { .theme-light { --wf-paper: #faf9f6; } }\n",
+    },
+    {
+      name: "100vh mobile toolbar trap",
+      css: ".wf-test { height: 100vh; }\n",
+    },
+    {
+      name: "scrollbar-width: thin Win32 trap",
+      css: ".wf-test { scrollbar-width: thin; }\n",
+    },
+    {
+      name: "collapsed --toggle-radius: 0px",
+      css: ".theme-light { --toggle-radius: 0px; }\n",
     },
   ];
 

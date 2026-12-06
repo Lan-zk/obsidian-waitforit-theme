@@ -1173,6 +1173,34 @@ await withChrome(async ({ openPage }) => {
   assert.ok(bsCheck.veilBg.includes("radial-gradient"), "[data-type=\"waitforit-bookshelf\"]::before must render radial paper veil");
   assert.ok(bsCheck.titleFont.length > 0, ".wf-bs-title must inherit Waitforit typography tokens");
 
+  // Mobile floating .view-header parity (1.1.4 / 1.1.5 regression guard)
+  const mobHtml = `<!doctype html><html><body class="theme-light is-mobile is-floating-nav">
+    <div class="workspace-leaf-content" data-type="markdown"><div class="view-header"></div></div>
+    <div class="workspace-leaf-content" data-type="waitforit-book-reader"><div class="view-header"></div></div>
+    <div class="workspace-leaf-content" data-type="waitforit-bookshelf"><div class="view-header"></div></div>
+  </body></html>`;
+  const mobPage = await openPage(
+    `data:text/html;charset=utf-8,${encodeURIComponent(mobHtml)}`,
+    { width: 390, height: 844, deviceScaleFactor: 1 }
+  );
+  await mobPage.evaluate((css) => {
+    const s = document.createElement("style");
+    s.textContent = css;
+    document.head.appendChild(s);
+  }, bsThemeCss);
+  const mobHeaders = await mobPage.evaluate(() =>
+    ["markdown", "waitforit-book-reader", "waitforit-bookshelf"].map((dt) => {
+      const hdr = document.querySelector(`[data-type="${dt}"] > .view-header`);
+      const cs = getComputedStyle(hdr);
+      return { dt, pos: cs.position, z: Number(cs.zIndex) };
+    })
+  );
+  await mobPage.close();
+  for (const h of mobHeaders) {
+    assert.equal(h.pos, "absolute", `[data-type="${h.dt}"] mobile floating .view-header must stay position: absolute`);
+    assert.ok(h.z >= 5, `[data-type="${h.dt}"] mobile floating .view-header must keep z-index >= 5 (got ${h.z})`);
+  }
+
   console.log("[test:1.2.0] Math/Proof, :not(.override), .bases-plain, Bookshelf & 4 Official Snippets OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

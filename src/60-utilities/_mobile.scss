@@ -15,7 +15,7 @@ body.is-phone {
   --h3-size: 1.12rem;
 }
 
-body.is-phone .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]),
+body.is-phone .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]),
 body.is-phone .workspace-leaf-content[data-type="waitforit-book-reader"].wf-reader-is-single {
   --wf-veil-size-x: 96%;
   --wf-veil-alpha-mid: 0.97;
@@ -53,12 +53,12 @@ body.is-mobile :is(.view-header, .mobile-navbar) {
   border-color: var(--background-modifier-border);
 }
 
-body.is-mobile .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-header {
+body.is-mobile .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) > .view-header {
   position: var(--view-header-position, absolute);
   z-index: var(--layer-cover, 5);
 }
 
-body.is-mobile.is-floating-nav .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-header {
+body.is-mobile.is-floating-nav .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) > .view-header {
   background-color: transparent;
   border-color: transparent;
 }
