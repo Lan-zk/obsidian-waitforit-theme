@@ -14,7 +14,8 @@
     "test": "node scripts/test-styles.mjs",
     "shots": "node scripts/shots.mjs",
     "release": "node scripts/release.mjs",
-    "check": "npm run build && npm run lint && npm run test"
+    "check": "npm run build && npm run lint && npm run test",
+    "verify:all": "node scripts/verify-all.mjs"
   },
   "devDependencies": {
     "chokidar": "^5.0.0",

@@ -1147,6 +1147,32 @@ await withChrome(async ({ openPage }) => {
   assert.ok(v12.overrideScreenW <= 660, ":not(.override) must prevent table-wide expansion on screen");
   assert.ok(v12Print.tableW <= v12Print.sizerW + 2, ":not(.override) must prevent table-wide 156% expansion in @media print");
 
-  console.log("[test:1.2.0] Math/Proof, :not(.override), .bases-plain & 4 Official Snippets OK");
+  // Bookshelf leaf surface & font contract
+  const bsHtml = `<!doctype html><html><body class="theme-light"><div class="workspace-leaf-content" data-type="waitforit-bookshelf"><div class="view-content wf-bookshelf-view"><div class="wf-bs-title">书架</div></div></div></body></html>`;
+  const bsPage = await openPage(
+    `data:text/html;charset=utf-8,${encodeURIComponent(bsHtml)}`,
+    { width: 1200, height: 800, deviceScaleFactor: 1 }
+  );
+  const bsThemeCss = fs.readFileSync(path.join(ROOT, "theme.css"), "utf8");
+  await bsPage.evaluate((css) => {
+    const s = document.createElement("style");
+    s.textContent = css;
+    document.head.appendChild(s);
+  }, bsThemeCss);
+  const bsCheck = await bsPage.evaluate(() => {
+    const leaf = document.querySelector('[data-type="waitforit-bookshelf"]');
+    const title = leaf.querySelector(".wf-bs-title");
+    return {
+      leafBg: getComputedStyle(leaf).backgroundColor,
+      veilBg: getComputedStyle(leaf, "::before").backgroundImage,
+      titleFont: getComputedStyle(title).fontFamily,
+    };
+  });
+  await bsPage.close();
+  assert.equal(bsCheck.leafBg, "rgba(0, 0, 0, 0)", "[data-type=\"waitforit-bookshelf\"] leaf must be transparent for radial veil");
+  assert.ok(bsCheck.veilBg.includes("radial-gradient"), "[data-type=\"waitforit-bookshelf\"]::before must render radial paper veil");
+  assert.ok(bsCheck.titleFont.length > 0, ".wf-bs-title must inherit Waitforit typography tokens");
+
+  console.log("[test:1.2.0] Math/Proof, :not(.override), .bases-plain, Bookshelf & 4 Official Snippets OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

@@ -55,6 +55,8 @@ export const REQUIRED_THEME_CONTRACT = [
   ".wf-lp-fn-aside",
   ".wf-marg-ref",
   "waitforit-book-reader",
+  "waitforit-bookshelf",
+  ".wf-bookshelf-view",
   "body.wf-focus-mode",
   "body.wf-no-veil",
   "body.e-ink",
@@ -180,7 +182,7 @@ export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } =
     errors.push("[budget] overriding --mono-0 or --mono-100 is forbidden by Obsidian guidelines");
   }
 
-  // 6. Style Settings item count <= 35
+  // 6. Style Settings item count <= 35 & Chinese copy jargon guard
   if (styleSettingsRaw) {
     const settingsBlockMatch = styleSettingsRaw.match(/\/\*\s*@settings([\s\S]*?)\*\//);
     if (settingsBlockMatch) {
@@ -189,6 +191,15 @@ export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } =
         errors.push(
           `[budget] Style Settings count ${idMatches.length} exceeds limit ${BUDGETS.maxStyleSettings}`
         );
+      }
+      const bannedZh = ["翻书器", "正摆", "案头", "藏书笺", "纸纱", "声部", "字体令牌"];
+      const zhLines = settingsBlockMatch[1].match(/^\s*(?:title|description)\.zh\s*:.*$/gm) ?? [];
+      for (const line of zhLines) {
+        for (const term of bannedZh) {
+          if (line.includes(term)) {
+            errors.push(`[copy] Style Settings Chinese copy contains banned term "${term}": ${line.trim()}`);
+          }
+        }
       }
     }
   }
@@ -242,7 +253,13 @@ async function runSelfTest() {
       throw new Error(`[self-test] FAILED to block violation case: ${tc.name}`);
     }
   }
-  console.log(`[lint:self-test] all ${cases.length} intentional violation cases were blocked`);
+  const settingsSelfRes = checkCssBudget("", {
+    styleSettingsRaw: "/* @settings\nname: Test\nid: test\nsettings:\n  - id: bad\n    title.zh: 翻书器\n*/",
+  });
+  if (settingsSelfRes.errors.length === 0) {
+    throw new Error("[self-test] FAILED to block violation case: banned Chinese term in Style Settings");
+  }
+  console.log(`[lint:self-test] all ${cases.length + 1} intentional violation cases were blocked`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
