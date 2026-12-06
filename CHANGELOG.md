@@ -2,18 +2,23 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
-## [1.2.0] — 2026-12-04「公式与证明、官方 Snippets、Publish 阅读增强」
+## [1.2.0] — 2026-12-06「公式与证明、官方 Snippets、Publish 阅读增强与独立书架适配」
 
 ### Added
 
-- Styled `[!math]`, `[!theorem]`, `[!lemma]`, and `[!proof]` callouts: unboxed Mineral Ink chrome, italic statement bodies for theorem/lemma, and a QED tombstone for proofs (`src/40-blocks/_epigraph-and-callouts.scss`).
-- Four opt-in official snippets compiled from `src/snippets/` into `snippets/`: `wf-multi-column`, `wf-semantic-checkboxes`, `wf-paper-tints`, and the new `wf-publish-enhance` (Publish footnote hover cards, quiet internal-link lift, print-safe callout/table rhythm).
+- Styled `[!math]`, `[!theorem]`, `[!lemma]`, and `[!proof]` callouts: unboxed Mineral Ink chrome, hidden default pencil icon, italic statement bodies with upright nested `<em>` for theorem/lemma, and a flow-root QED tombstone for proofs (`src/40-blocks/_epigraph-and-callouts.scss`).
+- Added `:not(.override)` per-note opt-out on wide/cards/print breakout `cssclasses` (`src/60-utilities/_cssclasses.scss`, `_print.scss`) and `cssclasses: [bases-plain]` to hide embedded Bases toolbars (`src/50-plugins/_bases-dataview.scss`).
+- Four opt-in official snippets compiled from `src/snippets/` into `snippets/`: `wf-multi-column`, `wf-semantic-checkboxes` (`[<]`, `[*]`, `[i]`, `["]`), `wf-paper-tints` (`tint-warm-xuan`, `tint-bamboo`, `tint-night-slate`), and `wf-publish-enhance` (Publish side-column dimming, active outline hairline, and `:target` footnote highlight).
+- Added Waitforit paper veil, grain, and font skinning for Companion's standalone Bookshelf view (`[data-type="waitforit-bookshelf"]` in `src/10-surfaces/_veil-and-grain.scss` and `src/50-plugins/_waitforit-companion.scss`).
 - Documented the Theme ↔ Companion configuration priority contract: Style Settings own the base prose/marginalia voices and E-Ink/focus state; Companion presets only override a voice when the user actively picks a non-`default` option.
-- Added a bilingual `test-vault/README.md` describing the reusable Showcase Vault layout (`00-specimen`, `10-stress`, `20-plugins`).
+- Added a bilingual `test-vault/README.md` describing the reusable Showcase Vault layout (`00-specimen`, `10-stress`, `20-plugins`, `30-showcase`).
 
 ### Changed
 
-- Refreshed the Companion integration list for `0.4.0`: virtual multi-note books, linked mentions, remaining reading time, pinned marginalia references, and editorial HTML export.
+- Compressed production `theme.css` (`~220 KB`) while linting expanded `dist/theme.expanded.css` and `dist/publish.expanded.css`, quantized paper grain PNGs to 2-bit indexed assets, and split CM6/App rules out of `publish.css` (`~31.9 KB <= 32 KB`).
+- Upgraded the Theme ↔ Companion contract to v2 (`docs/06-companion-theme-contract.md`) with 0.4.0 overlay skins and E-Ink guards (`src/50-plugins/_waitforit-companion.scss`).
+- Refreshed the Companion integration list for `0.4.0`: standalone multi-format bookshelf, virtual multi-note books, linked mentions, remaining reading time, pinned marginalia references, and editorial HTML export.
+- Refined Chinese Style Settings labels and descriptions in `src/style-settings.css` to clearer, more natural modern Chinese.
 - Synced `manifest.json` / `package.json` to `1.2.0` and added the official-market submission checklist (`docs/07-release-checklist.md`).
 
 ## [1.1.6] — 2026-12-03「Tooltip 与瞬态组件样式优化及 Canvas 留白修复」

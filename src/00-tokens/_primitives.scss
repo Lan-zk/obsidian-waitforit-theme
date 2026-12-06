@@ -4,20 +4,24 @@
  */
 @use "build-target" as target;
 
-@property --wf-veil-rgb {
-  syntax: "<number>+";
-  inherits: true;
-  initial-value: 250 249 246;
+@if not target.$publish {
+  @property --wf-veil-rgb {
+    syntax: "<number>+";
+    inherits: true;
+    initial-value: 250 249 246;
+  }
 }
 
 body {
   --wf-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wf-motion-hover: 160ms;
-  --wf-motion-chrome: 240ms;
-  --wf-motion-theme: 900ms;
+  @if not target.$publish {
+    --wf-motion-chrome: 240ms;
+    --wf-motion-theme: 900ms;
 
-  --wf-focus-width: 1px;
-  --wf-focus-offset: 3px;
+    --wf-focus-width: 1px;
+    --wf-focus-offset: 3px;
+  }
 }
 
 .theme-light {
@@ -28,8 +32,8 @@ body {
   --wf-muted-ink: rgb(25 24 22 / 0.64);
   --wf-faint-ink: rgb(25 24 22 / 0.38);
   --wf-hairline: rgb(39 37 34 / 0.16);
-  --wf-veil-rgb: 250 249 246;
   @if not target.$publish {
+    --wf-veil-rgb: 250 249 246;
     --wf-meadow-tint: #ecebe4;
     --wf-menu-scrim: rgb(250 249 246 / 0.96);
     --wf-menu-shadow: 0 8px 24px rgb(25 24 22 / 0.08);
@@ -44,8 +48,8 @@ body {
   --wf-muted-ink: rgb(238 236 231 / 0.58);
   --wf-faint-ink: rgb(238 236 231 / 0.36);
   --wf-hairline: rgb(244 242 238 / 0.15);
-  --wf-veil-rgb: 38 37 35;
   @if not target.$publish {
+    --wf-veil-rgb: 38 37 35;
     --wf-meadow-tint: #1d1e1b;
     --wf-menu-scrim: rgb(34 33 31 / 0.94);
     --wf-menu-shadow: 0 12px 32px rgb(0 0 0 / 0.42);

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOnce } from "./build.mjs";
-import { checkCssBudget } from "./check-budget.mjs";
+import { checkCssBudget, checkThemeContract } from "./check-budget.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -24,12 +24,26 @@ if (manifest.version !== baseVersion) {
 buildOnce();
 
 const themeCssPath = path.join(ROOT, "theme.css");
+const publishCssPath = path.join(ROOT, "publish.css");
 const styleSettingsPath = path.join(ROOT, "src", "style-settings.css");
-const budget = checkCssBudget(fs.readFileSync(themeCssPath, "utf8"), {
+const themeCss = fs.readFileSync(themeCssPath, "utf8");
+const publishCss = fs.existsSync(publishCssPath) ? fs.readFileSync(publishCssPath, "utf8") : "";
+const budget = checkCssBudget(themeCss, {
   styleSettingsRaw: fs.readFileSync(styleSettingsPath, "utf8"),
+  publishCss,
 });
-if (budget.errors.length > 0) {
-  throw new Error(`Budget gate failed:\n${budget.errors.join("\n")}`);
+const contractErrors = checkThemeContract(themeCss);
+const snippetErrors = [];
+const snippetsDir = path.join(ROOT, "snippets");
+if (fs.existsSync(snippetsDir)) {
+  for (const name of fs.readdirSync(snippetsDir).filter((f) => f.endsWith(".css")).sort()) {
+    const sRes = checkCssBudget(fs.readFileSync(path.join(snippetsDir, name), "utf8"));
+    for (const err of sRes.errors) snippetErrors.push(`[snippet:${name}] ${err}`);
+  }
+}
+const allErrors = [...budget.errors, ...contractErrors, ...snippetErrors];
+if (allErrors.length > 0) {
+  throw new Error(`Budget/contract gate failed:\n${allErrors.join("\n")}`);
 }
 
 const outDir = path.join(ROOT, "dist", "release", tagArg);

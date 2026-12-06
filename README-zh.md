@@ -102,9 +102,9 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 可选片段位于 [`snippets/`](./snippets/README.md)，由 `src/snippets/` 编译并继承主题设计令牌；按需复制到仓库 `.obsidian/snippets/` 并在 **设置 → 外观 → CSS 代码片段** 中启用：
 
 - `wf-multi-column.css` — `> [!multi-column]` 多栏 Callout 网格
-- `wf-semantic-checkboxes.css` — 四种额外几何复选框状态
-- `wf-paper-tints.css` — 扩展宣纸 / 淡竹 / 夜石纸色调
-- `wf-publish-enhance.css` — Publish 脚注悬浮卡与内链微交互
+- `wf-semantic-checkboxes.css` — 四种额外几何复选框状态（`[<]`、`[*]`、`[i]`、`["]`）
+- `wf-paper-tints.css` — 扩展宣纸 / 淡竹 / 夜石纸色调（`cssclasses: [tint-warm-xuan]` 等）
+- `wf-publish-enhance.css` — Publish 侧栏降噪、目录高亮与 `:target` 脚注定位（需追加至 Publish 根目录 `publish.css`）
 
 ### 配置优先级契约（主题 ↔ 伴侣插件）
 
@@ -142,7 +142,7 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 npm ci
 npm run check          # Dart Sass 编译 + stylelint + 体积/契约门禁 + 离线样式断言
 npm run shots          # 重新生成样张、移动端与 512x288 screenshot.png 预览图
-npm run release 1.1.3  # 在 dist/release/ 暂存发布文件与 SHA256SUMS.txt
+npm run release 1.2.0  # 在 dist/release/ 暂存发布文件与 SHA256SUMS.txt
 ```
 
 ## 文档与开源协议

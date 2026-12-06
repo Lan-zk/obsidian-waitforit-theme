@@ -13,6 +13,7 @@ const STYLE_SETTINGS_PATH = path.join(ROOT, "src", "style-settings.css");
 const OUT_THEME = path.join(ROOT, "theme.css");
 const OUT_THEME_EXPANDED = path.join(ROOT, "dist", "theme.expanded.css");
 const OUT_PUBLISH = path.join(ROOT, "publish.css");
+const OUT_PUBLISH_EXPANDED = path.join(ROOT, "dist", "publish.expanded.css");
 const SNIPPETS_SRC_DIR = path.join(ROOT, "src", "snippets");
 const SNIPPETS_OUT_DIR = path.join(ROOT, "snippets");
 
@@ -125,6 +126,16 @@ export function buildOnce() {
   fs.writeFileSync(OUT_THEME, themeCss, "utf8");
 
   if (fs.existsSync(PUBLISH_ENTRY)) {
+    const publishExpanded = stripInternalCssComments(
+      sass.compile(PUBLISH_ENTRY, {
+        charset: false,
+        style: "expanded",
+        loadPaths,
+      }).css,
+      { keepStylelint: true }
+    );
+    fs.writeFileSync(OUT_PUBLISH_EXPANDED, `${header}\n\n${publishExpanded}\n`, "utf8");
+
     const publishCompiled = stripInternalCssComments(
       sass.compile(PUBLISH_ENTRY, {
         charset: false,
@@ -144,6 +155,14 @@ export function buildOnce() {
       .filter((entry) => entry.isFile() && entry.name.endsWith(".scss") && !entry.name.startsWith("_"))
       .map((entry) => entry.name)
       .sort();
+    const expectedOut = new Set(snippetFiles.map((f) => `${f.slice(0, -5)}.css`));
+    if (fs.existsSync(SNIPPETS_OUT_DIR)) {
+      for (const entry of fs.readdirSync(SNIPPETS_OUT_DIR, { withFileTypes: true })) {
+        if (entry.isFile() && entry.name.endsWith(".css") && !expectedOut.has(entry.name)) {
+          fs.unlinkSync(path.join(SNIPPETS_OUT_DIR, entry.name));
+        }
+      }
+    }
     if (snippetFiles.length > 0) {
       fs.mkdirSync(SNIPPETS_OUT_DIR, { recursive: true });
       for (const fileName of snippetFiles) {

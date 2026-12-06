@@ -23,7 +23,7 @@ body {
 }
 
 /* Sidenote counter scope per rendered section / editor */
-#{target.sel(".markdown-preview-sizer", ".markdown-preview-sizer, .markdown-source-view.mod-cm6 .cm-content")} {
+#{target.sel(".markdown-preview-sizer", ".markdown-preview-sizer, .markdown-source-view.mod-cm6 .cm-content, .wf-reader-content")} {
   counter-reset: wf-sidenote;
 }
 

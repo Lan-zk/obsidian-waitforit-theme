@@ -137,18 +137,18 @@ flowchart LR
 
 | 任务编号 | 状态 | 所属仓库 | 优先级 | 涉及核心文件 / 目录 | 支撑产品需求 | 完成定义（DoD） |
 | :--- | :---: | :--- | :---: | :--- | :--- | :--- |
-| **BUD-01** | `[ ]` | `theme` | P0 | `scripts/build.mjs`, `package.json` | `THM-01` | CSS 规则体走 `compressed` 编译，展开态产物先过 `stylelint`，尾部拼接保留 `@settings` YAML |
-| **BUD-02** | `[ ]` | `theme` | P0 | `assets/fonts/*`, `assets/textures/*`, `scripts/encode-assets.mjs` | `THM-01` | 字体与纹理完成裁剪评估，合并 `BUD-01` 后 `theme.css <= 220 KB` |
-| **BUD-03** | `[ ]` | `theme` | P1 | `src/publish.scss`, `src/60-utilities/_print-and-mobile.scss`, `src/30-prose/_selection-and-search.scss` | `THM-02`, `PUB-02` | `publish.css` 剔除 App 移动端与 CM6 规则，体积回落至 `<= 32 KB` |
-| **BUD-04** | `[ ]` | `theme` | P1 | `scripts/build.mjs`, `scripts/check-budget.mjs`, `src/snippets/*` | `THM-02` | 支持 `snippets/*.css` 编译与 `stylelint` 校验；预算脚本输出 4 段字节明细 |
-| **ARC-01** | `[ ]` | `companion` | P0 | `src/reader/view.ts`, `gestures.ts`, `paginator.ts`, `navigation.ts`, `book-source.ts` | `SHF-01`–`02`, `RDR-01`, `BKC-01` | `view.ts <= 600` 行；抽象 `BookSource` 接口并实现 `SingleFileBookSource`；现有测试零回归 |
-| **ARC-02** | `[ ]` | `companion` | P0 | `src/reader/annotations/*`, `reading-annotations.ts`, `annotation-ui.ts` | `ANN-01`–`02`, `ANN-04`, `BKC-01` | 双端共享 `AnnotationHostAdapter`；`index.ts` 提供统一批注 IR 与书摘生成并附单测 |
-| **ARC-03** | `[ ]` | `companion` | P1 | `src/editor/*`（迁入 `lp-footnotes.ts`、预留 `typewriter-focus.ts`、`marginalia-authoring.ts`） | `WRT-01`–`03`, `ANN-04` | 与 `src/reader/` 物理隔离，CM6 事务/IME/撤销栈安全可单测 |
-| **CSS-01** | `[ ]` | `companion` | P1 | `src/styles/*`, `styles.css`, `scripts/build.mjs`, `stylelint` | `ANN-01`, `RDR-03`, `WRT-02` | `styles.css` 由 SCSS 模块编译生成，零 `!important`，通过 `stylelint` 校验 |
-| **CSS-02** | `[ ]` | `both` | P1 | `src/styles/_tokens-bind.scss`, `src/settings.ts` | `REL-01`, `RDR-01` | 清理冗余跨主题覆盖，主题激活态检测就位，双仓字体/外观设置职责边界清晰 |
-| **CTR-01** | `[ ]` | `both` | P0 | `docs/06-companion-theme-contract.md`, `check-budget.mjs`, `lint.mjs` | `REL-01`, `REL-03`, `WRT-02` | 契约清单补齐 `.wf-anno-*` / `.wf-md-toc-*` / 字体钩子与写作专注态槽位，两仓对称校验全绿 |
-| **CTR-02** | `[ ]` | `companion` | P0 | `scripts/lint.mjs`, `src/i18n.ts` | `REL-03` | `lint.mjs` 覆盖 `i18n.ts` 英文 Sentence Case 检查及 `en`/`zh` key 对称性检查，含自测负例 |
-| **TST-01** | `[ ]` | `companion` | P1 | `scripts/test-webgl.mjs` → `scripts/tests/*` | `REL-03`, `RDR-03` | 拆分为 4 个独立 Chromium 套件，固定覆盖 `1440×900` / `720×800` / `375×812` 三档视口 |
-| **TST-02** | `[ ]` | `companion` | P2 | `test/perf/*` 或 `scripts/bench.mjs` | `REL-03`, `BKC-01` | 100k / 500k 字符中文长文与多文件 `VirtualBookSource` 切换的耗时与释放校验可重复执行 |
-| **DAT-01** | `[ ]` | `companion` | P1 | `src/main.ts`, `src/settings.ts` | `SHF-01`–`03`, `BKC-01` | `data.json` 具备 `schemaVersion`、统一 `bookId` 命名空间、幂等迁移、失效路径 GC 与防抖合写保护 |
-| **EXP-01** | `[ ]` | `both` | P1 | `src/export/*`（Companion）, `src/publish.scss`（Theme） | `PUB-01` | 基于 `BookSource` + 批注 IR + 纸墨令牌，零外部依赖导出独立单文件 HTML 书页与印刷级 PDF 讲义 |
+| **BUD-01** | `[x]` | `theme` | P0 | `scripts/build.mjs`, `package.json` | `THM-01` | CSS 规则体走 `compressed` 编译，展开态产物先过 `stylelint`，尾部拼接保留 `@settings` YAML |
+| **BUD-02** | `[x]` | `theme` | P0 | `assets/fonts/*`, `assets/textures/*`, `scripts/encode-assets.mjs` | `THM-01` | 字体与纹理完成裁剪评估，合并 `BUD-01` 后 `theme.css <= 220 KB` |
+| **BUD-03** | `[x]` | `theme` | P1 | `src/publish.scss`, `src/60-utilities/_print-and-mobile.scss`, `src/30-prose/_selection-and-search.scss` | `THM-02`, `PUB-02` | `publish.css` 剔除 App 移动端与 CM6 规则，体积回落至 `<= 32 KB` |
+| **BUD-04** | `[x]` | `theme` | P1 | `scripts/build.mjs`, `scripts/check-budget.mjs`, `src/snippets/*` | `THM-02` | 支持 `snippets/*.css` 编译与 `stylelint` 校验；预算脚本输出 4 段字节明细 |
+| **ARC-01** | `[x]` | `companion` | P0 | `src/reader/view.ts`, `gestures.ts`, `paginator.ts`, `navigation.ts`, `book-source.ts` | `SHF-01`–`02`, `RDR-01`, `BKC-01` | `view.ts <= 600` 行；抽象 `BookSource` 接口并实现 `SingleFileBookSource`；现有测试零回归 |
+| **ARC-02** | `[x]` | `companion` | P0 | `src/reader/annotations/*`, `reading-annotations.ts`, `annotation-ui.ts` | `ANN-01`–`02`, `ANN-04`, `BKC-01` | 双端共享 `AnnotationHostAdapter`；`index.ts` 提供统一批注 IR 与书摘生成并附单测 |
+| **ARC-03** | `[x]` | `companion` | P1 | `src/editor/*`（迁入 `lp-footnotes.ts`、预留 `typewriter-focus.ts`、`marginalia-authoring.ts`） | `WRT-01`–`03`, `ANN-04` | 与 `src/reader/` 物理隔离，CM6 事务/IME/撤销栈安全可单测 |
+| **CSS-01** | `[x]` | `companion` | P1 | `src/styles/*`, `styles.css`, `scripts/build.mjs`, `stylelint` | `ANN-01`, `RDR-03`, `WRT-02` | `styles.css` 由 SCSS 模块编译生成，零 `!important`，通过 `stylelint` 校验 |
+| **CSS-02** | `[x]` | `both` | P1 | `src/styles/_tokens-bind.scss`, `src/settings.ts` | `REL-01`, `RDR-01` | 清理冗余跨主题覆盖，主题激活态检测就位，双仓字体/外观设置职责边界清晰 |
+| **CTR-01** | `[x]` | `both` | P0 | `docs/06-companion-theme-contract.md`, `check-budget.mjs`, `lint.mjs` | `REL-01`, `REL-03`, `WRT-02` | 契约清单补齐 `.wf-anno-*` / `.wf-md-toc-*` / 字体钩子与写作专注态槽位，两仓对称校验全绿 |
+| **CTR-02** | `[x]` | `companion` | P0 | `scripts/lint.mjs`, `src/i18n.ts` | `REL-03` | `lint.mjs` 覆盖 `i18n.ts` 英文 Sentence Case 检查及 `en`/`zh` key 对称性检查，含自测负例 |
+| **TST-01** | `[x]` | `companion` | P1 | `scripts/test-webgl.mjs` → `scripts/tests/*` | `REL-03`, `RDR-03` | 拆分为 4 个独立 Chromium 套件，固定覆盖 `1440×900` / `720×800` / `375×812` 三档视口 |
+| **TST-02** | `[x]` | `companion` | P2 | `test/perf/*` 或 `scripts/bench.mjs` | `REL-03`, `BKC-01` | 100k / 500k 字符中文长文与多文件 `VirtualBookSource` 切换的耗时与释放校验可重复执行 |
+| **DAT-01** | `[x]` | `companion` | P1 | `src/main.ts`, `src/settings.ts` | `SHF-01`–`03`, `BKC-01` | `data.json` 具备 `schemaVersion`、统一 `bookId` 命名空间、幂等迁移、失效路径 GC 与防抖合写保护 |
+| **EXP-01** | `[x]` | `both` | P1 | `src/export/*`（Companion）, `src/publish.scss`（Theme） | `PUB-01` | 基于 `BookSource` + 批注 IR + 纸墨令牌，零外部依赖导出独立单文件 HTML 书页与印刷级 PDF 讲义 |

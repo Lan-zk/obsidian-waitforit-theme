@@ -62,7 +62,7 @@
   }
 
   /* Reset inside nested embeds / popovers / Canvas cards */
-  #{target.sel(".markdown-embed :is(.el-table, .table-wrapper, .image-embed)", ":is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.el-table, .cm-embed-block.cm-table-widget, .table-wrapper, .image-embed)")} {
+  #{target.sel(":is(.hover-popover, .popover, .markdown-embed) :is(.el-table, .table-wrapper, .image-embed)", ":is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.el-table, .cm-embed-block.cm-table-widget, .table-wrapper, .image-embed)")} {
     width: 100%;
     inset-inline-start: 0;
   }

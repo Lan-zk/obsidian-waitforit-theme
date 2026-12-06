@@ -5,6 +5,7 @@
 @use "../00-tokens/build-target" as target;
 
 $rv-print-scope: target.sel(".markdown-preview-view", ":is(.print .markdown-preview-view, .markdown-preview-view)");
+$print-guard: target.sel("", "body:not(.wf-print-single) ");
 
 @media print {
   #{target.sel("body", "body, .print .markdown-preview-view")} {
@@ -56,19 +57,19 @@ $rv-print-scope: target.sel(".markdown-preview-view", ":is(.print .markdown-prev
   }
 
   /* D-3 Default (A): Tufte Two-Column A4 Handout (left 63% prose + right 31% marginalia) */
-  body:not(.wf-print-single) #{$rv-print-scope} .markdown-preview-sizer {
+  #{$print-guard}#{$rv-print-scope} .markdown-preview-sizer {
     width: 63%;
     max-width: none;
     margin-inline: 0 auto;
   }
 
   /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- narrow print RV wrapper */
-  body:not(.wf-print-single) #{$rv-print-scope} .markdown-preview-sizer > div:has(> .callout[data-callout="margin"]) {
+  #{$print-guard}#{$rv-print-scope} .markdown-preview-sizer > div:has(> .callout[data-callout="margin"]) {
     display: inline;
   }
 
-  body:not(.wf-print-single) #{$rv-print-scope} .callout[data-callout="margin"],
-  body:not(.wf-print-single) #{$rv-print-scope} :is(.sidenote, .marginnote) {
+  #{$print-guard}#{$rv-print-scope} .callout[data-callout="margin"],
+  #{$print-guard}#{$rv-print-scope} :is(.sidenote, .marginnote) {
     display: block;
     float: right;
     clear: right;
@@ -81,22 +82,22 @@ $rv-print-scope: target.sel(".markdown-preview-view", ":is(.print .markdown-prev
     line-height: 1.5;
   }
 
-  body:not(.wf-print-single) #{$rv-print-scope} .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title,
-  body:not(.wf-print-single) #{$rv-print-scope} .wf-margin-toggle:not(.sidenote-number) {
+  #{$print-guard}#{$rv-print-scope} .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title,
+  #{$print-guard}#{$rv-print-scope} .wf-margin-toggle:not(.sidenote-number) {
     display: none;
   }
 
-  body:not(.wf-print-single) #{$rv-print-scope} .wf-margin-toggle.sidenote-number {
+  #{$print-guard}#{$rv-print-scope} .wf-margin-toggle.sidenote-number {
     font-size: 0;
   }
 
-  body:not(.wf-print-single) #{$rv-print-scope} .sidenote::before {
+  #{$print-guard}#{$rv-print-scope} .sidenote::before {
     content: counter(wf-sidenote) ".\00a0";
   }
 
   /* Fullwidth blocks span across both prose and right margin columns on A4 (`63% * 1.56 = 98.3%`) */
-  body:not(.wf-print-single) #{$rv-print-scope}:is(.table-wide, .fullwidth, .wide, .cards) :is(.el-table, table),
-  body:not(.wf-print-single) #{$rv-print-scope} :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
+  #{$print-guard}#{$rv-print-scope}:is(.table-wide, .fullwidth, .wide, .cards):not(.override) :is(.el-table, table),
+  #{$print-guard}#{$rv-print-scope}:not(.override) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
     clear: both;
     width: 156%;
     max-width: none;
@@ -107,19 +108,19 @@ $rv-print-scope: target.sel(".markdown-preview-view", ":is(.print .markdown-prev
     break-inside: auto;
   }
 
+  /* Nested embeds & popovers stay inline even when printed */
+  #{target.sel(":is(.hover-popover, .popover, .markdown-embed) :is(.callout.callout[data-callout='margin'], .sidenote.sidenote, .marginnote.marginnote)", "body :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout.callout[data-callout='margin'], .sidenote.sidenote, .marginnote.marginnote)")} {
+    float: none;
+    clear: none;
+    width: 100%;
+    margin-inline: 0;
+    padding: 0.1rem 0 0.1rem 0.85rem;
+    border-inline-start: 1px solid var(--background-modifier-border);
+  }
+
   @if not target.$publish {
     .workspace {
       background: #ffffff;
-    }
-
-    /* Nested embeds & cards stay inline even when printed */
-    body :is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout.callout[data-callout="margin"], .sidenote.sidenote, .marginnote.marginnote) {
-      float: none;
-      clear: none;
-      width: 100%;
-      margin-inline: 0;
-      padding: 0.1rem 0 0.1rem 0.85rem;
-      border-inline-start: 1px solid var(--background-modifier-border);
     }
 
     /* D-3 Opt-in (B): Symmetric Centered Single-Column Manuscript (`body.wf-print-single`) */

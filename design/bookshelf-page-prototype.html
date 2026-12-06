@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="day" data-material="hinoki" data-device="desktop">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Waitforit 独立书架原型 v2 — 跨端、分类书架与书籍详情</title>
+<style>
+  /* =========================================================
+     Waitforit Exact Tokens & Quiet Editorial Restraint
+     ========================================================= */
+  :root,
+  html[data-mode="day"] {
+    color-scheme: light;
+    --wf-paper: #faf9f6;
+    --wf-surface: #f4f2ec;
+    --wf-meadow-tint: #ecebe4;
+    --wf-ink: #353431;
+    --wf-muted: rgb(25 24 22 / 0.62);
+    --wf-faint: rgb(25 24 22 / 0.38);
+    --wf-hairline: rgb(39 37 34 / 0.14);
+    --wf-hairline-strong: rgb(39 37 34 / 0.24);
+    --wf-wash: rgb(25 24 22 / 0.055);
+    --wf-wash-hover: rgb(25 24 22 / 0.085);
+    --wf-shadow-sheet: 0 12px 32px rgb(25 24 22 / 0.06);
+    --wf-shadow-book: 0 6px 14px rgb(25 24 22 / 0.11), 0 1px 3px rgb(25 24 22 / 0.08);
+    --wf-shadow-elevated: 0 14px 28px rgb(25 24 22 / 0.16), 0 4px 10px rgb(25 24 22 / 0.09);
+    --wf-cta-bg: #3d3b37;
+    --wf-cta-fg: #faf9f6;
+    --wf-grain: url("../assets/textures/grain-light.png");
+    --wf-grain-opacity: 0.06;
+    --wf-red: oklch(52% 0.075 28deg);
+    --wf-ochre: oklch(58% 0.07 58deg);
+    --wf-green: oklch(54% 0.062 155deg);
+    --wf-blue: oklch(50% 0.058 245deg);
+    --wf-purple: oklch(52% 0.058 300deg);
+  }
+
+  html[data-mode="night"] {
+    color-scheme: dark;
+    --wf-paper: #262523;
+    --wf-surface: #2c2b28;
+    --wf-meadow-tint: #1d1e1b;
+    --wf-ink: rgb(238 236 231 / 0.86);
+    --wf-muted: rgb(238 236 231 / 0.58);
+    --wf-faint: rgb(238 236 231 / 0.36);
+    --wf-hairline: rgb(244 242 238 / 0.14);
+    --wf-hairline-strong: rgb(244 242 238 / 0.24);
+    --wf-wash: rgb(238 236 231 / 0.08);
+    --wf-wash-hover: rgb(238 236 231 / 0.12);
+    --wf-shadow-sheet: 0 16px 38px rgb(0 0 0 / 0.42);
+    --wf-shadow-book: 0 8px 18px rgb(0 0 0 / 0.38), 0 1px 3px rgb(0 0 0 / 0.24);
+    --wf-shadow-elevated: 0 14px 28px rgb(0 0 0 / 0.52);
+    --wf-cta-bg: #dad6cc;
+    --wf-cta-fg: #232220;
+    --wf-grain: url("../assets/textures/grain-dark.png");
+    --wf-grain-opacity: 0.08;
+    --wf-red: oklch(70% 0.072 28deg);
+    --wf-ochre: oklch(73% 0.068 58deg);
+    --wf-green: oklch(72% 0.058 155deg);
+    --wf-blue: oklch(70% 0.055 245deg);
+    --wf-purple: oklch(71% 0.055 300deg);
+  }
+
+  html[data-mode="eink"] {
+    color-scheme: light;
+    --wf-paper: #ffffff;
+    --wf-surface: #fafafa;
+    --wf-meadow-tint: #f4f4f4;
+    --wf-ink: #111111;
+    --wf-muted: #444444;
+    --wf-faint: #666666;
+    --wf-hairline: #111111;
+    --wf-hairline-strong: #111111;
+    --wf-wash: #efefef;
+    --wf-wash-hover: #e4e4e4;
+    --wf-shadow-sheet: none;
+    --wf-shadow-book: none;
+    --wf-shadow-elevated: none;
+    --wf-cta-bg: #111111;
+    --wf-cta-fg: #ffffff;
+    --wf-grain: none;
+    --wf-grain-opacity: 0;
+    --wf-red: #111111;
+    --wf-ochre: #111111;
+    --wf-green: #111111;
+    --wf-blue: #111111;
+    --wf-purple: #111111;
+  }
+
+  /* =========================================================
+     Matte Shelf Ledge Materials (Zero Glossy Plastic)
+     ========================================================= */
+  html[data-material="hinoki"] {
+    --shelf-niche: #f1ede4;
+    --plank-top: #e7e0d2;
+    --plank-face: #dbd1be;
+    --plank-edge: #ccc0ab;
+    --plank-shadow: 0 10px 22px rgb(35 28 18 / 0.075), 0 2px 5px rgb(35 28 18 / 0.05);
+    --desk-bg: #f3efe7;
+  }
+
+  html[data-mode="night"][data-material="hinoki"] {
+    --shelf-niche: #21201d;
+    --plank-top: #4b4238;
+    --plank-face: #3b332b;
+    --plank-edge: #2d2620;
+    --plank-shadow: 0 12px 24px rgb(0 0 0 / 0.36);
+    --desk-bg: #252320;
+  }
+
+  html[data-material="walnut"] {
+    --shelf-niche: #eae5dc;
+    --plank-top: #8b7b6b;
+    --plank-face: #6e5f51;
+    --plank-edge: #55483d;
+    --plank-shadow: 0 10px 22px rgb(28 22 16 / 0.11), 0 2px 5px rgb(28 22 16 / 0.06);
+    --desk-bg: #eee9e0;
+  }
+
+  html[data-mode="night"][data-material="walnut"] {
+    --shelf-niche: #1d1b18;
+    --plank-top: #3e352d;
+    --plank-face: #2e2721;
+    --plank-edge: #211b16;
+    --plank-shadow: 0 12px 24px rgb(0 0 0 / 0.45);
+    --desk-bg: #221f1c;
+  }
+
+  html[data-material="paper"] {
+    --shelf-niche: var(--wf-surface);
+    --plank-top: var(--wf-paper);
+    --plank-face: #eae7df;
+    --plank-edge: var(--wf-hairline-strong);
+    --plank-shadow: 0 8px 18px rgb(25 24 22 / 0.05), 0 1px 3px rgb(25 24 22 / 0.04);
+    --desk-bg: var(--wf-surface);
+  }
+
+  html[data-mode="night"][data-material="paper"] {
+    --plank-face: #201f1d;
+    --plank-shadow: 0 10px 20px rgb(0 0 0 / 0.35);
+  }
+
+  html[data-mode="eink"] {
+    --shelf-niche: #ffffff;
+    --plank-top: #ffffff;
+    --plank-face: #f0f0f0;
+    --plank-edge: #111111;
+    --plank-shadow: none;
+    --desk-bg: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--wf-meadow-tint);
+    color: var(--wf-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    --font-serif: "ET Book", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+    --font-mono: "Commit Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* =========================================================
+     Top Prototype Review Bar (Unboxed Editorial Tabs)
+     ========================================================= */
+  .review-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--wf-paper);
+    border-bottom: 1px solid var(--wf-hairline);
+    padding: 8px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+
+  .review-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.78rem;
+  }
+
+  .review-brand strong {
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    font-weight: 500;
+  }
+
+  .review-brand span {
+    color: var(--wf-faint);
+    font-size: 0.72rem;
+  }
+
+  .review-groups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tab-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tab-strip-label {
+    font-size: 0.7rem;
+    color: var(--wf-faint);
+    margin-right: 4px;
+  }
+
+  .ed-tab {
+    appearance: none;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 0.75rem;
+    padding: 4px 7px;
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .ed-tab:hover {
+    color: var(--wf-ink);
+  }
+
+  .ed-tab.is-active {
+    color: var(--wf-ink);
+    font-weight: 500;
+    border-bottom-color: var(--wf-ink);
+  }
+
+  /* =========================================================
+     Device Viewport Shell (Desktop / iPad / Phone)
+     ========================================================= */
+  .viewport-stage {
+    padding: 18px 20px 44px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .device-frame {
+    width: 100%;
+    max-width: 1360px;
+    background: var(--wf-paper);
+    border: 1px solid var(--wf-hairline);
+    box-shadow: var(--wf-shadow-sheet);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 820px;
+    transition: max-width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Subtle Waitforit Paper Grain overlay inside study frame */
+  .device-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background-image: var(--wf-grain);
+    background-size: 120px 120px;
+    background-repeat: repeat;
+    opacity: var(--wf-grain-opacity);
+  }
+
+  html[data-device="ipad"] .device-frame {
+    max-width: 820px;
+    min-height: 920px;
+  }
+
+  html[data-device="phone"] .device-frame {
+    max-width: 390px;
+    min-height: 800px;
+    height: 800px;
+  }
+
+  /* Obsidian Tab Bar / Mobile Top Chrome */
+  .obs-tabbar {
+    height: 36px;
+    background: var(--wf-meadow-tint);
+    border-bottom: 1px solid var(--wf-hairline);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 14px;
+    gap: 4px;
+    position: relative;
+    z-index: 6;
+  }
+
+  .obs-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    margin-right: 12px;
+  }
+
+  .obs-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--wf-hairline);
+    background: var(--wf-paper);
+  }
+
+  .obs-tab {
+    height: 29px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--wf-muted);
+    border: 1px solid transparent;
+    border-bottom: 0;
+  }
+
+  .obs-tab.is-active {
+    background: var(--wf-paper);
+    color: var(--wf-ink);
+    border-color: var(--wf-hairline);
+    font-weight: 500;
+    position: relative;
+    top: 1px;
+    padding-bottom: 1px;
+  }
+
+  .phone-status {
+    display: none;
+    height: 28px;
+    padding: 0 18px;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--wf-muted);
+    border-bottom: 1px solid var(--wf-hairline);
+    background: var(--wf-paper);
+  }
+
+  html[data-device="phone"] .obs-tabbar {
+    display: none;
+  }
+
+  html[data-device="phone"] .phone-status {
+    display: flex;
+  }
+
+  /* =========================================================
+     Layer 1: Study Top Header
+     ========================================================= */
+  .study-header {
+    padding: 18px 26px 14px;
+    border-bottom: 1px solid var(--wf-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    position: relative;
+    z-index: 6;
+  }
+
+  html[data-device="phone"] .study-header {
+    padding: 12px 16px 10px;
+    gap: 8px;
+  }
+
+  .study-title h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  html[data-device="phone"] .study-title h1 {
+    font-size: 1.15rem;
+  }
+
+  .study-stats {
+    font-size: 0.74rem;
+    color: var(--wf-muted);
+    margin-top: 2px;
+  }
+
+  .study-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  html[data-device="phone"] .study-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .wf-underline-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--wf-hairline);
+    padding: 3px 2px;
+    width: 210px;
+  }
+
+  html[data-device="phone"] .wf-underline-search {
+    width: 150px;
+  }
+
+  .wf-underline-search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--wf-ink);
+    font-size: 0.78rem;
+    width: 100%;
+  }
+
+  .wf-underline-search input::placeholder {
+    color: var(--wf-faint);
+  }
+
+  .wf-btn-primary {
+    appearance: none;
+    border: 1px solid transparent;
+    background: var(--wf-cta-bg);
+    color: var(--wf-cta-fg);
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 140ms ease;
+  }
+
+  .wf-btn-primary:hover {
+    opacity: 0.88;
+  }
+
+  .wf-btn-ghost {
+    appearance: none;
+    border: 1px solid var(--wf-hairline);
+    background: transparent;
+    color: var(--wf-ink);
+    font-size: 0.76rem;
+    padding: 5px 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease;
+  }
+
+  .wf-btn-ghost:hover {
+    background: var(--wf-wash);
+  }
+
+  .wf-link-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 0.76rem;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+
+  .wf-link-btn:hover {
+    color: var(--wf-ink);
+  }
+
+  /* =========================================================
+     Workspace Grid & Responsive Container Rules
+     ========================================================= */
+  .study-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 336px;
+    min-height: 0;
+    position: relative;
+    z-index: 6;
+  }
+
+  html[data-device="ipad"] .study-body,
+  html[data-device="phone"] .study-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .study-main {
+    padding: 20px 26px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  html[data-device="phone"] .study-main {
+    padding: 12px 14px 28px;
+    gap: 14px;
+  }
+
+  /* =========================================================
+     Phone Horizontal Shelf Index Strip
+     ========================================================= */
+  .phone-shelf-tabs {
+    display: none;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .phone-shelf-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-device="phone"] .phone-shelf-tabs {
+    display: flex;
+  }
+
+  .phone-shelf-chip {
+    appearance: none;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 0.76rem;
+    padding: 4px 6px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .phone-shelf-chip.is-active {
+    color: var(--wf-ink);
+    font-weight: 500;
+    border-bottom-color: var(--wf-ink);
+  }
+
+  /* =========================================================
+     Layer 2: Reading Desk (最近在读)
+     ========================================================= */
+  .desk-surface {
+    background: var(--desk-bg);
+    border-top: 1px solid var(--wf-hairline);
+    border-bottom: 1px solid var(--wf-hairline);
+    padding: 16px 20px 18px;
+    box-shadow: 0 8px 18px rgb(25 24 22 / 0.04);
+  }
+
+  html[data-mode="eink"] .desk-surface {
+    box-shadow: none;
+    border-bottom: 1.5px solid #111111;
+  }
+
+  html[data-device="phone"] .desk-surface {
+    padding: 12px 14px;
+  }
+
+  .desk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .quiet-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--wf-muted);
+  }
+
+  .desk-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.45fr) 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  html[data-device="ipad"] .desk-grid {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 14px;
+  }
+
+  html[data-device="phone"] .desk-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .desk-hero {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .desk-hero-cover {
+    position: relative;
+    width: 102px;
+    height: 152px;
+    flex-shrink: 0;
+    background: var(--wf-paper);
+    border: 1px solid var(--wf-hairline);
+    box-shadow: var(--wf-shadow-book);
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  }
+
+  html[data-device="phone"] .desk-hero-cover {
+    width: 66px;
+    height: 98px;
+  }
+
+  .desk-hero-cover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--wf-shadow-elevated);
+  }
+
+  .desk-hero-cover.is-selected {
+    box-shadow: var(--wf-shadow-elevated);
+    border-color: var(--wf-hairline-strong);
+  }
+
+  .silk-ribbon {
+    position: absolute;
+    bottom: -10px;
+    right: 12px;
+    width: 11px;
+    height: 20px;
+    background: var(--wf-red);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+    z-index: 4;
+  }
+
+  html[data-device="phone"] .silk-ribbon {
+    width: 8px;
+    height: 14px;
+    bottom: -7px;
+    right: 8px;
+  }
+
+  .desk-hero-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .desk-hero-info h3 {
+    margin: 0 0 3px;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  html[data-device="phone"] .desk-hero-info h3 {
+    font-size: 1rem;
+  }
+
+  .desk-route {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--wf-muted);
+    margin-bottom: 5px;
+  }
+
+  .desk-blurb {
+    font-size: 0.78rem;
+    color: var(--wf-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 9px;
+  }
+
+  html[data-device="phone"] .desk-blurb {
+    display: none;
+  }
+
+  .progress-line-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--wf-muted);
+    margin-bottom: 10px;
+  }
+
+  .hairline-track {
+    flex: 1;
+    height: 2px;
+    background: var(--wf-hairline);
+  }
+
+  .hairline-track > div {
+    height: 100%;
+    background: var(--wf-ink);
+  }
+
+  .desk-companions {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: flex-end;
+    border-left: 1px solid var(--wf-hairline);
+    padding-left: 18px;
+  }
+
+  html[data-device="phone"] .desk-companions {
+    display: none;
+  }
+
+  .desk-mini-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    width: 80px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .desk-mini-cover {
+    width: 80px;
+    height: 118px;
+    border: 1px solid var(--wf-hairline);
+    background: var(--wf-paper);
+    box-shadow: var(--wf-shadow-book);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .desk-mini-btn:hover .desk-mini-cover {
+    transform: translateY(-4px);
+    box-shadow: var(--wf-shadow-elevated);
+  }
+
+  .desk-mini-btn.is-selected .desk-mini-cover {
+    box-shadow: var(--wf-shadow-elevated);
+    border-color: var(--wf-hairline-strong);
+  }
+
+  .desk-mini-title {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .desk-mini-sub {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--wf-faint);
+  }
+
+  .resume-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border: 1px solid var(--wf-hairline);
+    background: var(--wf-surface);
+    font-size: 0.8rem;
+  }
+
+  /* =========================================================
+     Layer 3: Thematic Shelves & Matte Floating Ledges
+     ========================================================= */
+  .shelf-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--wf-hairline);
+    padding-bottom: 8px;
+  }
+
+  html[data-device="phone"] .shelf-bar {
+    display: none;
+  }
+
+  .shelf-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiet-select {
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid var(--wf-hairline);
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 0.74rem;
+    padding: 3px 14px 3px 2px;
+    cursor: pointer;
+  }
+
+  .bookcase-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .shelf-tier {
+    background: var(--shelf-niche);
+    padding-top: 12px;
+    position: relative;
+  }
+
+  .tier-head {
+    padding: 0 18px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .tier-title {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--wf-ink);
+  }
+
+  .tier-hint {
+    font-size: 0.71rem;
+    color: var(--wf-faint);
+  }
+
+  html[data-device="phone"] .tier-hint {
+    display: none;
+  }
+
+  .tier-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 9px;
+    padding: 24px 20px 0;
+    min-height: 214px;
+  }
+
+  /* iPad horizontal shelf scrolling */
+  html[data-device="ipad"] .tier-items {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 2px;
+  }
+
+  .tier-items.is-front-mode {
+    gap: 20px;
+    padding-top: 14px;
+  }
+
+  /* Phone 3-column face-out grid */
+  html[data-device="phone"] .tier-items.is-front-mode {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 12px;
+    padding: 12px 14px 12px;
+    min-height: 0;
+  }
+
+  html[data-device="phone"] .tier-items:not(.is-front-mode) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 18px 14px 0;
+    min-height: 188px;
+  }
+
+  /* Matte Architectural Shelf Ledge (Zero glossy gradient) */
+  .shelf-ledge {
+    height: 13px;
+    background: linear-gradient(to bottom, var(--plank-top) 0%, var(--plank-top) 36%, var(--plank-face) 38%, var(--plank-edge) 100%);
+    box-shadow: var(--plank-shadow);
+    position: relative;
+  }
+
+  .shelf-ledge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(90deg, transparent 0 18px, rgb(0 0 0 / 0.25) 18px 19px);
+  }
+
+  html[data-material="paper"] .shelf-ledge::before,
+  html[data-mode="eink"] .shelf-ledge::before {
+    display: none;
+  }
+
+  html[data-mode="eink"] .shelf-ledge {
+    height: 6px;
+    background: var(--plank-face);
+    border-top: 1.5px solid #111111;
+    border-bottom: 1.5px solid #111111;
+  }
+
+  /* =========================================================
+     3D Spine-to-Cover Books (Clean Tactile Elevation)
+     ========================================================= */
+  .book3d-slot {
+    position: relative;
+    height: var(--bh, 192px);
+    width: var(--bw, 42px);
+    perspective: 1200px;
+    transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1), margin 300ms ease;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  html[data-device="phone"] .book3d-slot {
+    width: 48px;
+    height: 170px;
+  }
+
+  .book3d-slot.is-open {
+    width: 128px;
+    margin: 0 6px;
+    z-index: 8;
+  }
+
+  html[data-device="phone"] .book3d-slot.is-open {
+    width: 112px;
+  }
+
+  .book3d-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    text-align: left;
+  }
+
+  .book3d-slot:not(.is-open):hover .book3d-btn {
+    transform: translateY(-9px) rotateZ(-0.8deg);
+  }
+
+  /* Refined Warm-Paper Hover Tooltip (Not harsh black) */
+  .spine-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--wf-paper);
+    color: var(--wf-ink);
+    border: 1px solid var(--wf-hairline-strong);
+    padding: 3px 9px;
+    font-size: 0.71rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 140ms ease, transform 140ms ease;
+    z-index: 25;
+    box-shadow: 0 6px 16px rgb(25 24 22 / 0.10);
+  }
+
+  .book3d-slot:not(.is-open):hover .spine-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  html[data-device="ipad"] .spine-tooltip,
+  html[data-device="phone"] .spine-tooltip {
+    display: none;
+  }
+
+  .book3d-spine {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: var(--spine-bg, #546358);
+    color: #faf9f6;
+    padding: 9px 4px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow:
+      inset 4px 0 7px rgb(255 255 255 / 0.14),
+      inset -4px 0 8px rgb(0 0 0 / 0.22),
+      2px 0 6px rgb(0 0 0 / 0.14);
+    backface-visibility: hidden;
+    transition: opacity 200ms ease;
+  }
+
+  .book3d-slot.is-open .book3d-spine {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .book3d-spine::before,
+  .book3d-spine::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 1px;
+    background: rgb(255 250 238 / 0.28);
+  }
+
+  .book3d-spine::before {
+    top: 24px;
+  }
+
+  .book3d-spine::after {
+    bottom: 22px;
+  }
+
+  html[data-mode="eink"] .book3d-spine {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #111111;
+    box-shadow: none;
+  }
+
+  .spine-kind {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+
+  .spine-vert-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    max-height: calc(var(--bh, 192px) - 58px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .spine-pct {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    opacity: 0.82;
+  }
+
+  .book3d-front {
+    position: absolute;
+    inset: 0;
+    width: 128px;
+    height: 100%;
+    background: var(--wf-paper);
+    border: 1px solid var(--wf-hairline);
+    box-shadow: var(--wf-shadow-elevated);
+    opacity: 0;
+    transform: rotateY(-65deg) scale(0.93);
+    transform-origin: left center;
+    transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  html[data-device="phone"] .book3d-front {
+    width: 112px;
+  }
+
+  .book3d-slot.is-open .book3d-front {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+    pointer-events: auto;
+    border-color: var(--wf-hairline-strong);
+  }
+
+  /* =========================================================
+     Face-Out Cover Book (Front Mode & Phone Default)
+     ========================================================= */
+  .front-book-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    width: 118px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  html[data-device="phone"] .front-book-btn {
+    width: 100%;
+  }
+
+  .front-book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    position: relative;
+    border: 1px solid var(--wf-hairline);
+    background: var(--wf-paper);
+    box-shadow: var(--wf-shadow-book);
+    transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 170ms ease;
+    overflow: hidden;
+  }
+
+  .front-book-btn:hover .front-book-cover {
+    transform: translateY(-5px);
+    box-shadow: var(--wf-shadow-elevated);
+  }
+
+  .front-book-btn.is-selected .front-book-cover {
+    transform: translateY(-4px);
+    box-shadow: var(--wf-shadow-elevated);
+    border-color: var(--wf-hairline-strong);
+  }
+
+  /* Subtle hairline progress thread along bottom cover edge (replaces black pill) */
+  .cover-progress-thread {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    background: rgb(25 24 22 / 0.08);
+    z-index: 4;
+  }
+
+  .cover-progress-thread > div {
+    height: 100%;
+    background: var(--accent, var(--wf-ink));
+  }
+
+  .front-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: var(--wf-muted);
+  }
+
+  .front-caption-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--wf-ink);
+  }
+
+  .front-caption-meta {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--wf-faint);
+    flex-shrink: 0;
+  }
+
+  /* Ghost Bookend (+ 添加新书) */
+  .ghost-bookend {
+    appearance: none;
+    border: 1px dashed var(--wf-hairline-strong);
+    background: transparent;
+    color: var(--wf-faint);
+    width: 42px;
+    height: 168px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    transition: color 140ms ease, background-color 140ms ease;
+  }
+
+  .tier-items.is-front-mode .ghost-bookend {
+    width: 118px;
+    height: 177px;
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.02em;
+    align-self: flex-start;
+  }
+
+  html[data-device="phone"] .tier-items.is-front-mode .ghost-bookend {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .ghost-bookend:hover {
+    color: var(--wf-ink);
+    background: var(--wf-wash);
+  }
+
+  /* =========================================================
+     Clean Waitforit Typographic Cover (Iwanami / 理想国)
+     ========================================================= */
+  .typo-cover {
+    width: 100%;
+    height: 100%;
+    padding: 13px 10px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: var(--wf-paper);
+  }
+
+  .typo-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 1px;
+    background: var(--wf-hairline);
+  }
+
+  .typo-band {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent, var(--wf-ink));
+  }
+
+  .typo-seal {
+    align-self: flex-end;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    color: var(--accent, var(--wf-muted));
+    letter-spacing: 0.03em;
+  }
+
+  .typo-title {
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    line-height: 1.32;
+    font-weight: 500;
+    color: var(--wf-ink);
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .typo-foot {
+    border-top: 1px solid var(--wf-hairline);
+    padding-top: 4px;
+    font-size: 0.62rem;
+    color: var(--wf-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* =========================================================
+     Bookplate Inspector (Desktop Sticky / iPad Slide-Over / Phone Bottom Sheet)
+     ========================================================= */
+  .inspector-scrim {
+    display: none;
+  }
+
+  .inspector {
+    border-left: 1px solid var(--wf-hairline);
+    background: var(--wf-surface);
+    padding: 18px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .inspector-drag-handle {
+    display: none;
+    width: 36px;
+    height: 4px;
+    background: var(--wf-hairline-strong);
+    margin: 0 auto 4px;
+  }
+
+  .inspector-close-btn {
+    display: none;
+  }
+
+  /* iPad Slide-Over Drawer */
+  html[data-device="ipad"] .inspector-scrim.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgb(25 24 22 / 0.18);
+    z-index: 28;
+  }
+
+  html[data-device="ipad"] .inspector {
+    position: absolute;
+    top: 36px;
+    right: 0;
+    bottom: 0;
+    width: 340px;
+    z-index: 30;
+    box-shadow: -12px 0 32px rgb(25 24 22 / 0.14);
+    transform: translateX(102%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+
+  html[data-device="ipad"] .inspector.is-open {
+    transform: translateX(0);
+  }
+
+  html[data-device="ipad"] .inspector-close-btn,
+  html[data-device="phone"] .inspector-close-btn {
+    display: inline-block;
+  }
+
+  /* Phone Bottom Sheet */
+  html[data-device="phone"] .inspector-scrim.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgb(25 24 22 / 0.24);
+    z-index: 28;
+  }
+
+  html[data-device="phone"] .inspector {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 76%;
+    z-index: 30;
+    border-left: 0;
+    border-top: 1px solid var(--wf-hairline-strong);
+    box-shadow: 0 -12px 30px rgb(25 24 22 / 0.16);
+    padding: 10px 18px 22px;
+    transform: translateY(104%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+
+  html[data-device="phone"] .inspector.is-open {
+    transform: translateY(0);
+  }
+
+  html[data-device="phone"] .inspector-drag-handle {
+    display: block;
+  }
+
+  .inspector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--wf-hairline);
+  }
+
+  .inspector-head span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--wf-muted);
+  }
+
+  .inspector-hero {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .inspector-cover {
+    width: 84px;
+    height: 126px;
+    flex-shrink: 0;
+    border: 1px solid var(--wf-hairline);
+    box-shadow: var(--wf-shadow-book);
+    background: var(--wf-paper);
+  }
+
+  .inspector-title {
+    margin: 0 0 3px;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .inspector-author {
+    font-size: 0.76rem;
+    color: var(--wf-muted);
+    margin-bottom: 6px;
+  }
+
+  .engine-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    padding: 2px 6px;
+    background: var(--wf-wash);
+    color: var(--wf-ink);
+  }
+
+  .inspector-tabs {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid var(--wf-hairline);
+  }
+
+  .inspector-blurb {
+    font-size: 0.8rem;
+    color: var(--wf-muted);
+    line-height: 1.65;
+  }
+
+  .provenance-note {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--wf-faint);
+    padding: 6px 9px;
+    background: var(--wf-paper);
+    border-left: 2px solid var(--wf-hairline-strong);
+  }
+
+  .meta-kv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    font-size: 0.74rem;
+    padding: 8px 0;
+    border-top: 1px solid var(--wf-hairline);
+    border-bottom: 1px solid var(--wf-hairline);
+  }
+
+  .meta-kv b {
+    display: block;
+    font-size: 0.64rem;
+    color: var(--wf-faint);
+    font-weight: 400;
+  }
+
+  /* TOC List inside Bookplate */
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+
+  .toc-item {
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid var(--wf-hairline);
+    background: transparent;
+    color: var(--wf-muted);
+    padding: 8px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .toc-item:hover {
+    color: var(--wf-ink);
+    background: var(--wf-wash);
+  }
+
+  .toc-item.is-current {
+    color: var(--wf-ink);
+    font-weight: 500;
+  }
+
+  .toc-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wf-green);
+    margin-right: 6px;
+  }
+
+  .toc-sub {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--wf-faint);
+    flex-shrink: 0;
+  }
+
+  /* Edit & Shelf Assignment Tab */
+  .edit-field label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--wf-muted);
+    margin-bottom: 4px;
+  }
+
+  .edit-field select,
+  .edit-field textarea {
+    width: 100%;
+    border: 1px solid var(--wf-hairline);
+    background: var(--wf-paper);
+    color: var(--wf-ink);
+    font-family: inherit;
+    font-size: 0.76rem;
+    padding: 6px 8px;
+  }
+
+  .edit-field textarea {
+    min-height: 66px;
+    resize: vertical;
+  }
+
+  .swatch-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .swatch-btn {
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgb(0 0 0 / 0.18);
+    cursor: pointer;
+  }
+
+  .swatch-btn.is-active {
+    box-shadow: 0 0 0 2px var(--wf-paper), 0 0 0 3.5px var(--wf-ink);
+  }
+
+  /* =========================================================
+     Empty State & Modals & Toast
+     ========================================================= */
+  .empty-study {
+    padding: 44px 24px;
+    text-align: center;
+    background: var(--shelf-niche);
+    border-top: 1px solid var(--wf-hairline);
+    border-bottom: 1px solid var(--wf-hairline);
+  }
+
+  .empty-study h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .empty-study p {
+    margin: 0 auto 24px;
+    max-width: 500px;
+    font-size: 0.82rem;
+    color: var(--wf-muted);
+  }
+
+  .empty-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 740px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  html[data-device="phone"] .empty-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .empty-card {
+    appearance: none;
+    border: 1px solid var(--wf-hairline);
+    background: var(--wf-paper);
+    color: inherit;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .empty-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--wf-shadow-book);
+  }
+
+  .empty-card strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    margin-bottom: 4px;
+  }
+
+  .empty-card span {
+    font-size: 0.74rem;
+    color: var(--wf-muted);
+  }
+
+  .modal-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgb(25 24 22 / 0.28);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-scrim.is-open {
+    display: flex;
+  }
+
+  .picker-modal {
+    width: 100%;
+    max-width: 540px;
+    background: var(--wf-paper);
+    border: 1px solid var(--wf-hairline-strong);
+    box-shadow: var(--wf-shadow-sheet);
+  }
+
+  .picker-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--wf-hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .picker-head h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 500;
+  }
+
+  .picker-sub {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--wf-hairline);
+    background: var(--wf-surface);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .picker-row {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid var(--wf-hairline);
+    background: transparent;
+    color: inherit;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .picker-row:hover {
+    background: var(--wf-wash);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(14px);
+    z-index: 95;
+    background: var(--wf-cta-bg);
+    color: var(--wf-cta-fg);
+    padding: 8px 15px;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  .toast-undo {
+    appearance: none;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Review Toolbar -->
+<div class="review-bar">
+  <div class="review-brand">
+    <strong>Waitforit 书架原型 v2</strong>
+    <span>纸张质感 · 跨端布局 · 自定义分类 · 书籍目录</span>
+  </div>
+  <div class="review-groups">
+    <div class="tab-strip">
+      <span class="tab-strip-label">设备</span>
+      <button class="ed-tab is-active" data-set-device="desktop">桌面端</button>
+      <button class="ed-tab" data-set-device="ipad">iPad (820px)</button>
+      <button class="ed-tab" data-set-device="phone">手机 (390px)</button>
+    </div>
+    <div class="tab-strip">
+      <span class="tab-strip-label">主题</span>
+      <button class="ed-tab is-active" data-set-mode="day">日间宣纸</button>
+      <button class="ed-tab" data-set-mode="night">夜间墨纸</button>
+      <button class="ed-tab" data-set-mode="eink">E-Ink</button>
+    </div>
+    <div class="tab-strip">
+      <span class="tab-strip-label">架材</span>
+      <button class="ed-tab is-active" data-set-mat="hinoki">浅木</button>
+      <button class="ed-tab" data-set-mat="walnut">深木</button>
+      <button class="ed-tab" data-set-mat="paper">极简</button>
+    </div>
+    <div class="tab-strip">
+      <span class="tab-strip-label">状态</span>
+      <button class="ed-tab is-active" data-set-empty="0">正常书房</button>
+      <button class="ed-tab" data-set-empty="1">空书架</button>
+    </div>
+  </div>
+</div>
+
+<!-- Simulated Device Frame -->
+<div class="viewport-stage">
+  <div class="device-frame">
+    <div class="obs-tabbar">
+      <div class="obs-dots" aria-hidden="true">
+        <span class="obs-dot"></span><span class="obs-dot"></span><span class="obs-dot"></span>
+      </div>
+      <div class="obs-tab is-active">我的书架</div>
+      <div class="obs-tab">翻书试读样张</div>
+    </div>
+    <div class="phone-status">
+      <span>9:41</span>
+      <span>Waitforit · 书房</span>
+      <span>100%</span>
+    </div>
+
+    <!-- Layer 1: Study Header -->
+    <header class="study-header">
+      <div class="study-title">
+        <h1>书架</h1>
+        <div class="study-stats" id="study-stats"></div>
+      </div>
+      <div class="study-controls">
+        <div class="wf-underline-search">
+          <span style="color:var(--wf-faint);font-size:0.8rem;">⌕</span>
+          <input type="text" id="shelf-search" placeholder="筛选书名、作者或路径..." />
+        </div>
+        <div class="tab-strip" id="view-switch">
+          <button class="ed-tab is-active" data-set-view="hybrid">默认</button>
+          <button class="ed-tab" data-set-view="front">封面</button>
+          <button class="ed-tab" data-set-view="spine">书脊</button>
+        </div>
+        <button class="wf-btn-ghost" id="btn-open-picker">+ 添加到书架</button>
+      </div>
+    </header>
+
+    <!-- Study Split / Responsive Body -->
+    <div class="study-body">
+      <div class="study-main" id="study-main"></div>
+      <div class="inspector-scrim" id="inspector-scrim"></div>
+      <aside class="inspector" id="inspector"></aside>
+    </div>
+  </div>
+</div>
+
+<!-- Vault Picker Modal -->
+<div class="modal-scrim" id="picker-scrim">
+  <div class="picker-modal" role="dialog" aria-label="收入书架">
+    <div class="picker-head">
+      <h3>添加到书架</h3>
+      <button class="wf-link-btn" id="btn-close-picker">✕</button>
+    </div>
+    <div class="picker-sub">
+      <div class="tab-strip">
+        <button class="ed-tab is-active" data-picker-tab="md">Markdown 笔记 / 目录</button>
+        <button class="ed-tab" data-picker-tab="ebook">PDF / EPUB / TXT</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--wf-muted);">
+        <span>放入书架：</span>
+        <select class="quiet-select" id="picker-target-shelf"></select>
+      </div>
+    </div>
+    <div id="picker-list" style="max-height:300px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toast-msg"></span>
+  <button class="toast-undo" id="toast-undo" style="display:none;">撤销</button>
+</div>
+
+<script>
+const INITIAL_SHELVES = [
+  { id: "design", name: "设计美学", hint: "混排 EPUB / PDF / MD 目录 · 可绑定 Books/设计/ 自动上架" },
+  { id: "manuscripts", name: "笔记与手稿", hint: "Markdown 长文、文件夹目录与 MOC 合编" },
+  { id: "stories", name: "历史与小说", hint: "TXT 与长篇文学" },
+  { id: "inbox", name: "待整理", hint: "新添加或未分类的读物" }
+];
+
+const INITIAL_BOOKS = [
+  {
+    id: "hara",
+    shelfId: "design",
+    title: "设计中的设计",
+    kind: "EPUB",
+    badge: "EPUB",
+    engine: "默认打开（后续支持阅读模式）",
+    author: "原研哉",
+    path: "Books/设计中的设计.epub",
+    chapter: "第四章 · 纸的可能性",
+    progress: 42,
+    time: "12 分钟前",
+    onDesk: true,
+    bookmarks: 3,
+    annotations: 11,
+    height: 200,
+    width: 46,
+    accent: "var(--wf-ochre)",
+    spineColor: "#87735b",
+    coverType: "svg-hara",
+    sourceNote: "元数据来源：EPUB OPF 封面与 dc:description · 目录：nav.xhtml",
+    blurb: "从“日常的陌生化”出发，探讨信息建筑、纸张触感与“白”的意义。内嵌封面、出版信息与完整章节目录。",
+    toc: [
+      { label: "第一章 · 什么是设计", sub: "12%" },
+      { label: "第二章 · RE-DESIGN 日常的二十一世纪", sub: "28%" },
+      { label: "第三章 · 信息建筑的思考方式", sub: "35%" },
+      { label: "第四章 · 纸的可能性", sub: "42%", current: true },
+      { label: "第五章 · 白与虚空", sub: "74%" }
+    ]
+  },
+  {
+    id: "grid",
+    shelfId: "design",
+    title: "平面设计中的网格系统",
+    kind: "PDF",
+    badge: "PDF",
+    engine: "Obsidian 原生 PDF 视图",
+    author: "Josef Müller-Brockmann",
+    path: "Papers/Grid-Systems.pdf",
+    chapter: "P.114 · 8 栏与 12 栏排版",
+    progress: 68,
+    time: "昨天",
+    onDesk: true,
+    bookmarks: 4,
+    annotations: 9,
+    height: 208,
+    width: 50,
+    accent: "var(--wf-red)",
+    spineColor: "#7d564f",
+    coverType: "svg-grid",
+    sourceNote: "封面来源：PDF 第 1 页缩略图 · 目录来源：PDF 内置 Outline 大纲",
+    blurb: "固定版式 PDF 经典文献。书架负责统一归类与续读定位，点击后交由 Obsidian 原生 PDF 查看器或 PDF++ 打开。",
+    toc: [
+      { label: "Grid and Design Philosophy", sub: "P.9" },
+      { label: "Typographic Grid Construction", sub: "P.49" },
+      { label: "8-Column & 12-Column Grids", sub: "P.114", current: true },
+      { label: "Grid Systems in Exhibition", sub: "P.148" }
+    ]
+  },
+  {
+    id: "bookart",
+    shelfId: "design",
+    title: "书的形制与纸的呼吸",
+    kind: "EPUB",
+    badge: "EPUB",
+    engine: "默认打开（后续支持阅读模式）",
+    author: "吕敬人",
+    path: "Books/书的形制.epub",
+    chapter: "第二章 · 开本与天头",
+    progress: 18,
+    time: "5 天前",
+    onDesk: false,
+    bookmarks: 1,
+    annotations: 2,
+    height: 196,
+    width: 44,
+    accent: "var(--wf-ochre)",
+    spineColor: "#7b6c58",
+    coverType: "svg-lv",
+    sourceNote: "元数据来源：EPUB OPF 封面与简介 · 目录：toc.ncx",
+    blurb: "谈东方书籍装帧中的纸张纤维、书口留白与翻阅手感的空间节奏。",
+    toc: [
+      { label: "序 · 从竹简到线装", sub: "4%" },
+      { label: "第一章 · 纸的性格与肌理", sub: "11%" },
+      { label: "第二章 · 开本与天头", sub: "18%", current: true },
+      { label: "第三章 · 书脊与书口", sub: "56%" }
+    ]
+  },
+  {
+    id: "tufte",
+    shelfId: "design",
+    title: "Envisioning Information",
+    kind: "PDF",
+    badge: "PDF",
+    engine: "Obsidian 原生 PDF 视图",
+    author: "Edward R. Tufte",
+    path: "Papers/Envisioning-Information.pdf",
+    chapter: "Ch.3 · Layering and Separation",
+    progress: 54,
+    time: "1 周前",
+    onDesk: false,
+    bookmarks: 5,
+    annotations: 12,
+    height: 204,
+    width: 48,
+    accent: "var(--wf-blue)",
+    spineColor: "#52606e",
+    coverType: "svg-tufte",
+    sourceNote: "封面来源：PDF 第 1 页缩略图 · 目录来源：PDF Outline",
+    blurb: "信息设计经典著作，直接影响了 Waitforit 的旁注网格与微缩图表布局语言。",
+    toc: [
+      { label: "1. Escaping Flatland", sub: "P.12" },
+      { label: "2. Micro/Macro Readings", sub: "P.37" },
+      { label: "3. Layering and Separation", sub: "P.53", current: true },
+      { label: "4. Small Multiples", sub: "P.67" }
+    ]
+  },
+  {
+    id: "showcase",
+    shelfId: "design",
+    title: "30-showcase",
+    kind: "MD",
+    badge: "目录 · 6篇",
+    engine: "阅读模式（合集）",
+    author: "文件夹合集",
+    path: "30-showcase",
+    chapter: "02-typography",
+    progress: 25,
+    time: "40 分钟前",
+    onDesk: false,
+    bookmarks: 0,
+    annotations: 1,
+    height: 188,
+    width: 38,
+    accent: "var(--wf-blue)",
+    spineColor: "#586470",
+    coverType: "typo",
+    sourceNote: "简介来源：首篇导语自动摘录 · 目录来源：文件夹内 6 篇 Markdown",
+    blurb: "纸面肌理、中西文排版、翻书阅读与反向链接展示合集，按文件夹顺序编排成一本连续虚拟书。",
+    toc: [
+      { label: "00-index", sub: "第 1 篇" },
+      { label: "01-paper", sub: "第 2 篇" },
+      { label: "02-typography", sub: "第 3 篇", current: true },
+      { label: "03-reading", sub: "第 4 篇" },
+      { label: "04-linked-mention", sub: "第 5 篇" }
+    ]
+  },
+  {
+    id: "sample",
+    shelfId: "manuscripts",
+    title: "翻书试读样张",
+    kind: "MD",
+    badge: "Markdown",
+    engine: "阅读模式",
+    author: "Waitforit 样张",
+    path: "20-plugins/翻书试读样张.md",
+    chapter: "第三章 · 旁注与脚注",
+    progress: 72,
+    time: "刚刚",
+    onDesk: true,
+    bookmarks: 2,
+    annotations: 7,
+    height: 194,
+    width: 42,
+    accent: "var(--wf-green)",
+    spineColor: "#546358",
+    coverType: "typo",
+    sourceNote: "简介来源：正文首段自动摘录 · 目录来源：Obsidian metadataCache 标题",
+    blurb: "眉批写在正文旁边，脚注则把更长的旁枝收进页底或章末。两者都不应该打断主句的呼吸，让纸页安静地留白。",
+    toc: [
+      { label: "第一章 · 纸页的呼吸", sub: "H1" },
+      { label: "第二章 · 字体与行距", sub: "H1" },
+      { label: "第三章 · 旁注与脚注", sub: "H1", current: true },
+      { label: "尾声 · 慢下来", sub: "H1" }
+    ]
+  },
+  {
+    id: "index",
+    shelfId: "manuscripts",
+    title: "00-index",
+    kind: "MD",
+    badge: "合编 · MOC",
+    engine: "阅读模式（合集）",
+    author: "虚拟书索引",
+    path: "30-showcase/00-index.md",
+    chapter: "04-linked-mention",
+    progress: 60,
+    time: "2 天前",
+    onDesk: false,
+    bookmarks: 1,
+    annotations: 4,
+    height: 192,
+    width: 40,
+    accent: "var(--wf-purple)",
+    spineColor: "#665c6c",
+    coverType: "typo",
+    sourceNote: "简介来源：MOC 正文导语 · 目录来源：双向链接列表自动解析",
+    blurb: "通过目录页双向链接串联整套设计文档，作为一本连续虚拟书通读与批注。",
+    toc: [
+      { label: "[[01-paper]]", sub: "章节 1" },
+      { label: "[[02-typography]]", sub: "章节 2" },
+      { label: "[[03-reading]]", sub: "章节 3" },
+      { label: "[[04-linked-mention]]", sub: "章节 4", current: true }
+    ]
+  },
+  {
+    id: "margin10",
+    shelfId: "manuscripts",
+    title: "margin-10",
+    kind: "MD",
+    badge: "Markdown",
+    engine: "阅读模式",
+    author: "压力样本",
+    path: "10-stress/margin-10.md",
+    chapter: "压力样本 10",
+    progress: 15,
+    time: "3 天前",
+    onDesk: false,
+    bookmarks: 0,
+    annotations: 0,
+    height: 184,
+    width: 36,
+    accent: "var(--wf-red)",
+    spineColor: "#785751",
+    coverType: "typo",
+    sourceNote: "目录来源：Obsidian metadataCache 标题",
+    blurb: "密集边注压力测试长文，验证多条连续脚注在宽窄屏下的防碰撞排布。",
+    toc: [
+      { label: "Sample Block 01–05", sub: "H2" },
+      { label: "Sample Block 06–10", sub: "H2", current: true }
+    ]
+  },
+  {
+    id: "lychee",
+    shelfId: "stories",
+    title: "长安的荔枝",
+    kind: "TXT",
+    badge: "TXT",
+    engine: "默认打开（后续支持阅读模式）",
+    author: "马伯庸",
+    path: "Novels/长安的荔枝.txt",
+    chapter: "第九回 · 格眼簿子",
+    progress: 76,
+    time: "3 天前",
+    onDesk: false,
+    bookmarks: 2,
+    annotations: 3,
+    height: 190,
+    width: 42,
+    accent: "var(--wf-green)",
+    spineColor: "#536459",
+    coverType: "typo",
+    sourceNote: "简介来源：文件头前 4KB 摘录 · 目录来源：TXT 章回正则自动扫描",
+    blurb: "大唐天宝十四年，长安城的小吏李善德突然接到一个任务：要在贵妃诞日之前，从岭南运来新鲜荔枝……",
+    toc: [
+      { label: "第一回 · 敕使", sub: "2%" },
+      { label: "第五回 · 岭南道", sub: "38%" },
+      { label: "第九回 · 格眼簿子", sub: "76%", current: true },
+      { label: "尾声 · 故人", sub: "96%" }
+    ]
+  },
+  {
+    id: "specimen",
+    shelfId: "inbox",
+    title: "00-specimen",
+    kind: "MD",
+    badge: "目录 · 12篇",
+    engine: "阅读模式（合集）",
+    author: "视觉基准库",
+    path: "00-specimen",
+    chapter: "已读完",
+    progress: 100,
+    time: "44 分钟前",
+    onDesk: false,
+    bookmarks: 1,
+    annotations: 3,
+    height: 194,
+    width: 46,
+    accent: "var(--wf-ochre)",
+    spineColor: "#66625b",
+    coverType: "typo",
+    sourceNote: "目录来源：文件夹内 12 篇 Markdown",
+    blurb: "Waitforit 主题全元素视觉校验样张库，覆盖标点挤压、宽幅图表与旁注布局。",
+    toc: [
+      { label: "blocks", sub: "第 1 篇" },
+      { label: "cjk-punct", sub: "第 2 篇" },
+      { label: "marginalia", sub: "第 3 篇" },
+      { label: "typography", sub: "第 4 篇", current: true }
+    ]
+  }
+];
+
+const PICKER_CANDIDATES = {
+  md: [
+    {
+      id: "pick-review",
+      title: "2026 年度阅读复盘",
+      kind: "MD",
+      badge: "Markdown",
+      engine: "阅读模式",
+      author: "个人笔记",
+      path: "Notes/2026-Reading-Review.md",
+      chapter: "引言",
+      progress: 0,
+      time: "刚刚加入",
+      onDesk: false,
+      bookmarks: 0,
+      annotations: 0,
+      height: 190,
+      width: 40,
+      accent: "var(--wf-blue)",
+      spineColor: "#52606e",
+      coverType: "typo",
+      sourceNote: "目录来源：Obsidian metadataCache 标题",
+      blurb: "全年精读书目、方法论摘录与长笔记梳理。",
+      toc: [{ label: "引言", sub: "H1", current: true }, { label: "书单复盘", sub: "H1" }]
+    },
+    {
+      id: "pick-essays",
+      title: "40-essays 随笔集",
+      kind: "MD",
+      badge: "目录 · 9篇",
+      engine: "阅读模式（合集）",
+      author: "随笔文件夹",
+      path: "40-essays",
+      chapter: "01-开篇",
+      progress: 0,
+      time: "刚刚加入",
+      onDesk: false,
+      bookmarks: 0,
+      annotations: 0,
+      height: 196,
+      width: 44,
+      accent: "var(--wf-green)",
+      spineColor: "#546358",
+      coverType: "typo",
+      sourceNote: "目录来源：文件夹内 9 篇 Markdown",
+      blurb: "将随笔文件夹串联成一本可连续翻阅的文集。",
+      toc: [{ label: "01-开篇", sub: "第 1 篇", current: true }, { label: "02-器物", sub: "第 2 篇" }]
+    }
+  ],
+  ebook: [
+    {
+      id: "pick-pattern",
+      title: "建筑模式语言",
+      kind: "EPUB",
+      badge: "EPUB",
+      engine: "默认打开（后续支持阅读模式）",
+      author: "Christopher Alexander",
+      path: "Books/A-Pattern-Language.epub",
+      chapter: "模式 001",
+      progress: 0,
+      time: "刚刚加入",
+      onDesk: false,
+      bookmarks: 0,
+      annotations: 0,
+      height: 206,
+      width: 52,
+      accent: "var(--wf-ochre)",
+      spineColor: "#87735b",
+      coverType: "typo",
+      sourceNote: "元数据来源：EPUB OPF 与 nav.xhtml",
+      blurb: "经典空间与秩序设计著作，253 个模式串联城市、建筑与器物尺度。",
+      toc: [{ label: "城镇", sub: "1%" }, { label: "建筑", sub: "35%" }, { label: "构造", sub: "78%" }]
+    },
+    {
+      id: "pick-hlm",
+      title: "红楼梦（程乙本）",
+      kind: "TXT",
+      badge: "TXT",
+      engine: "默认打开（后续支持阅读模式）",
+      author: "曹雪芹",
+      path: "Novels/红楼梦.txt",
+      chapter: "第一回",
+      progress: 0,
+      time: "刚刚加入",
+      onDesk: false,
+      bookmarks: 0,
+      annotations: 0,
+      height: 204,
+      width: 50,
+      accent: "var(--wf-red)",
+      spineColor: "#7d564f",
+      coverType: "typo",
+      sourceNote: "目录来源：TXT 章回正则自动扫描",
+      blurb: "纯文本古典长篇小说，适合未来翻书器按回目自动分章阅读。",
+      toc: [{ label: "第一回 · 甄士隐梦幻识通灵", sub: "1%", current: true }, { label: "第二回 · 贾夫人仙逝扬州城", sub: "2%" }]
+    }
+  ]
+};
+
+const SWATCHES = [
+  { spine: "#546358", accent: "var(--wf-green)" },
+  { spine: "#52606e", accent: "var(--wf-blue)" },
+  { spine: "#87735b", accent: "var(--wf-ochre)" },
+  { spine: "#7d564f", accent: "var(--wf-red)" },
+  { spine: "#665c6c", accent: "var(--wf-purple)" }
+];
+
+const state = {
+  device: "desktop",
+  mode: "day",
+  material: "hinoki",
+  view: "hybrid",
+  empty: false,
+  shelfFilter: "all",
+  formatFilter: "all",
+  query: "",
+  shelves: structuredClone(INITIAL_SHELVES),
+  books: structuredClone(INITIAL_BOOKS),
+  selectedId: "hara",
+  openSpineId: "bookart",
+  inspectorTab: "info",
+  drawerOpen: false,
+  pickerOpen: false,
+  pickerTab: "md"
+};
+
+function parseParams() {
+  const sp = new URLSearchParams(window.location.search);
+  const dev = sp.get("device");
+  const m = sp.get("mode");
+  const mat = sp.get("material");
+  const v = sp.get("view");
+  const tab = sp.get("tab");
+  const dr = sp.get("drawer");
+  const emp = sp.get("empty");
+  if (dev === "desktop" || dev === "ipad" || dev === "phone") state.device = dev;
+  if (m === "day" || m === "night" || m === "eink") state.mode = m;
+  if (mat === "hinoki" || mat === "walnut" || mat === "paper") state.material = mat;
+  if (v === "hybrid" || v === "front" || v === "spine") state.view = v;
+  if (tab === "info" || tab === "toc" || tab === "edit") state.inspectorTab = tab;
+  if (dr === "1") state.drawerOpen = true;
+  if (emp === "1") state.empty = true;
+}
+
+function renderCoverSVG(book) {
+  if (book.coverType === "svg-hara") {
+    return `
+      <svg viewBox="0 0 160 240" width="100%" height="100%" style="display:block;background:#f4f1ea;">
+        <rect width="160" height="240" fill="#f4f1ea"/>
+        <rect x="28" y="34" width="104" height="104" fill="none" stroke="#353431" stroke-width="0.9"/>
+        <circle cx="80" cy="86" r="32" fill="#e9e3d7" stroke="#353431" stroke-width="0.8"/>
+        <text x="80" y="170" text-anchor="middle" font-family="Songti SC, serif" font-size="15" fill="#2a2926" letter-spacing="2">设计中的设计</text>
+        <text x="80" y="190" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#6d6961">原研哉 · EPUB</text>
+        <line x1="52" y1="210" x2="108" y2="210" stroke="#9e7a56" stroke-width="1.5"/>
+      </svg>
+    `;
+  }
+  if (book.coverType === "svg-grid") {
+    return `
+      <svg viewBox="0 0 160 240" width="100%" height="100%" style="display:block;background:#ede9e0;">
+        <rect width="160" height="240" fill="#ede9e0"/>
+        <rect x="16" y="16" width="128" height="208" fill="#faf9f6" stroke="#353431" stroke-width="0.7"/>
+        <rect x="26" y="28" width="46" height="56" fill="#925048"/>
+        <line x1="80" y1="28" x2="132" y2="28" stroke="#353431" stroke-width="1.8"/>
+        <line x1="80" y1="40" x2="120" y2="40" stroke="#353431" stroke-width="0.9"/>
+        <line x1="26" y1="98" x2="132" y2="98" stroke="#d0cabf" stroke-width="0.9"/>
+        <line x1="26" y1="138" x2="132" y2="138" stroke="#d0cabf" stroke-width="0.9"/>
+        <line x1="79" y1="98" x2="79" y2="204" stroke="#d0cabf" stroke-width="0.9"/>
+        <text x="26" y="124" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#2a2926">GRID SYSTEMS</text>
+        <text x="26" y="195" font-family="monospace" font-size="8" fill="#6d6961">PDF · P.114</text>
+      </svg>
+    `;
+  }
+  if (book.coverType === "svg-lv") {
+    return `
+      <svg viewBox="0 0 160 240" width="100%" height="100%" style="display:block;background:#efeae0;">
+        <rect width="160" height="240" fill="#efeae0"/>
+        <rect x="24" y="26" width="112" height="188" fill="none" stroke="#7c6c56" stroke-width="0.8"/>
+        <rect x="108" y="42" width="15" height="42" fill="#85514a"/>
+        <text x="115.5" y="67" text-anchor="middle" font-family="Songti SC, serif" font-size="9" fill="#faf9f6">书</text>
+        <text x="80" y="138" text-anchor="middle" font-family="Songti SC, serif" font-size="14" fill="#2b2722">书的形制</text>
+        <text x="80" y="160" text-anchor="middle" font-family="Songti SC, serif" font-size="14" fill="#2b2722">与纸的呼吸</text>
+        <text x="80" y="196" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#6d6961">吕敬人 · EPUB</text>
+      </svg>
+    `;
+  }
+  if (book.coverType === "svg-tufte") {
+    return `
+      <svg viewBox="0 0 160 240" width="100%" height="100%" style="display:block;background:#f7f5f0;">
+        <rect width="160" height="240" fill="#f7f5f0"/>
+        <text x="22" y="44" font-family="Georgia, serif" font-size="13" fill="#2a2926">Envisioning</text>
+        <text x="22" y="62" font-family="Georgia, serif" font-size="13" fill="#2a2926">Information</text>
+        <polyline points="22,126 46,112 72,120 98,94 136,102" fill="none" stroke="#52606e" stroke-width="1.6"/>
+        <line x1="22" y1="142" x2="138" y2="142" stroke="#353431" stroke-width="0.7"/>
+        <text x="22" y="198" font-family="Georgia, serif" font-size="9" fill="#5e5a52">Edward R. Tufte · PDF</text>
+      </svg>
+    `;
+  }
+  return `
+    <div class="typo-cover" style="--accent:${book.accent}">
+      <div class="typo-band"></div>
+      <div class="typo-seal">${book.badge}</div>
+      <div class="typo-title">${book.title}</div>
+      <div class="typo-foot">${book.author}</div>
+    </div>
+  `;
+}
+
+function showToast(msg, undoCb = null) {
+  const toast = document.getElementById("toast");
+  const msgEl = document.getElementById("toast-msg");
+  const undoBtn = document.getElementById("toast-undo");
+  msgEl.textContent = msg;
+  if (undoCb) {
+    undoBtn.style.display = "inline-block";
+    undoBtn.onclick = () => { undoCb(); toast.classList.remove("is-visible"); };
+  } else {
+    undoBtn.style.display = "none";
+  }
+  toast.classList.add("is-visible");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 3400);
+}
+
+function getEffectiveView() {
+  if (state.device === "phone" && state.view === "hybrid") return "front";
+  return state.view;
+}
+
+function renderShelfItem(book, effView) {
+  if (effView === "front") {
+    return `
+      <button class="front-book-btn ${book.id === state.selectedId ? "is-selected" : ""}" data-select-book="${book.id}">
+        <div class="front-book-cover" style="--accent:${book.accent};">
+          ${renderCoverSVG(book)}
+          <div class="cover-progress-thread"><div style="width:${book.progress}%"></div></div>
+        </div>
+        <div class="front-caption">
+          <span class="front-caption-title">${book.title}</span>
+          <span class="front-caption-meta">${book.kind} · ${book.progress}%</span>
+        </div>
+      </button>
+    `;
+  }
+  const isOpen = book.id === state.openSpineId;
+  return `
+    <div class="book3d-slot ${isOpen ? "is-open" : ""}" style="--bh:${book.height}px;--bw:${book.width}px;">
+      <div class="spine-tooltip">${book.title} · ${book.badge} · ${book.progress}%</div>
+      <button class="book3d-btn" data-spine-click="${book.id}">
+        <div class="book3d-spine" style="--spine-bg:${book.spineColor};">
+          <span class="spine-kind">${book.kind}</span>
+          <span class="spine-vert-title">${book.title}</span>
+          <span class="spine-pct">${book.progress}%</span>
+        </div>
+        <div class="book3d-front" style="--accent:${book.accent};">
+          ${renderCoverSVG(book)}
+          <div class="cover-progress-thread"><div style="width:${book.progress}%"></div></div>
+        </div>
+      </button>
+    </div>
+  `;
+}
+
+function renderMain() {
+  const main = document.getElementById("study-main");
+  const stats = document.getElementById("study-stats");
+
+  if (state.empty || state.books.length === 0) {
+    stats.textContent = "0 本书 · 书架尚空";
+    main.innerHTML = `
+      <div class="empty-study">
+        <h2>这间书房还空着</h2>
+        <p>书架按你的主题习惯整理，支持统一收纳 Markdown 笔记、文件夹目录、MOC 合编，以及 PDF、EPUB、TXT 电子书。</p>
+        <div class="empty-cards">
+          <button class="empty-card" id="emp-pick-md">
+            <strong>1. 收纳 Markdown 笔记</strong>
+            <span>把单篇长文或文件夹目录变成可翻页的纸本书。</span>
+          </button>
+          <button class="empty-card" id="emp-pick-ebook">
+            <strong>2. 加入 PDF / EPUB / TXT</strong>
+            <span>统一摆上主题书架，按格式交由原生或对应阅读器打开。</span>
+          </button>
+          <button class="empty-card" id="emp-restore">
+            <strong>3. 载入示例书房（10 册）</strong>
+            <span>一键填充跨主题混合书架，体验桌面/iPad/手机交互。</span>
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const deskBooks = state.books.filter(b => b.onDesk);
+  const hero = deskBooks[0] || state.books[0];
+  const companions = deskBooks.slice(1, 3);
+  const effView = getEffectiveView();
+  stats.textContent = `${state.books.length} 本书 · ${state.shelves.length} 个分类 · ${deskBooks.length} 本最近在读`;
+
+  const phoneTabsHTML = `
+    <div class="phone-shelf-tabs">
+      <button class="phone-shelf-chip ${state.shelfFilter === "all" ? "is-active" : ""}" data-shelf-filter="all">全部</button>
+      ${state.shelves.map(s => `
+        <button class="phone-shelf-chip ${state.shelfFilter === s.id ? "is-active" : ""}" data-shelf-filter="${s.id}">${s.name}</button>
+      `).join("")}
+    </div>
+  `;
+
+  let deskHTML = "";
+  if (effView === "spine") {
+    deskHTML = `
+      <div class="resume-strip">
+        <span><strong>上次阅读：</strong>《${hero.title}》（${hero.chapter} · ${hero.progress}%）</span>
+        <button class="wf-btn-primary" data-quick-open="${hero.id}">继续阅读</button>
+      </div>
+    `;
+  } else {
+    deskHTML = `
+      <section class="desk-surface">
+        <div class="desk-head">
+          <span class="quiet-kicker">最近在读</span>
+          <span style="font-size:0.72rem;color:var(--wf-faint);">点击封面查看详情</span>
+        </div>
+        <div class="desk-grid">
+          <div class="desk-hero">
+            <div class="desk-hero-cover ${hero.id === state.selectedId ? "is-selected" : ""}" data-select-book="${hero.id}">
+              ${renderCoverSVG(hero)}
+              <div class="silk-ribbon"></div>
+            </div>
+            <div class="desk-hero-info">
+              <h3>${hero.title}</h3>
+              <div class="desk-route">${hero.badge} · ${hero.engine}</div>
+              <div class="desk-blurb">${hero.blurb}</div>
+              <div class="progress-line-row">
+                <span>${hero.chapter}</span>
+                <div class="hairline-track"><div style="width:${hero.progress}%"></div></div>
+                <span>${hero.progress}%</span>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="wf-btn-primary" data-quick-open="${hero.id}">继续阅读</button>
+                <button class="wf-link-btn" data-toggle-desk="${hero.id}">移出最近在读</button>
+              </div>
+            </div>
+          </div>
+          <div class="desk-companions">
+            ${companions.map(c => `
+              <button class="desk-mini-btn ${c.id === state.selectedId ? "is-selected" : ""}" data-select-book="${c.id}">
+                <div class="desk-mini-cover">${renderCoverSVG(c)}</div>
+                <div class="desk-mini-title">${c.title}</div>
+                <div class="desk-mini-sub">${c.kind} · ${c.progress}%</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  const q = state.query.trim().toLowerCase();
+  const filteredBooks = state.books.filter(b => {
+    if (state.formatFilter !== "all" && b.kind !== state.formatFilter) return false;
+    if (q && !b.title.toLowerCase().includes(q) && !b.author.toLowerCase().includes(q) && !b.path.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const visibleShelves = state.shelves.filter(s => state.shelfFilter === "all" || s.id === state.shelfFilter);
+
+  main.innerHTML = `
+    ${phoneTabsHTML}
+    ${deskHTML}
+    <div class="shelf-bar">
+      <div class="tab-strip">
+        <button class="ed-tab ${state.shelfFilter === "all" ? "is-active" : ""}" data-shelf-filter="all">全部书架</button>
+        ${state.shelves.map(s => `
+          <button class="ed-tab ${state.shelfFilter === s.id ? "is-active" : ""}" data-shelf-filter="${s.id}">${s.name}</button>
+        `).join("")}
+      </div>
+      <div class="shelf-bar-right">
+        <select class="quiet-select" id="format-select" aria-label="按格式筛选">
+          <option value="all" ${state.formatFilter === "all" ? "selected" : ""}>全部格式</option>
+          <option value="MD" ${state.formatFilter === "MD" ? "selected" : ""}>仅 Markdown</option>
+          <option value="EPUB" ${state.formatFilter === "EPUB" ? "selected" : ""}>仅 EPUB</option>
+          <option value="PDF" ${state.formatFilter === "PDF" ? "selected" : ""}>仅 PDF</option>
+          <option value="TXT" ${state.formatFilter === "TXT" ? "selected" : ""}>仅 TXT</option>
+        </select>
+        <button class="wf-link-btn" id="btn-new-shelf">+ 新建分类</button>
+      </div>
+    </div>
+    <section class="bookcase-wrap">
+      ${visibleShelves.map((shelf, idx) => {
+        const items = filteredBooks.filter(b => b.shelfId === shelf.id);
+        return `
+          <div class="shelf-tier">
+            <div class="tier-head">
+              <span class="tier-title">${shelf.name} <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--wf-faint);">${items.length}</span></span>
+              <span class="tier-hint">${shelf.hint}</span>
+            </div>
+            <div class="tier-items ${effView === "front" ? "is-front-mode" : ""}">
+              ${items.map(b => renderShelfItem(b, effView)).join("")}
+              ${idx === 0 ? `<button class="ghost-bookend" id="btn-ghost-add">+ 添加</button>` : ""}
+            </div>
+            <div class="shelf-ledge"></div>
+          </div>
+        `;
+      }).join("")}
+    </section>
+  `;
+}
+
+function renderInspector() {
+  const el = document.getElementById("inspector");
+  const scrim = document.getElementById("inspector-scrim");
+  const isDrawerMode = state.device === "ipad" || state.device === "phone";
+  el.classList.toggle("is-open", isDrawerMode && state.drawerOpen);
+  scrim.classList.toggle("is-open", isDrawerMode && state.drawerOpen);
+
+  if (state.empty || state.books.length === 0) {
+    el.innerHTML = `
+      <div class="inspector-drag-handle"></div>
+      <div class="inspector-head"><span>书籍详情</span></div>
+      <div style="font-size:0.8rem;color:var(--wf-muted);line-height:1.7;">
+        选中任意书籍后，这里会展示它的简介、目录与归属书架设置。
+      </div>
+    `;
+    return;
+  }
+
+  let book = state.books.find(b => b.id === state.selectedId);
+  if (!book) {
+    book = state.books[0];
+    state.selectedId = book.id;
+  }
+
+  const openLabel = book.kind === "PDF" ? "以原生 PDF 视图打开" : book.kind === "MD" ? "打开 阅读模式" : "以默认阅读器打开";
+  const shelfObj = state.shelves.find(s => s.id === book.shelfId);
+
+  let tabContent = "";
+  if (state.inspectorTab === "info") {
+    tabContent = `
+      <div class="inspector-blurb">${book.blurb}</div>
+      <div class="provenance-note">${book.sourceNote}</div>
+      <div class="meta-kv">
+        <div><b>所属主题架</b><span>${shelfObj?.name ?? "未分类"}</span></div>
+        <div><b>阅读进度</b><span>${book.progress}% · ${book.chapter}</span></div>
+        <div><b>批注与书签</b><span>${book.annotations} 批注 · ${book.bookmarks} 书签</span></div>
+        <div><b>库内路径</b><span style="word-break:break-all;">${book.path}</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <button class="wf-btn-primary" data-quick-open="${book.id}" style="width:100%;">${openLabel}</button>
+        <button class="wf-btn-ghost" data-toggle-desk="${book.id}" style="width:100%;">${book.onDesk ? "移出最近在读" : "置顶到最近在读"}</button>
+      </div>
+    `;
+  } else if (state.inspectorTab === "toc") {
+    tabContent = `
+      <div class="provenance-note">${book.sourceNote}</div>
+      <div class="toc-list">
+        ${book.toc.map(item => `
+          <button class="toc-item ${item.current ? "is-current" : ""}" data-jump-toc="${item.label}">
+            <span>${item.current ? '<span class="toc-dot"></span>' : ""}${item.label}</span>
+            <span class="toc-sub">${item.sub}</span>
+          </button>
+        `).join("")}
+      </div>
+      <button class="wf-btn-primary" data-quick-open="${book.id}" style="width:100%;margin-top:6px;">${openLabel}</button>
+    `;
+  } else {
+    tabContent = `
+      <div class="edit-field">
+        <label>归属主题书架（一书一位）</label>
+        <select id="edit-shelf-select">
+          ${state.shelves.map(s => `<option value="${s.id}" ${s.id === book.shelfId ? "selected" : ""}>${s.name}</option>`).join("")}
+        </select>
+      </div>
+      <div class="edit-field">
+        <label>简介文字（保存后覆写自动摘录）</label>
+        <textarea id="edit-blurb-input">${book.blurb}</textarea>
+      </div>
+      <div class="edit-field">
+        <label>书脊 / 色带矿物色</label>
+        <div class="swatch-row">
+          ${SWATCHES.map((s, idx) => `
+            <button class="swatch-btn ${book.spineColor === s.spine ? "is-active" : ""}" style="background:${s.spine};" data-swatch-idx="${idx}"></button>
+          `).join("")}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="wf-btn-primary" id="btn-save-edit" style="flex:1;">保存修改</button>
+        <button class="wf-btn-ghost" data-remove-book="${book.id}" style="color:var(--wf-red);">从书架移除</button>
+      </div>
+    `;
+  }
+
+  el.innerHTML = `
+    <div class="inspector-drag-handle"></div>
+    <div class="inspector-head">
+      <span>书籍详情</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-family:var(--font-mono);font-size:0.66rem;">${book.time}</span>
+        <button class="wf-link-btn inspector-close-btn" id="btn-close-drawer" style="padding:0 4px;">✕</button>
+      </div>
+    </div>
+    <div class="inspector-hero">
+      <div class="inspector-cover">${renderCoverSVG(book)}</div>
+      <div style="min-width:0;flex:1;">
+        <h3 class="inspector-title">${book.title}</h3>
+        <div class="inspector-author">${book.author}</div>
+        <span class="engine-tag">${book.engine}</span>
+      </div>
+    </div>
+    <div class="inspector-tabs">
+      <button class="ed-tab ${state.inspectorTab === "info" ? "is-active" : ""}" data-insp-tab="info">简介与信息</button>
+      <button class="ed-tab ${state.inspectorTab === "toc" ? "is-active" : ""}" data-insp-tab="toc">目录 (${book.toc.length})</button>
+      <button class="ed-tab ${state.inspectorTab === "edit" ? "is-active" : ""}" data-insp-tab="edit">编辑信息</button>
+    </div>
+    ${tabContent}
+  `;
+}
+
+function renderPicker() {
+  const scrim = document.getElementById("picker-scrim");
+  scrim.classList.toggle("is-open", state.pickerOpen);
+  if (!state.pickerOpen) return;
+
+  document.querySelectorAll("[data-picker-tab]").forEach(b => {
+    b.classList.toggle("is-active", b.getAttribute("data-picker-tab") === state.pickerTab);
+  });
+
+  const sel = document.getElementById("picker-target-shelf");
+  sel.innerHTML = state.shelves.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+
+  const candidates = PICKER_CANDIDATES[state.pickerTab];
+  document.getElementById("picker-list").innerHTML = candidates.map(c => {
+    const exists = state.books.some(b => b.id === c.id);
+    return `
+      <button class="picker-row" data-add-candidate="${c.id}" ${exists ? "disabled style='opacity:0.45;cursor:default;'" : ""}>
+        <div>
+          <div style="font-family:var(--font-serif);font-size:0.96rem;font-weight:500;">${c.title}</div>
+          <div style="font-size:0.72rem;color:var(--wf-muted);">${c.path} · ${c.engine}</div>
+        </div>
+        <span class="engine-tag">${exists ? "已在书架" : "+ 添加"}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function syncAll() {
+  document.documentElement.setAttribute("data-device", state.device);
+  document.documentElement.setAttribute("data-mode", state.mode);
+  document.documentElement.setAttribute("data-material", state.material);
+
+  document.querySelectorAll("[data-set-device]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-set-device") === state.device));
+  document.querySelectorAll("[data-set-mode]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-set-mode") === state.mode));
+  document.querySelectorAll("[data-set-mat]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-set-mat") === state.material));
+  document.querySelectorAll("[data-set-empty]").forEach(b => b.classList.toggle("is-active", (b.getAttribute("data-set-empty") === "1") === state.empty));
+  document.querySelectorAll("[data-set-view]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-set-view") === getEffectiveView()));
+
+  renderMain();
+  renderInspector();
+  renderPicker();
+}
+
+document.addEventListener("click", (e) => {
+  const devBtn = e.target.closest("[data-set-device]");
+  if (devBtn) {
+    state.device = devBtn.getAttribute("data-set-device");
+    if (state.device === "desktop") state.drawerOpen = false;
+    syncAll();
+    return;
+  }
+
+  const modeBtn = e.target.closest("[data-set-mode]");
+  if (modeBtn) { state.mode = modeBtn.getAttribute("data-set-mode"); syncAll(); return; }
+
+  const matBtn = e.target.closest("[data-set-mat]");
+  if (matBtn) { state.material = matBtn.getAttribute("data-set-mat"); syncAll(); return; }
+
+  const empBtn = e.target.closest("[data-set-empty]");
+  if (empBtn) { state.empty = empBtn.getAttribute("data-set-empty") === "1"; syncAll(); return; }
+
+  const viewBtn = e.target.closest("[data-set-view]");
+  if (viewBtn) { state.view = viewBtn.getAttribute("data-set-view"); syncAll(); return; }
+
+  const shelfBtn = e.target.closest("[data-shelf-filter]");
+  if (shelfBtn) { state.shelfFilter = shelfBtn.getAttribute("data-shelf-filter"); syncAll(); return; }
+
+  const inspTab = e.target.closest("[data-insp-tab]");
+  if (inspTab) { state.inspectorTab = inspTab.getAttribute("data-insp-tab"); renderInspector(); return; }
+
+  const quickOpen = e.target.closest("[data-quick-open]");
+  if (quickOpen) {
+    e.stopPropagation();
+    const b = state.books.find(x => x.id === quickOpen.getAttribute("data-quick-open"));
+    if (b) showToast(`正在通过「${b.engine}」打开《${b.title}》`);
+    return;
+  }
+
+  const jumpToc = e.target.closest("[data-jump-toc]");
+  if (jumpToc) {
+    const b = state.books.find(x => x.id === state.selectedId);
+    if (b) showToast(`正在从「${jumpToc.getAttribute("data-jump-toc")}」打开《${b.title}》`);
+    return;
+  }
+
+  const spineBtn = e.target.closest("[data-spine-click]");
+  if (spineBtn) {
+    const id = spineBtn.getAttribute("data-spine-click");
+    state.openSpineId = id;
+    state.selectedId = id;
+    state.drawerOpen = true;
+    syncAll();
+    return;
+  }
+
+  const selBook = e.target.closest("[data-select-book]");
+  if (selBook) {
+    state.selectedId = selBook.getAttribute("data-select-book");
+    state.drawerOpen = true;
+    syncAll();
+    return;
+  }
+
+  if (e.target.id === "btn-close-drawer" || e.target.id === "inspector-scrim") {
+    state.drawerOpen = false;
+    renderInspector();
+    return;
+  }
+
+  const toggleDesk = e.target.closest("[data-toggle-desk]");
+  if (toggleDesk) {
+    const b = state.books.find(x => x.id === toggleDesk.getAttribute("data-toggle-desk"));
+    if (b) {
+      b.onDesk = !b.onDesk;
+      showToast(b.onDesk ? `已将《${b.title}》置顶到最近在读` : `已将《${b.title}》移出最近在读`);
+      syncAll();
+    }
+    return;
+  }
+
+  const swBtn = e.target.closest("[data-swatch-idx]");
+  if (swBtn) {
+    const sw = SWATCHES[Number(swBtn.getAttribute("data-swatch-idx"))];
+    const b = state.books.find(x => x.id === state.selectedId);
+    if (b && sw) { b.spineColor = sw.spine; b.accent = sw.accent; syncAll(); }
+    return;
+  }
+
+  if (e.target.id === "btn-save-edit") {
+    const b = state.books.find(x => x.id === state.selectedId);
+    const newShelf = document.getElementById("edit-shelf-select")?.value;
+    const newBlurb = document.getElementById("edit-blurb-input")?.value.trim();
+    if (b) {
+      if (newShelf) b.shelfId = newShelf;
+      if (newBlurb && newBlurb !== b.blurb) {
+        b.blurb = newBlurb;
+        b.sourceNote = "元数据来源：用户自定义覆写（保存于本地 data.json）";
+      }
+      state.inspectorTab = "info";
+      showToast(`已保存《${b.title}》的归架与简介`);
+      syncAll();
+    }
+    return;
+  }
+
+  const removeBook = e.target.closest("[data-remove-book]");
+  if (removeBook) {
+    const id = removeBook.getAttribute("data-remove-book");
+    const idx = state.books.findIndex(x => x.id === id);
+    if (idx >= 0) {
+      const [removed] = state.books.splice(idx, 1);
+      state.selectedId = state.books[0]?.id ?? null;
+      state.openSpineId = state.selectedId;
+      state.drawerOpen = false;
+      showToast(`已从书架移出《${removed.title}》`, () => {
+        state.books.splice(idx, 0, removed);
+        state.selectedId = removed.id;
+        state.empty = false;
+        syncAll();
+      });
+      syncAll();
+    }
+    return;
+  }
+
+  if (e.target.id === "btn-new-shelf") {
+    const name = window.prompt("输入新主题书架名称（如：建筑与空间、精读论文）：");
+    if (name && name.trim()) {
+      const id = `shelf-${Date.now()}`;
+      state.shelves.push({ id, name: name.trim(), hint: "用户新建主题书架 · 自由混排各类格式" });
+      showToast(`已新建主题书架「${name.trim()}」`);
+      syncAll();
+    }
+    return;
+  }
+
+  if (e.target.id === "btn-open-picker" || e.target.id === "btn-ghost-add" || e.target.closest("#emp-pick-md")) {
+    state.pickerTab = "md";
+    state.pickerOpen = true;
+    renderPicker();
+    return;
+  }
+
+  if (e.target.closest("#emp-pick-ebook")) {
+    state.pickerTab = "ebook";
+    state.pickerOpen = true;
+    renderPicker();
+    return;
+  }
+
+  if (e.target.closest("#emp-restore")) {
+    state.shelves = structuredClone(INITIAL_SHELVES);
+    state.books = structuredClone(INITIAL_BOOKS);
+    state.empty = false;
+    state.selectedId = "hara";
+    state.openSpineId = "bookart";
+    syncAll();
+    showToast("已恢复 10 册示例藏书");
+    return;
+  }
+
+  if (e.target.id === "btn-close-picker" || e.target.id === "picker-scrim") {
+    state.pickerOpen = false;
+    renderPicker();
+    return;
+  }
+
+  const pTab = e.target.closest("[data-picker-tab]");
+  if (pTab) { state.pickerTab = pTab.getAttribute("data-picker-tab"); renderPicker(); return; }
+
+  const addCand = e.target.closest("[data-add-candidate]");
+  if (addCand) {
+    const cid = addCand.getAttribute("data-add-candidate");
+    const targetShelf = document.getElementById("picker-target-shelf")?.value || "inbox";
+    const found = [...PICKER_CANDIDATES.md, ...PICKER_CANDIDATES.ebook].find(x => x.id === cid);
+    if (found && !state.books.some(b => b.id === cid)) {
+      const copy = structuredClone(found);
+      copy.shelfId = targetShelf;
+      state.books.unshift(copy);
+      state.empty = false;
+      state.selectedId = copy.id;
+      state.openSpineId = copy.id;
+      state.pickerOpen = false;
+      syncAll();
+      const sName = state.shelves.find(s => s.id === targetShelf)?.name ?? "";
+      showToast(`已将《${copy.title}》收入「${sName}」`);
+    }
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "format-select") {
+    state.formatFilter = e.target.value;
+    renderMain();
+  }
+});
+
+document.getElementById("shelf-search").addEventListener("input", (e) => {
+  state.query = e.target.value;
+  renderMain();
+});
+
+parseParams();
+syncAll();
+</script>
+</body>
+</html>

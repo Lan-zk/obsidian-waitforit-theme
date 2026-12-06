@@ -1,57 +1,42 @@
 /*
  * Waitforit Official Snippet — Publish Reading Enhancements
- * Lightweight interactions for Obsidian Publish article pages:
- *   - hairline footnote hover cards instead of instant jumps
- *   - quiet hover lift for internal links
- *   - print-friendly callout and table rhythm
- * Copy into your vault's `.obsidian/snippets/` and enable it for published sites.
+ * Lightweight enhancements for Obsidian Publish sites:
+ *   - Quiet idle dimming on Publish left/right navigation and outline columns
+ *   - Hairline active indicator in site navigation and outline trees
+ *   - Subtle ink highlight on jumped-to `:target` footnotes
+ *   - Print-safe hiding of Publish sidebars and `.callout-fold` toggles
+ * Append this CSS to your Publish site's root `publish.css` (Obsidian Publish ignores `.obsidian/snippets/`).
  */
-.published-container .markdown-rendered .footnote-ref {
-  position: relative;
-  border-bottom: 1px dotted var(--background-modifier-border);
-  text-decoration: none;
+@media (width >= 64rem) {
+  .published-container :is(.site-body-left-column, .site-body-right-column) {
+    opacity: 0.54;
+    transition: opacity 180ms var(--wf-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .published-container :is(.site-body-left-column, .site-body-right-column):is(:hover, :focus-within) {
+    opacity: 1;
+  }
 }
 
-.published-container .markdown-rendered .footnote-ref:hover::after {
-  content: attr(data-footnote-text);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.4rem);
-  transform: translateX(-50%);
-  z-index: 8;
-  width: min(18rem, 70vw);
-  padding: 0.45rem 0.6rem;
-  background-color: var(--background-primary);
-  color: var(--text-muted);
-  border: 1px solid var(--background-modifier-border);
-  font-family: var(--font-text-theme, var(--font-text));
-  font-size: 0.78rem;
-  font-weight: 400;
-  line-height: 1.5;
-  text-align: left;
+.published-container :is(.nav-view-outer, .outline-view-outer) .tree-item-self.is-active {
+  border-inline-start: 2px solid var(--text-normal);
+  background-color: transparent;
+  color: var(--text-normal);
 }
 
-.published-container .markdown-rendered a.internal-link {
-  text-decoration-color: var(--background-modifier-border);
-  text-underline-offset: 0.2em;
+.published-container section.footnotes li:target {
+  background-color: color-mix(in oklch, var(--wf-ink, var(--text-normal)) 8%, transparent);
+  padding-inline: 0.25rem;
 }
 
-.published-container .markdown-rendered a.internal-link:hover {
-  text-decoration-color: var(--text-accent, var(--text-normal));
-}
-
-.published-container .markdown-rendered .callout {
-  margin-block: 1.4em;
+@media (prefers-reduced-motion: reduce) {
+  .published-container :is(.site-body-left-column, .site-body-right-column) {
+    transition: none;
+  }
 }
 
 @media print {
-  .published-container .markdown-rendered .footnote-ref:hover::after,
-  .published-container .markdown-rendered .callout-title-fold {
+  .published-container :is(.site-body-left-column, .site-body-right-column, .callout-fold) {
     display: none;
-  }
-
-  .published-container .markdown-rendered .callout,
-  .published-container .markdown-rendered table {
-    break-inside: avoid;
   }
 }

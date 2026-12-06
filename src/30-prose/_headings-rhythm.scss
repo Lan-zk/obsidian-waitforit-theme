@@ -11,9 +11,11 @@
   text-spacing-trim: space-first;
 }
 
-#{target.sel("body.wf-no-autospace .markdown-rendered", "body.wf-no-autospace .markdown-rendered, body.wf-no-autospace .markdown-source-view.mod-cm6 .cm-scroller")} {
-  text-autospace: no-autospace;
-  text-spacing-trim: space-all;
+@if not target.$publish {
+  body.wf-no-autospace :is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-scroller) {
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+  }
 }
 
 .inline-title {

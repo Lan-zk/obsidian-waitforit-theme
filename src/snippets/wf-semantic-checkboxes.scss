@@ -1,73 +1,47 @@
 /*
- * Waitforit Official Snippet — Restrained 4-State Geometric Checkboxes
- * Covers partial `/`, cancelled `-`, forwarded `>`, and question `?` task markers
- * in unboxed hairline square paper ink geometry without neon badges.
+ * Waitforit Official Snippet — Extra Geometric Checkboxes
+ * Adds 4 restrained paper-and-ink task markers beyond core (`/` `-` `>` `!` `?`):
+ *   - [<] Scheduled (left arrow)
+ *   - [*] Key / Star (4-point diamond star)
+ *   - [i] Info (i glyph)
+ *   - ["] Quote (double vertical bars)
  */
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task="/"].task-list-item-checkbox:checked,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task="/"] > input.task-list-item-checkbox {
-  background: linear-gradient(135deg, var(--wf-ink, var(--text-normal)) 50%, transparent 50%);
-  border-color: var(--wf-ink, var(--text-normal));
-}
-
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task="-"],
-:is(.markdown-rendered, .cm-s-obsidian) .HyperMD-task-line[data-task="-"] {
-  color: var(--text-faint);
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
-}
-
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task="-"].task-list-item-checkbox,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task="-"] > input.task-list-item-checkbox {
-  background-color: transparent;
-  border-color: var(--text-faint);
-  position: relative;
-}
-
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task="-"].task-list-item-checkbox::after,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task="-"] > input.task-list-item-checkbox::after {
-  content: "";
-  position: absolute;
-  inset: 50% 2px auto 2px;
-  height: 1px;
-  background-color: var(--text-faint);
-}
-
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task=">"].task-list-item-checkbox,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task=">"] > input.task-list-item-checkbox {
-  background-color: transparent;
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task="<"], .HyperMD-task-line[data-task="<"]) input[type="checkbox"]:checked {
   border-color: var(--color-blue, var(--wf-ink));
-  position: relative;
 }
 
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task=">"].task-list-item-checkbox::after,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task=">"] > input.task-list-item-checkbox::after {
-  content: "›";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.78em;
-  line-height: 1;
-  color: var(--color-blue, var(--wf-ink));
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task="<"], .HyperMD-task-line[data-task="<"]) input[type="checkbox"]:checked::after {
+  background-color: var(--color-blue, var(--wf-ink));
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M10 6H3M5.5 3L2.5 6l3 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 75%;
 }
 
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task="?"].task-list-item-checkbox,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task="?"] > input.task-list-item-checkbox {
-  background-color: transparent;
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task="*"], .HyperMD-task-line[data-task="*"]) input[type="checkbox"]:checked {
   border-color: var(--color-orange, var(--wf-ink));
-  position: relative;
 }
 
-:is(.markdown-rendered, .cm-s-obsidian) input[data-task="?"].task-list-item-checkbox::after,
-:is(.markdown-rendered, .cm-s-obsidian) li[data-task="?"] > input.task-list-item-checkbox::after {
-  content: "?";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7em;
-  line-height: 1;
-  color: var(--color-orange, var(--wf-ink));
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task="*"], .HyperMD-task-line[data-task="*"]) input[type="checkbox"]:checked::after {
+  background-color: var(--color-orange, var(--wf-ink));
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.5L7.3 4.7L10.5 6L7.3 7.3L6 10.5L4.7 7.3L1.5 6L4.7 4.7Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-size: 78%;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task="i"], .HyperMD-task-line[data-task="i"]) input[type="checkbox"]:checked {
+  border-color: var(--color-cyan, var(--wf-ink));
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task="i"], .HyperMD-task-line[data-task="i"]) input[type="checkbox"]:checked::after {
+  background-color: var(--color-cyan, var(--wf-ink));
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2.5v1M6 5.1v4.4' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 75%;
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task='"'], .HyperMD-task-line[data-task='"']) input[type="checkbox"]:checked {
+  border-color: var(--text-muted);
+}
+
+:is(.markdown-rendered, .cm-s-obsidian) :is(li.task-list-item[data-task='"'], .HyperMD-task-line[data-task='"']) input[type="checkbox"]:checked::after {
+  background-color: var(--text-muted);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 3.2v5.6M8 3.2v5.6' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  mask-size: 72%;
 }

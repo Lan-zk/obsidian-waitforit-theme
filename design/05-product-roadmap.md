@@ -113,28 +113,28 @@
 
 | 任务编号 | 状态 | 所属仓库 | 优先级 | 所属阶段 | 需求目标与用户价值 | 前置技术依赖（见 `06`） | 完成定义（DoD） |
 | :--- | :---: | :--- | :---: | :---: | :--- | :--- | :--- |
-| **ANN-01** | `[ ]` | `companion` | P0 | Phase A | **批注总览抽屉（Annotations Index）**：按章节汇总高亮、下划线与 `[^r-N]` 笔记，支持按 6 色矿物墨筛选、跳转与就地编辑/删除 | `ARC-02`, `CSS-01` | Book Reader 与 Reading View 均可一键呼出，筛选/跳转/编辑/删除与 Markdown 源码双向同步 |
-| **ANN-02** | `[ ]` | `companion` | P0 | Phase A | **一键导出书摘笔记（Export Digest）**：将整篇或选中批注整理为带章节结构与 `[[来源#标题]]` 回链的标准 Markdown 笔记 | `ARC-02` | 输出笔记无私有格式锁定，不覆盖已有无关笔记，支持自定义保存目录 |
-| **SHF-01** | `[ ]` | `companion` | P0 | Phase A | **书架与一键续读（Shelf & Continue Reading）**：聚合最近阅读记录与指定目录书籍，展示进度条并一键续读 | `DAT-01`, `ARC-01` | 复用 `readingPositions`，重命名/删改自动同步，支持过滤与“继续上次阅读”命令 |
-| **SHF-02** | `[ ]` | `companion` | P1 | Phase A | **显式书签、进度条拖拽与章节步进**：支持页内书签、`Shift+←/→` 按章步进及底部进度条拖拽预览 | `ARC-01`, `DAT-01` | 拖拽松手后支持一步回退（`Alt+←`），书签基于文本锚点重排不丢位 |
-| **RDR-01** | `[ ]` | `companion` | P1 | Phase A | **页内 `Aa` 快速外观浮层**：在翻书底栏就地调节字号、单/双页、翻页风格与动效开关 | `ARC-01`, `CSS-02` | 修改实时生效且不丢失当前文本锚点页位，窄屏以底部 sheet 呈现 |
-| **RDR-02** | `[ ]` | `companion` | P2 | Phase A | **书末牌记（End-of-Book Colophon）**：末页展示统计信息、导出书摘、返回书架与退出阅读器出口 | `ANN-02`, `SHF-01` | 样式遵循 Waitforit 书籍牌记排印，不破坏末页分页计算 |
-| **RDR-03** | `[ ]` | `companion` | P1 | Phase A | **图片与 Mermaid 纸墨 Lightbox**：点击图片或 Mermaid 图表全屏缩放查看，`Esc`/点击遮罩退出 | `CSS-01` | 不拦截普通翻页点击误触，支持滚轮/双指缩放，`e-ink` 下无阴影 |
-| **THM-01** | `[ ]` | `theme` | P1 | Phase A | **主题核心排印补齐**：新增 `[!math]` 学术块、`:not(.override)` 单页豁免及 Bases 进阶细节 | `BUD-01`, `BUD-02` | `theme.css <= 225 KB`、零 `!important`、`:has()` 不超 `8`、Style Settings 不超 `35` |
-| **THM-02** | `[ ]` | `theme` | P1 | Phase A | **官方可选 `snippets/` 体系上线**：提供多栏布局、克制纸墨复选框、扩展纸色包等独立片段 | `BUD-04` | 与主题本体完全解耦，零外链 URL，附带中英启用说明 |
-| **WRT-01** | `[ ]` | `companion` | P0 | Phase B | **边注快捷写作流（Marginalia Authoring）**：Live Preview 一键插入 `[^n]` / `> [!margin]` 并支持右侧就地编辑定义 | `ARC-03` | 不破坏 CM6 光标与撤销栈，写完可一键回到正文继续输入 |
-| **WRT-02** | `[ ]` | `companion` | P1 | Phase B | **沉浸执笔模式（Writer's Focus）**：打字机居中滚动 + 当前段落/句子柔光聚焦 + 极简写作节律提示 | `ARC-03`, `CTR-01` | 与 `Bare Chrome` / `Meadow` / `E-Ink` 无缝协同，无输入延迟或 IME 组合输入错位 |
-| **WRT-03** | `[ ]` | `companion` | P2 | Phase B | **墨迹目录轨写作结构仪**：编辑态在左侧墨迹轨可视化各章节篇幅比例与当前写作位置 | `ARC-03` | 复用现有墨迹轨 DOM 与性能预算，大文件编辑无卡顿 |
-| **BKC-01** | `[ ]` | `companion` | P0 | Phase B | **文件夹 / MOC 虚拟合编成书（Virtual Book）**：将文件夹或 MOC 双链目录作为连续多章书籍在 Book Reader 中翻阅、搜索与批注 | `ARC-01`, `ARC-02`, `DAT-01` | 统一 TOC、跨文件跳页、全文批注可按章节汇总导出，支持单篇回源编辑 |
-| **ANN-03** | `[ ]` | `companion` | P1 | Phase B | **书末关联提及（Linked Mentions）**：在翻书末页展示当前笔记的 Backlinks 片段卡片，点击可连续翻开 | `ARC-01` | 复用 Waitforit 发丝线卡片美学，无反链时自动隐藏不留空块 |
-| **ANN-04** | `[ ]` | `companion` | P1 | Phase B | **Live Preview 批注回看增强**：打通编辑态下 `[^r-N]` 批注旁注与高亮的跳转/编辑连贯性 | `ARC-02`, `ARC-03` | 写作时点击 `[^r-N]` 或旁注可直接定位定义或原句 |
-| **SHF-03** | `[ ]` | `companion` | P2 | Phase B | **动态剩余阅读时间估算**：基于用户实际翻页速度在状态栏展示剩余分钟数，可独立隐藏 | `DAT-01` | 翻页样本不足时不显示误导估算，E-Ink/极简底栏可一键隐藏 |
-| **REL-01** | `[ ]` | `both` | P0 | Phase B | **双仓配置边界与字体单一事实源收口**：明确 Theme Style Settings 与 Companion 设置的主从与引导提示 | `CSS-02`, `CTR-01` | 用户不再困惑“两处都能设字体该调哪边”，文档与 UI 文案一致 |
-| **REL-02** | `[ ]` | `both` | P1 | Phase B | **中英 Showcase Vault 与市场发布资产**：构建覆盖写/读/批/编/印全能力的演示库、双语手册与预览图 | — | 新用户 3 分钟内可通过演示库完整体验 Waitforit 书房工作流 |
-| **REL-03** | `[ ]` | `both` | P0 | Phase B | **Obsidian 官方社区市场双仓上架**：提交 `obsidian-waitforit-theme` 与 `obsidian-waitforit-companion` 社区 PR | `CTR-01`, `CTR-02`, `TST-01` | 通过官方主题与插件审核全量规则，CI 与 Release 产物自动校验通过 |
-| **BKC-02** | `[ ]` | `companion` | P1 | Phase C | **边注道双链对照（Marginalia Reference）**：写作或深读时在右侧边注道优雅钉住参考笔记片段卡片 | `ARC-01`, `ARC-03` | 宽屏下不挤占正文主列，支持快速切换/取消固定 |
-| **PUB-01** | `[ ]` | `both` | P1 | Phase C | **单篇与虚拟合集精排导出**：一键导出带 Tufte 边注、题词、三线表与牌记的独立静态 HTML 书页或印刷级 PDF 讲义 | `EXP-01` | 零 LaTeX/Pandoc 依赖，离线可读，中英混排与矿物墨高亮保真 |
-| **PUB-02** | `[ ]` | `theme` | P2 | Phase C | **Obsidian Publish 专栏交互增强**：为 Publish 静态站点提供轻量可折叠边注与目录轨官方片段 | `BUD-03`, `BUD-04` | 不拖慢首屏加载，保持纸墨一致视觉 |
+| **ANN-01** | `[x]` | `companion` | P0 | Phase A | **批注总览抽屉（Annotations Index）**：按章节汇总高亮、下划线与 `[^r-N]` 笔记，支持按 6 色矿物墨筛选、跳转与就地编辑/删除 | `ARC-02`, `CSS-01` | Book Reader 与 Reading View 均可一键呼出，筛选/跳转/编辑/删除与 Markdown 源码双向同步 |
+| **ANN-02** | `[x]` | `companion` | P0 | Phase A | **一键导出书摘笔记（Export Digest）**：将整篇或选中批注整理为带章节结构与 `[[来源#标题]]` 回链的标准 Markdown 笔记 | `ARC-02` | 输出笔记无私有格式锁定，不覆盖已有无关笔记，支持自定义保存目录 |
+| **SHF-01** | `[x]` | `companion` | P0 | Phase A | **书架与一键续读（Shelf & Continue Reading）**：聚合最近阅读记录与指定目录书籍，展示进度条并一键续读 | `DAT-01`, `ARC-01` | 复用 `readingPositions`，重命名/删改自动同步，支持过滤与“继续上次阅读”命令 |
+| **SHF-02** | `[x]` | `companion` | P1 | Phase A | **显式书签、进度条拖拽与章节步进**：支持页内书签、`Shift+←/→` 按章步进及底部进度条拖拽预览 | `ARC-01`, `DAT-01` | 拖拽松手后支持一步回退（`Alt+←`），书签基于文本锚点重排不丢位 |
+| **RDR-01** | `[x]` | `companion` | P1 | Phase A | **页内 `Aa` 快速外观浮层**：在翻书底栏就地调节字号、单/双页、翻页风格与动效开关 | `ARC-01`, `CSS-02` | 修改实时生效且不丢失当前文本锚点页位，窄屏以底部 sheet 呈现 |
+| **RDR-02** | `[x]` | `companion` | P2 | Phase A | **书末牌记（End-of-Book Colophon）**：末页展示统计信息、导出书摘、返回书架与退出阅读器出口 | `ANN-02`, `SHF-01` | 样式遵循 Waitforit 书籍牌记排印，不破坏末页分页计算 |
+| **RDR-03** | `[x]` | `companion` | P1 | Phase A | **图片与 Mermaid 纸墨 Lightbox**：点击图片或 Mermaid 图表全屏缩放查看，`Esc`/点击遮罩退出 | `CSS-01` | 不拦截普通翻页点击误触，支持滚轮/双指缩放，`e-ink` 下无阴影 |
+| **THM-01** | `[x]` | `theme` | P1 | Phase A | **主题核心排印补齐**：新增 `[!math]` 学术块、`:not(.override)` 单页豁免及 Bases 进阶细节 | `BUD-01`, `BUD-02` | `theme.css <= 225 KB`、零 `!important`、`:has()` 不超 `8`、Style Settings 不超 `35` |
+| **THM-02** | `[x]` | `theme` | P1 | Phase A | **官方可选 `snippets/` 体系上线**：提供多栏布局、克制纸墨复选框、扩展纸色包等独立片段 | `BUD-04` | 与主题本体完全解耦，零外链 URL，附带中英启用说明 |
+| **WRT-01** | `[x]` | `companion` | P0 | Phase B | **边注快捷写作流（Marginalia Authoring）**：Live Preview 一键插入 `[^n]` / `> [!margin]` 并支持右侧就地编辑定义 | `ARC-03` | 不破坏 CM6 光标与撤销栈，写完可一键回到正文继续输入 |
+| **WRT-02** | `[x]` | `companion` | P1 | Phase B | **沉浸执笔模式（Writer's Focus）**：打字机居中滚动 + 当前段落/句子柔光聚焦 + 极简写作节律提示 | `ARC-03`, `CTR-01` | 与 `Bare Chrome` / `Meadow` / `E-Ink` 无缝协同，无输入延迟或 IME 组合输入错位 |
+| **WRT-03** | `[x]` | `companion` | P2 | Phase B | **墨迹目录轨写作结构仪**：编辑态在左侧墨迹轨可视化各章节篇幅比例与当前写作位置 | `ARC-03` | 复用现有墨迹轨 DOM 与性能预算，大文件编辑无卡顿 |
+| **BKC-01** | `[x]` | `companion` | P0 | Phase B | **文件夹 / MOC 虚拟合编成书（Virtual Book）**：将文件夹或 MOC 双链目录作为连续多章书籍在 Book Reader 中翻阅、搜索与批注 | `ARC-01`, `ARC-02`, `DAT-01` | 统一 TOC、跨文件跳页、全文批注可按章节汇总导出，支持单篇回源编辑 |
+| **ANN-03** | `[x]` | `companion` | P1 | Phase B | **书末关联提及（Linked Mentions）**：在翻书末页展示当前笔记的 Backlinks 片段卡片，点击可连续翻开 | `ARC-01` | 复用 Waitforit 发丝线卡片美学，无反链时自动隐藏不留空块 |
+| **ANN-04** | `[x]` | `companion` | P1 | Phase B | **Live Preview 批注回看增强**：打通编辑态下 `[^r-N]` 批注旁注与高亮的跳转/编辑连贯性 | `ARC-02`, `ARC-03` | 写作时点击 `[^r-N]` 或旁注可直接定位定义或原句 |
+| **SHF-03** | `[x]` | `companion` | P2 | Phase B | **动态剩余阅读时间估算**：基于用户实际翻页速度在状态栏展示剩余分钟数，可独立隐藏 | `DAT-01` | 翻页样本不足时不显示误导估算，E-Ink/极简底栏可一键隐藏 |
+| **REL-01** | `[x]` | `both` | P0 | Phase B | **双仓配置边界与字体单一事实源收口**：明确 Theme Style Settings 与 Companion 设置的主从与引导提示 | `CSS-02`, `CTR-01` | 用户不再困惑“两处都能设字体该调哪边”，文档与 UI 文案一致 |
+| **REL-02** | `[x]` | `both` | P1 | Phase B | **中英 Showcase Vault 与市场发布资产**：构建覆盖写/读/批/编/印全能力的演示库、双语手册与预览图 | — | 新用户 3 分钟内可通过演示库完整体验 Waitforit 书房工作流 |
+| **REL-03** | `[x]` | `both` | P0 | Phase B | **Obsidian 官方社区市场双仓上架**：提交 `obsidian-waitforit-theme` 与 `obsidian-waitforit-companion` 社区 PR | `CTR-01`, `CTR-02`, `TST-01` | 通过官方主题与插件审核全量规则，CI 与 Release 产物自动校验通过 |
+| **BKC-02** | `[x]` | `companion` | P1 | Phase C | **边注道双链对照（Marginalia Reference）**：写作或深读时在右侧边注道优雅钉住参考笔记片段卡片 | `ARC-01`, `ARC-03` | 宽屏下不挤占正文主列，支持快速切换/取消固定 |
+| **PUB-01** | `[x]` | `both` | P1 | Phase C | **单篇与虚拟合集精排导出**：一键导出带 Tufte 边注、题词、三线表与牌记的独立静态 HTML 书页或印刷级 PDF 讲义 | `EXP-01` | 零 LaTeX/Pandoc 依赖，离线可读，中英混排与矿物墨高亮保真 |
+| **PUB-02** | `[x]` | `theme` | P2 | Phase C | **Obsidian Publish 专栏交互增强**：为 Publish 静态站点提供轻量可折叠边注与目录轨官方片段 | `BUD-03`, `BUD-04` | 不拖慢首屏加载，保持纸墨一致视觉 |
 
 ---
 

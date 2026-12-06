@@ -59,7 +59,7 @@
   }
 
   /* Nested render isolation for wide callouts & images */
-  #{target.sel('.markdown-embed :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"])', ':is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .cm-embed-block.cm-callout, .image-embed[src*="#full"], .image-embed[alt*="wide"])')} {
+  #{target.sel(':is(.hover-popover, .popover, .markdown-embed) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"])', ':is(.hover-popover, .popover, .markdown-embed, .canvas-node) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .cm-embed-block.cm-callout, .image-embed[src*="#full"], .image-embed[alt*="wide"])')} {
     width: 100%;
     inset-inline-start: 0;
   }
@@ -92,7 +92,7 @@
 
 /* MAR-04: Wide leaves float standard-width figure captions into the right Margin Track */
 @container wf-leaf (min-width: 68.01rem) {
-  #{target.sel('body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption, :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em)', 'body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption, :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em), body:not(.wf-caption-inline) .markdown-source-view.mod-cm6.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) .cm-embed-block.image-embed:not([src*="#full"], [alt*="wide"]) + .cm-line:not(.cm-active) > .cm-em:only-child')} {
+  #{target.sel('.markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption, :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em)', 'body:not(.wf-caption-inline) .markdown-preview-view.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) :is(figure:not(.fullwidth) > figcaption, :is(img, .image-embed):first-child:not([src*="#full"], [alt*="wide"]) + br + em), body:not(.wf-caption-inline) .markdown-source-view.mod-cm6.is-readable-line-width:not(.img-wide, .fullwidth, .wf-caption-inline) .cm-embed-block.image-embed:not([src*="#full"], [alt*="wide"]) + .cm-line:not(.cm-active) > .cm-em:only-child')} {
     float: right;
     clear: right;
     width: var(--wf-effective-margin, var(--wf-margin-width));
@@ -100,7 +100,7 @@
     margin-block: 0.2rem 0.85rem;
   }
 
-  #{target.sel('.markdown-embed :is(figcaption, :is(img, .image-embed):first-child + br + em), :is(table, blockquote, .callout) :is(figcaption, :is(img, .image-embed):first-child + br + em)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node, table, blockquote, .callout) :is(figcaption, :is(img, .image-embed):first-child + br + em, .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child)')} {
+  #{target.sel(':is(.hover-popover, .popover, .markdown-embed) :is(figcaption, :is(img, .image-embed):first-child + br + em), :is(table, blockquote, .callout) :is(figcaption, :is(img, .image-embed):first-child + br + em)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node, table, blockquote, .callout) :is(figcaption, :is(img, .image-embed):first-child + br + em, .cm-embed-block.image-embed + .cm-line:not(.cm-active) > .cm-em:only-child)')} {
     float: none;
     clear: none;
     width: auto;

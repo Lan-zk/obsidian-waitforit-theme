@@ -44,14 +44,14 @@ body {
   background-color: rgb(var(--wf-veil-rgb) / 0.88);
 }
 
-/* Per-leaf centered radial Veil on markdown and companion book reader leaves */
-.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) {
+/* Per-leaf centered radial Veil on markdown, companion book reader, and bookshelf leaves */
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) {
   position: relative;
   isolation: isolate;
   background-color: transparent;
 }
 
-.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before {
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"])::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -69,8 +69,8 @@ body {
   transition: --wf-veil-rgb var(--wf-motion-theme) var(--wf-ease);
 }
 
-.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-header,
-.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) > .view-content {
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) > .view-header,
+.workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) > .view-content {
   position: relative;
   z-index: 1;
   background-color: transparent;

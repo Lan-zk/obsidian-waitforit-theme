@@ -26,16 +26,18 @@ body {
   --code-important: var(--text-normal);
 }
 
-/* Optional Style Settings switch (D-2a-B): low-chroma Mineral Ink syntax */
-body.wf-syntax-mineral {
-  --code-keyword: var(--color-purple);
-  --code-function: var(--color-blue);
-  --code-string: var(--color-green);
-  --code-value: var(--color-orange);
-  --code-operator: var(--color-red);
-  --code-property: var(--color-cyan);
-  --code-tag: var(--color-red);
-  --code-important: var(--color-orange);
+@if not target.$publish {
+  /* Optional Style Settings switch (D-2a-B): low-chroma Mineral Ink syntax */
+  body.wf-syntax-mineral {
+    --code-keyword: var(--color-purple);
+    --code-function: var(--color-blue);
+    --code-string: var(--color-green);
+    --code-value: var(--color-orange);
+    --code-operator: var(--color-red);
+    --code-property: var(--color-cyan);
+    --code-tag: var(--color-red);
+    --code-important: var(--color-orange);
+  }
 }
 
 /* 1. Fenced Code Blocks — Reading View */
@@ -86,7 +88,7 @@ body.wf-syntax-mineral {
   color: var(--code-comment);
 }
 
-#{target.sel("body:not(.wf-syntax-mineral) .markdown-rendered code .token.function", "body:not(.wf-syntax-mineral) .markdown-rendered code .token.function, body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee")} {
+#{target.sel(".markdown-rendered code .token.function", "body:not(.wf-syntax-mineral) .markdown-rendered code .token.function, body:not(.wf-syntax-mineral) .cm-s-obsidian .cm-callee")} {
   text-decoration: underline 1px var(--background-modifier-border);
   text-underline-offset: 3px;
 }

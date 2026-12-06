@@ -10,8 +10,10 @@ body {
   --tag-background: transparent;
   --tag-background-hover: transparent;
   --tag-border-width: 0px;
-  --tag-border-color: var(--background-modifier-border);
-  --tag-border-color-hover: var(--text-muted);
+  @if not target.$publish {
+    --tag-border-color: var(--background-modifier-border);
+    --tag-border-color-hover: var(--text-muted);
+  }
   --tag-radius: 0px;
   --tag-padding-x: 0.08em;
   --tag-padding-y: 0;
@@ -31,10 +33,12 @@ body {
   --checklist-done-color: var(--text-muted);
 
   /* D-2d Default (A): Quiet Hover-Only Indentation Guides + 1px Short Rule */
-  --indentation-guide-width: 1px;
-  --indentation-guide-width-active: 1px;
-  --indentation-guide-color: transparent;
-  --indentation-guide-color-active: var(--background-modifier-border);
+  @if not target.$publish {
+    --indentation-guide-width: 1px;
+    --indentation-guide-width-active: 1px;
+    --indentation-guide-color: transparent;
+    --indentation-guide-color-active: var(--background-modifier-border);
+  }
   --list-bullet-size: 0.28em;
   --list-marker-color: var(--text-muted);
   --hr-thickness: 1px;
@@ -81,7 +85,7 @@ body {
 }
 
 /* 2. Checkboxes & Extended Task Statuses (`[ ]`, `[x]`, `[/]`, `[-]`, `[>]`, `[!]`, `[?]`) */
-body:not(.wf-task-strike) input[type="checkbox"]:checked {
+#{target.sel('input[type="checkbox"]:checked', 'body:not(.wf-task-strike) input[type="checkbox"]:checked')} {
   border-color: var(--text-muted);
 }
 
@@ -140,9 +144,12 @@ body:not(.wf-task-strike) input[type="checkbox"]:checked {
   mask-size: 78%;
 }
 
-/* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
-#{target.sel(".markdown-rendered.show-indentation-guide :is(ul, ol):hover", ".markdown-rendered.show-indentation-guide :is(ul, ol):hover, .markdown-source-view.mod-cm6 .HyperMD-list-line:hover")} {
-  --indentation-guide-color: var(--background-modifier-border);
+@if not target.$publish {
+  /* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
+  .markdown-rendered.show-indentation-guide :is(ul, ol):hover,
+  .markdown-source-view.mod-cm6 .HyperMD-list-line:hover {
+    --indentation-guide-color: var(--background-modifier-border);
+  }
 }
 
 /* 4. Centered Short Hairline Horizontal Rule (`---`) */

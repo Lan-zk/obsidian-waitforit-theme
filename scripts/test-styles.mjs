@@ -1024,5 +1024,129 @@ await withChrome(async ({ openPage }) => {
   assert.equal(auditSpec.phoneTitleSize, "1.65rem", "Phone inline-title-size must tighten to 1.65rem");
 
   console.log(`[test:1.0.0] Style Settings (${settingIds.length}/35 items) default equivalence & 4 presets OK`);
+
+  // 7. 1.2.0 Math/Theorem/Proof Callouts, :not(.override), .bases-plain & Official Snippets
+  const v12Page = await openPage(SPECIMEN_URL, { width: 1200, height: 900 });
+  const snippetPaths = [
+    path.join(ROOT, "snippets", "wf-multi-column.css"),
+    path.join(ROOT, "snippets", "wf-paper-tints.css"),
+    path.join(ROOT, "snippets", "wf-semantic-checkboxes.css"),
+    path.join(ROOT, "snippets", "wf-publish-enhance.css"),
+  ];
+  const snippetCssList = snippetPaths.map((sp) => fs.readFileSync(sp, "utf8"));
+  await v12Page.evaluate((cssList) => {
+    for (const css of cssList) {
+      const style = document.createElement("style");
+      style.textContent = css;
+      document.head.appendChild(style);
+    }
+  }, snippetCssList);
+
+  const v12 = await v12Page.evaluate(() => {
+    const mr = document.createElement("div");
+    mr.className = "markdown-rendered";
+    mr.innerHTML = `
+      <div class="callout" data-callout="theorem">
+        <div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Theorem</div></div>
+        <div class="callout-content"><p>All <em>upright</em> prose.</p></div>
+      </div>
+      <div class="callout" data-callout="proof">
+        <div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">Proof</div></div>
+        <div class="callout-content"><div class="math-block">x^2 = 1</div></div>
+      </div>
+      <div class="callout" data-callout="multi-column">
+        <div class="callout-title">Cols</div>
+        <div class="callout-content">
+          <div class="callout" data-callout="note"><div class="callout-content"><p>A</p></div></div>
+          <div class="callout" data-callout="info"><div class="callout-content"><p>B</p></div></div>
+        </div>
+      </div>
+      <div class="bases-plain"><div class="bases-header">H</div><div class="bases-toolbar">T</div><div class="bases-view">V</div></div>
+      <ul class="contains-task-list">
+        <li class="task-list-item" data-task="<"><input type="checkbox" class="task-list-item-checkbox" checked /></li>
+        <li class="task-list-item" data-task="*"><input type="checkbox" class="task-list-item-checkbox" checked /></li>
+        <li class="task-list-item" data-task="i"><input type="checkbox" class="task-list-item-checkbox" checked /></li>
+        <li class="task-list-item" data-task='"' ><input type="checkbox" class="task-list-item-checkbox" checked /></li>
+      </ul>
+    `;
+    document.body.appendChild(mr);
+
+    const thIconDisplay = getComputedStyle(mr.querySelector('[data-callout="theorem"] .callout-icon')).display;
+    const thBodyStyle = getComputedStyle(mr.querySelector('[data-callout="theorem"] .callout-content')).fontStyle;
+    const thEmStyle = getComputedStyle(mr.querySelector('[data-callout="theorem"] em')).fontStyle;
+    const proofContentDisplay = getComputedStyle(mr.querySelector('[data-callout="proof"] .callout-content')).display;
+    const proofMathQed = getComputedStyle(mr.querySelector('[data-callout="proof"] .math-block'), "::after").content;
+    const multiColDisplay = getComputedStyle(mr.querySelector('[data-callout="multi-column"] > .callout-content')).display;
+    const basesHeaderDisplay = getComputedStyle(mr.querySelector(".bases-header")).display;
+    const basesToolbarDisplay = getComputedStyle(mr.querySelector(".bases-toolbar")).display;
+    const schedMask = getComputedStyle(mr.querySelector('[data-task="<"] input'), "::after").webkitMaskImage
+      || getComputedStyle(mr.querySelector('[data-task="<"] input'), "::after").maskImage;
+    const starMask = getComputedStyle(mr.querySelector('[data-task="*"] input'), "::after").webkitMaskImage
+      || getComputedStyle(mr.querySelector('[data-task="*"] input'), "::after").maskImage;
+    mr.remove();
+
+    const leaf = document.createElement("div");
+    leaf.className = "workspace-leaf-content";
+    leaf.setAttribute("data-type", "markdown");
+    leaf.innerHTML = `<div class="view-content"><div class="markdown-preview-view is-readable-line-width table-wide override tint-warm-xuan"><div class="markdown-preview-sizer" style="width:656px"><div class="el-table"><table><tr><td>x</td></tr></table></div></div></div></div>`;
+    document.body.appendChild(leaf);
+    const pv = leaf.querySelector(".markdown-preview-view");
+    const tintLightBg = getComputedStyle(pv).backgroundColor;
+    const overrideScreenW = leaf.querySelector(".el-table").getBoundingClientRect().width;
+    document.body.classList.add("e-ink");
+    const tintEinkBg = getComputedStyle(pv).backgroundColor;
+    document.body.classList.remove("e-ink");
+    leaf.remove();
+
+    return {
+      thIconDisplay,
+      thBodyStyle,
+      thEmStyle,
+      proofContentDisplay,
+      proofMathQed,
+      multiColDisplay,
+      basesHeaderDisplay,
+      basesToolbarDisplay,
+      schedMask,
+      starMask,
+      tintLightBg,
+      tintEinkBg,
+      overrideScreenW,
+    };
+  });
+
+  await v12Page.setEmulatedMedia({ media: "print" });
+  const v12Print = await v12Page.evaluate(() => {
+    const pv = document.createElement("div");
+    pv.className = "markdown-preview-view is-readable-line-width table-wide override";
+    pv.innerHTML = '<div class="markdown-preview-sizer"><div class="el-table"><table><tr><td>x</td></tr></table></div></div>';
+    document.body.appendChild(pv);
+    const sizerW = pv.querySelector(".markdown-preview-sizer").getBoundingClientRect().width;
+    const tableW = pv.querySelector(".el-table").getBoundingClientRect().width;
+    pv.remove();
+    return { sizerW, tableW };
+  });
+  await v12Page.close();
+
+  const publishEnhanceCss = fs.readFileSync(path.join(ROOT, "snippets", "wf-publish-enhance.css"), "utf8");
+  assert.ok(!publishEnhanceCss.includes("data-footnote-text"), "wf-publish-enhance.css must not use nonexistent data-footnote-text");
+  assert.ok(publishEnhanceCss.includes("footnotes li:target"), "wf-publish-enhance.css must style jumped-to :target footnotes");
+
+  assert.equal(v12.thIconDisplay, "none", "[!theorem] must hide default pencil callout icon");
+  assert.equal(v12.thBodyStyle, "italic", "[!theorem] body must be italic");
+  assert.equal(v12.thEmStyle, "normal", "Nested <em> inside [!theorem] must reset to upright");
+  assert.equal(v12.proofContentDisplay, "flow-root", "[!proof] content must use flow-root for QED float containment");
+  assert.ok(v12.proofMathQed.includes("\u25a1"), "[!proof] ending in .math-block must render QED tombstone");
+  assert.equal(v12.multiColDisplay, "flex", "wf-multi-column snippet must use flex layout");
+  assert.equal(v12.basesHeaderDisplay, "none", ".bases-plain must hide .bases-header");
+  assert.equal(v12.basesToolbarDisplay, "none", ".bases-plain must hide .bases-toolbar");
+  assert.ok(v12.schedMask.includes("data:image/svg+xml"), "wf-semantic-checkboxes [<] must apply SVG mask");
+  assert.ok(v12.starMask.includes("data:image/svg+xml"), "wf-semantic-checkboxes [*] must apply SVG mask");
+  assert.equal(v12.tintLightBg, "rgb(246, 241, 229)", "wf-paper-tints.css must tint .markdown-preview-view.tint-warm-xuan");
+  assert.equal(v12.tintEinkBg, "rgba(0, 0, 0, 0)", "wf-paper-tints.css must yield in body.e-ink");
+  assert.ok(v12.overrideScreenW <= 660, ":not(.override) must prevent table-wide expansion on screen");
+  assert.ok(v12Print.tableW <= v12Print.sizerW + 2, ":not(.override) must prevent table-wide 156% expansion in @media print");
+
+  console.log("[test:1.2.0] Math/Proof, :not(.override), .bases-plain & 4 Official Snippets OK");
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

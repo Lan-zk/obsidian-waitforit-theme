@@ -1,50 +1,32 @@
 /* Waitforit Official Snippet: wf-publish-enhance */
 
-.published-container .markdown-rendered .footnote-ref {
-  position: relative;
-  border-bottom: 1px dotted var(--background-modifier-border);
-  text-decoration: none;
-}
-
-.published-container .markdown-rendered .footnote-ref:hover::after {
-  content: attr(data-footnote-text);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.4rem);
-  transform: translateX(-50%);
-  z-index: 8;
-  width: min(18rem, 70vw);
-  padding: 0.45rem 0.6rem;
-  background-color: var(--background-primary);
-  color: var(--text-muted);
-  border: 1px solid var(--background-modifier-border);
-  font-family: var(--font-text-theme, var(--font-text));
-  font-size: 0.78rem;
-  font-weight: 400;
-  line-height: 1.5;
-  text-align: left;
-}
-
-.published-container .markdown-rendered a.internal-link {
-  text-decoration-color: var(--background-modifier-border);
-  text-underline-offset: 0.2em;
-}
-
-.published-container .markdown-rendered a.internal-link:hover {
-  text-decoration-color: var(--text-accent, var(--text-normal));
-}
-
-.published-container .markdown-rendered .callout {
-  margin-block: 1.4em;
-}
-
-@media print {
-  .published-container .markdown-rendered .footnote-ref:hover::after,
-  .published-container .markdown-rendered .callout-title-fold {
-    display: none;
+@media (width >= 64rem) {
+  .published-container :is(.site-body-left-column, .site-body-right-column) {
+    opacity: 0.54;
+    transition: opacity 180ms var(--wf-ease, cubic-bezier(0.22, 1, 0.36, 1));
   }
-  .published-container .markdown-rendered .callout,
-  .published-container .markdown-rendered table {
-    break-inside: avoid;
+  .published-container :is(.site-body-left-column, .site-body-right-column):is(:hover, :focus-within) {
+    opacity: 1;
+  }
+}
+.published-container :is(.nav-view-outer, .outline-view-outer) .tree-item-self.is-active {
+  border-inline-start: 2px solid var(--text-normal);
+  background-color: transparent;
+  color: var(--text-normal);
+}
+
+.published-container section.footnotes li:target {
+  background-color: color-mix(in oklch, var(--wf-ink, var(--text-normal)) 8%, transparent);
+  padding-inline: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .published-container :is(.site-body-left-column, .site-body-right-column) {
+    transition: none;
+  }
+}
+@media print {
+  .published-container :is(.site-body-left-column, .site-body-right-column, .callout-fold) {
+    display: none;
   }
 }

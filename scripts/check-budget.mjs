@@ -15,6 +15,9 @@ export const BUDGETS = {
 export const REQUIRED_THEME_CONTRACT = [
   "--wf-paper",
   "--wf-ink",
+  "--wf-muted-ink",
+  "--wf-faint-ink",
+  "--wf-hairline",
   "--wf-veil-rgb",
   "--wf-ease",
   "--wf-hl-red",
@@ -23,7 +26,10 @@ export const REQUIRED_THEME_CONTRACT = [
   "--wf-search-match-line",
   "--wf-menu-shadow",
   "--wf-font-prose",
+  "--wf-font-italic",
   "--wf-font-marginalia",
+  "--wf-font-ui",
+  "--wf-font-mono",
   "--wf-font-latin-prose",
   "--wf-font-cjk-prose",
   "--wf-font-latin-marginalia",
@@ -35,6 +41,7 @@ export const REQUIRED_THEME_CONTRACT = [
   ".wf-reader-content",
   ".wf-reader-toc",
   ".wf-reader-fn-pop",
+  ".wf-reader-aa-pop",
   ".wf-reader-search",
   "mark.wf-reader-hit",
   ".wf-md-toc-card",
@@ -43,13 +50,19 @@ export const REQUIRED_THEME_CONTRACT = [
   ".wf-anno-topbar",
   ".wf-anno-float",
   ".wf-anno-note-pop",
+  ".wf-anno-drawer",
+  ".wf-lightbox",
   ".wf-lp-fn-aside",
+  ".wf-marg-ref",
   "waitforit-book-reader",
+  "body.wf-focus-mode",
+  "body.wf-no-veil",
   "body.e-ink",
 ];
 
 export function checkThemeContract(css) {
-  const missing = REQUIRED_THEME_CONTRACT.filter((token) => !css.includes(token));
+  const code = stripComments(css);
+  const missing = REQUIRED_THEME_CONTRACT.filter((token) => !code.includes(token));
   return missing.map((token) => `[contract] theme.css missing shared token/selector "${token}"`);
 }
 
@@ -105,6 +118,22 @@ export function checkCssBudget(css, { styleSettingsRaw = "", publishCss = "" } =
       errors.push(
         `[budget] publish.css size ${(pubBytes / 1024).toFixed(2)} KB exceeds ${BUDGETS.maxPublishBytes / 1024} KB limit`
       );
+    }
+    const pubCode = stripComments(publishCss);
+    if (/!important\b/i.test(pubCode)) {
+      errors.push("[budget:publish.css] found forbidden !important declaration");
+    }
+    const pubUrlRe = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gi;
+    let pubUrlMatch;
+    while ((pubUrlMatch = pubUrlRe.exec(pubCode)) !== null) {
+      const target = pubUrlMatch[2].trim();
+      if (!target.startsWith("data:")) {
+        errors.push(`[budget:publish.css] disallowed non-data url(): url("${target}")`);
+      }
+    }
+    const pubHas = pubCode.match(/:has\s*\(/g) ?? [];
+    if (pubHas.length > BUDGETS.maxHasCount) {
+      errors.push(`[budget:publish.css] :has() count ${pubHas.length} exceeds limit ${BUDGETS.maxHasCount}`);
     }
   }
 

@@ -30,7 +30,7 @@
 | `body.wf-sidenotes-active` | Companion (`syncSidenotes`) | Companion `styles.css` | 控制自动转换的 `.wf-auto-sidenote*` 显隐及原 `sup.footnote-ref.wf-fn-replaced` 退让 |
 | `body.wf-sidenotes-hide-floated` | Companion (`syncSidenotes`) | Companion `styles.css` | 隐藏已浮出的底部 `.wf-footnote-floated` 列表项及空 `.footnotes` 容器 |
 | `body.wf-scroll-fade` + `.wf-fade-top` / `.wf-fade-bottom` | Companion (`ScrollFadeController`) | Companion `styles.css` | 为可滚动 Markdown 视图提供顶底 `--wf-veil-rgb` 渐隐（`body.e-ink` / `body.wf-no-veil` / 打印下自动失效） |
-| `body.wf-typewriter-mode` / `body.wf-para-focus` *(预留)* | Companion Wave 3 (`src/editor/typewriter-focus.ts`) | Theme + Companion | 打字机居中滚动与段落柔光聚焦状态类，必须与 `e-ink`、`prefers-reduced-motion`、`wf-no-veil` 兼容且不干扰纸纱与边注 |
+| `body.wf-typewriter-mode` / `body.wf-para-focus` | Companion (`src/editor/typewriter-focus.ts`) | Companion | 打字机居中滚动与段落柔光聚焦状态类，必须与 `e-ink`、`prefers-reduced-motion`、`wf-no-veil` 兼容且不干扰纸纱与边注 |
 
 ---
 

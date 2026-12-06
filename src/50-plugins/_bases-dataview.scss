@@ -40,13 +40,11 @@ body {
 }
 
 /* `cssclasses: [bases-plain]` suppresses toolbar headers inside embedded Bases blocks */
-.bases-plain :is(.bases-header, .bases-toolbar),
-.markdown-rendered.bases-plain :is(.bases-header, .bases-toolbar) {
+.bases-plain :is(.bases-header, .bases-toolbar) {
   display: none;
 }
 
-.bases-plain .bases-view,
-.markdown-rendered.bases-plain .bases-view {
+.bases-plain .bases-view {
   border-top: 0;
   padding-top: 0;
 }

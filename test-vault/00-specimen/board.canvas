@@ -1,12 +1,9 @@
 {
 	"nodes":[
-		{"id":"card-intro","type":"text","text":"## Canvas 嵌套隔离验证（T2-09）\n\n右侧卡片嵌入了包含多条边注的 `marginalia.md`。\n\n在白板节点中，所有 `> [!margin]` 与 `.sidenote` 都应老老实实留在卡片内部单列排布，绝不浮出卡片外侧。","x":-520,"y":-340,"width":320,"height":220},
-		{"id":"card-marginalia-file","type":"file","file":"00-specimen/marginalia.md","x":-40,"y":-340,"width":520,"height":480},
-		{"id":"18a1e1425b441907","x":-180,"y":240,"width":250,"height":60,"type":"text","text":"测试"}
+		{"id":"card-intro","type":"text","x":-380,"y":-180,"width":320,"height":220,"text":"## Canvas 嵌套隔离验证（T2-09）\n\n右侧卡片嵌入了包含多条边注的 `marginalia.md`。\n\n在白板节点中，所有 `> [!margin]` 与 `.sidenote` 都应老老实实留在卡片内部单列排布，绝不浮出卡片外侧。"},
+		{"id":"card-marginalia-file","type":"file","file":"00-specimen/marginalia.md","x":0,"y":-240,"width":520,"height":480}
 	],
 	"edges":[
-		{"id":"edge-1","fromNode":"card-intro","fromSide":"right","toNode":"card-marginalia-file","toSide":"left"},
-		{"id":"85fce77036cee3a0","fromNode":"card-intro","fromSide":"bottom","toNode":"18a1e1425b441907","toSide":"left"},
-		{"id":"81215835ee604a65","fromNode":"18a1e1425b441907","fromSide":"bottom","toNode":"card-marginalia-file","toSide":"right"}
+		{"id":"edge-1","fromNode":"card-intro","fromSide":"right","toNode":"card-marginalia-file","toSide":"left"}
 	]
 }

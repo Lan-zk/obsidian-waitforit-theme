@@ -1,28 +1,45 @@
 /*
  * Waitforit Official Snippet — Extended Paper Tints
- * Optional per-note classes or body tints:
+ * Per-note `cssclasses` (Reading View & Live Preview):
  *   cssclasses: [tint-warm-xuan]   -> Warm antique Xuan paper (#F6F1E5)
  *   cssclasses: [tint-bamboo]      -> Quiet celadon bamboo tint (#F3F5EF)
- *   Dark soft slate variant via body.theme-dark.wf-tint-night-slate
+ *   cssclasses: [tint-night-slate] -> Soft slate dark paper (#232527)
+ * Vault-wide body classes (via Style Settings / custom class):
+ *   body.theme-light.wf-tint-warm-xuan / body.theme-light.wf-tint-bamboo / body.theme-dark.wf-tint-night-slate
+ * E-Ink mode (`body.e-ink`) is strictly preserved untouched.
  */
-.theme-light .markdown-reading-view.tint-warm-xuan,
-.theme-light .markdown-source-view.tint-warm-xuan {
+body.theme-light:not(.e-ink).wf-tint-warm-xuan {
   --wf-paper: #f6f1e5;
   --wf-veil-rgb: 246 241 229;
   --background-primary: #f6f1e5;
 }
 
-.theme-light .markdown-reading-view.tint-bamboo,
-.theme-light .markdown-source-view.tint-bamboo {
+body.theme-light:not(.e-ink).wf-tint-bamboo {
   --wf-paper: #f3f5ef;
   --wf-veil-rgb: 243 245 239;
   --background-primary: #f3f5ef;
 }
 
-.theme-dark.wf-tint-night-slate,
-.theme-dark .markdown-reading-view.tint-night-slate,
-.theme-dark .markdown-source-view.tint-night-slate {
+body.theme-dark:not(.e-ink).wf-tint-night-slate {
   --wf-paper: #232527;
   --wf-veil-rgb: 35 37 39;
   --background-primary: #232527;
+}
+
+.theme-light:not(.e-ink) .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view).tint-warm-xuan {
+  --wf-paper: #f6f1e5;
+  --background-primary: #f6f1e5;
+  background-color: var(--wf-paper);
+}
+
+.theme-light:not(.e-ink) .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view).tint-bamboo {
+  --wf-paper: #f3f5ef;
+  --background-primary: #f3f5ef;
+  background-color: var(--wf-paper);
+}
+
+.theme-dark:not(.e-ink) .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view).tint-night-slate {
+  --wf-paper: #232527;
+  --background-primary: #232527;
+  background-color: var(--wf-paper);
 }

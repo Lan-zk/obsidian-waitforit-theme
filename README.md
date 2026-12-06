@@ -68,9 +68,10 @@ English | [简体中文](./README-zh.md)
 > Good design is clear thinking made visible.
 ```
 
-### Fullwidth Breakout & Image Helpers
+### Fullwidth Breakout, Bases & Opt-Out Helpers
 
-- **Per-note wide layout**: add `cssclasses: [table-wide]`, `cssclasses: [img-wide]`, or `cssclasses: [fullwidth]` in YAML frontmatter.
+- **Per-note wide layout**: add `cssclasses: [table-wide]`, `cssclasses: [img-wide]`, `cssclasses: [fullwidth]`, or `cssclasses: [bases-plain]` (hides embedded Bases toolbars) in YAML frontmatter.
+- **Per-note wide opt-out**: add `override` (e.g. `cssclasses: [table-wide, override]`) to suppress wide/cards/print breakout on that note.
 - **Single wide block**: `> [!note|wide] Title`, `![[diagram.svg#full]]`, or `![alt|wide](chart.png)`.
 - **Diagram adaptation**: `![[chart.svg#invert]]` (inverts in dark mode) or `![[sketch.png#blend]]` (multiplies onto warm paper in light mode).
 
@@ -102,9 +103,9 @@ Waitforit works **100% out of the box without any plugins**. Installing **[Style
 Optional, copy-paste snippets live in [`snippets/`](./snippets/README.md). They are compiled from `src/snippets/` so they inherit the theme's tokens; enable only the ones you need in **Settings → Appearance → CSS snippets**:
 
 - `wf-multi-column.css` — editorial callout grids via `> [!multi-column]`
-- `wf-semantic-checkboxes.css` — four extra geometric checkbox states
-- `wf-paper-tints.css` — extended Xuan / Bamboo / Night Slate paper tints
-- `wf-publish-enhance.css` — Publish footnote hover cards and quiet link lift
+- `wf-semantic-checkboxes.css` — four extra geometric checkbox states (`[<]`, `[*]`, `[i]`, `["]`)
+- `wf-paper-tints.css` — extended Xuan / Bamboo / Night Slate paper tints (`cssclasses: [tint-warm-xuan]` etc.)
+- `wf-publish-enhance.css` — Publish column dimming, active outline indicator, and `:target` footnote highlight (append to root `publish.css`)
 
 ### Configuration Priority (Theme ↔ Companion)
 
@@ -142,7 +143,7 @@ Pair this theme with **[Waitforit Companion](https://github.com/Lan-zk/obsidian-
 npm ci
 npm run check          # Dart Sass build + stylelint + budget/contract gates + style assertions
 npm run shots          # Regenerate specimen, mobile, and 512x288 screenshot.png previews
-npm run release 1.1.3  # Stage release artifacts and SHA256SUMS.txt in dist/release/
+npm run release 1.2.0  # Stage release artifacts and SHA256SUMS.txt in dist/release/
 ```
 
 ## Documentation & License

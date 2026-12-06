@@ -120,16 +120,38 @@ body {
   --wf-callout-ink: var(--text-normal);
 }
 
+.markdown-rendered .callout:is([data-callout="math"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="proof"]) > .callout-title > .callout-icon {
+  display: none;
+}
+
 .markdown-rendered .callout:is([data-callout="theorem"], [data-callout="lemma"]) > .callout-content {
   font-family: var(--wf-font-italic);
   font-style: italic;
 }
 
-.markdown-rendered .callout[data-callout="proof"] > .callout-content > p:last-child::after {
-  content: "\00a0□";
+.markdown-rendered .callout:is([data-callout="theorem"], [data-callout="lemma"]) > :where(.callout-content) em {
+  font-family: var(--wf-font-prose);
+  font-style: normal;
+}
+
+.markdown-rendered .callout[data-callout="proof"] > .callout-content {
+  display: flow-root;
+}
+
+.markdown-rendered .callout[data-callout="proof"] > :where(.callout-content) > p:last-child::after {
+  content: "\00a0\25a1";
   font-style: normal;
   color: var(--text-muted);
   float: inline-end;
+}
+
+.markdown-rendered :where(.callout[data-callout="proof"]) > :where(.callout-content) > :is(.math-block, ul, ol, blockquote):last-child::after {
+  content: "\25a1";
+  display: block;
+  text-align: end;
+  font-style: normal;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
 }
 
 .markdown-rendered .callout:not([data-callout="margin"], [data-callout="epigraph"]) > .callout-title {

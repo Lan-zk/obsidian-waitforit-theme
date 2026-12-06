@@ -224,7 +224,7 @@
   }
 
   /* 4. Nested Render Isolation: embeds, hover popovers, and Canvas cards never float outside */
-  #{target.sel('.markdown-embed .callout.callout[data-callout="margin"]', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .callout.callout[data-callout="margin"], :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout.callout[data-callout="margin"]')} {
+  #{target.sel(':is(.hover-popover, .popover, .markdown-embed) .callout.callout[data-callout="margin"]', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .callout.callout[data-callout="margin"], :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout.callout[data-callout="margin"]')} {
     float: none;
     clear: none;
     width: 100%;
@@ -234,7 +234,7 @@
     border-inline-start: 1px solid var(--background-modifier-border);
   }
 
-  #{target.sel('.markdown-embed :is(.sidenote.sidenote, .marginnote.marginnote)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .sidenote.sidenote, :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .marginnote.marginnote')} {
+  #{target.sel(':is(.hover-popover, .popover, .markdown-embed) :is(.sidenote.sidenote, .marginnote.marginnote)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .sidenote.sidenote, :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .marginnote.marginnote')} {
     float: none;
     clear: none;
     width: 100%;
