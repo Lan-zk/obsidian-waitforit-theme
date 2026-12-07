@@ -6,7 +6,7 @@
 body {
   /* Graph View monochrome + Mineral Ink nodes */
   --graph-text: var(--text-normal);
-  --graph-line: var(--background-modifier-border);
+  --graph-line: var(--wf-hairline);
   --graph-node: var(--text-muted);
   --graph-node-unresolved: var(--text-faint);
   --graph-node-focused: var(--text-normal);
@@ -15,14 +15,14 @@ body {
 
   /* Canvas surface & cards */
   --canvas-background: transparent;
-  --canvas-dot-pattern: var(--background-modifier-border);
+  --canvas-dot-pattern: var(--wf-hairline);
   --canvas-card-label-color: var(--text-muted);
 
   /* PDF Viewer clean framing */
   --pdf-background: var(--background-secondary);
   --pdf-sidebar-background: var(--background-primary);
-  --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
-  --pdf-thumbnail-shadow: 0 0 0 1px var(--background-modifier-border);
+  --pdf-shadow: 0 0 0 1px var(--wf-hairline);
+  --pdf-thumbnail-shadow: 0 0 0 1px var(--wf-hairline);
 }
 
 /* Zero-radius hairline Canvas cards & toolbar */
@@ -41,9 +41,14 @@ body {
   padding-block: 0.15rem;
 }
 
+.canvas-node.is-focused .canvas-node-container {
+  border-color: var(--wf-ink);
+}
+
 .canvas-controls-group,
-.canvas-card-menu {
-  border: 1px solid var(--background-modifier-border);
+.canvas-card-menu,
+.graph-controls {
+  border: 1px solid var(--wf-hairline);
   border-radius: 0;
   background-color: var(--background-primary);
   box-shadow: none;
@@ -62,15 +67,19 @@ body {
   background-color: transparent;
   font-family: var(--wf-font-mono);
   font-size: 0.75rem;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .search-result-file-matches {
   border: 0;
-  border-inline-start: 1px solid var(--background-modifier-border);
+  border-inline-start: 1px solid var(--wf-hairline);
   border-radius: 0;
   background-color: transparent;
   box-shadow: none;
+}
+
+.search-result-file-match:hover {
+  background-color: var(--background-modifier-hover);
 }
 
 /* PDF Viewer Isolation: protect controls and page rendering */

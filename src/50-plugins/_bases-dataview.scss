@@ -9,7 +9,7 @@ body {
   --bases-table-header-background: transparent;
   --bases-table-group-background: transparent;
   --bases-table-summary-background: transparent;
-  --bases-table-border-color: var(--background-modifier-border);
+  --bases-table-border-color: var(--wf-hairline);
   --bases-cards-background: transparent;
   --bases-cards-container-background: transparent;
   --bases-cards-cover-background: var(--background-primary-alt);
@@ -27,10 +27,15 @@ body {
 .bases-cards-item {
   padding: 0.7rem 0.15rem;
   border: 0;
-  border-top: 1px solid var(--background-modifier-border);
+  border-top: 1px solid var(--wf-hairline);
   border-radius: 0;
   background-color: transparent;
   box-shadow: none;
+  transition: border-color var(--wf-motion-hover) var(--wf-ease);
+}
+
+.bases-cards-item:hover {
+  border-top-color: var(--text-muted);
 }
 
 .bases-cards-label {

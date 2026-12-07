@@ -231,7 +231,7 @@
     margin-inline: 0;
     margin-block: 0.45rem 0.8rem;
     padding: 0.1rem 0 0.1rem 0.85rem;
-    border-inline-start: 1px solid var(--background-modifier-border);
+    border-inline-start: 1px solid var(--wf-hairline);
   }
 
   #{target.sel(':is(.hover-popover, .popover, .markdown-embed) :is(.sidenote.sidenote, .marginnote.marginnote)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .sidenote.sidenote, :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .marginnote.marginnote')} {
@@ -241,6 +241,13 @@
     margin-inline: 0;
     margin-block: 0.4rem 0.75rem;
     padding-inline-start: 0.85rem;
-    border-inline-start: 1px solid var(--background-modifier-border);
+    border-inline-start: 1px solid var(--wf-hairline);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .markdown-rendered :is(.callout[data-callout="margin"], .sidenote, .marginnote):hover,
+  .markdown-rendered .wf-margin-toggle:hover {
+    color: var(--text-normal);
   }
 }

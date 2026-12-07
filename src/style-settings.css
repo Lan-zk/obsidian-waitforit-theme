@@ -284,7 +284,7 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: "#9a7050"
+    default-light: "#8a6142"
     default-dark: "#c99e7d"
 
   - id: wf-hl-yellow

@@ -57,18 +57,7 @@ body.e-ink .cm-s-obsidian :is(
 }
 
 .cm-s-obsidian .cm-searchMatch,
-mark.wf-reader-hit {
-  background-color: var(--wf-search-match-bg);
-  color: var(--text-normal);
-  border-bottom: 1px solid var(--wf-search-match-line);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-mark.wf-reader-hit {
-  padding-inline: 0;
-}
-
+mark.wf-reader-hit,
 .wf-reader-content.markdown-rendered mark.wf-reader-hit {
   background-color: var(--wf-search-match-bg);
   color: var(--text-normal);

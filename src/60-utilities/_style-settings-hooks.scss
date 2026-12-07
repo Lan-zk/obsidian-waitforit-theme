@@ -11,11 +11,10 @@ body.wf-marginalia-songti {
   --wf-font-marginalia: var(--wf-font-latin-marginalia), var(--wf-font-prose-cjk), Georgia, serif;
 }
 
-body.wf-no-grain::after {
+body.wf-no-grain .workspace::after {
   display: none;
 }
 
-body.wf-no-veil::before,
-body.wf-no-veil .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before {
+body.wf-no-veil .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"])::before {
   display: none;
 }

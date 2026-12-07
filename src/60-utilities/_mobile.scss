@@ -48,9 +48,17 @@ body.is-mobile.wf-focus-mode :is(.view-header, .mobile-navbar):is(:active, :focu
   opacity: 1;
 }
 
-body.is-mobile :is(.view-header, .mobile-navbar) {
+body.is-mobile :is(.view-header, .mobile-navbar, .mobile-toolbar) {
   background-color: var(--background-primary);
-  border-color: var(--background-modifier-border);
+  border-color: var(--wf-hairline);
+}
+
+body.is-mobile .mobile-toolbar {
+  border-top: 1px solid var(--wf-hairline);
+}
+
+body.is-mobile :is(button, a, .clickable-icon) {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body.is-mobile .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) > .view-header {

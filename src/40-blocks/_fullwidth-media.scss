@@ -123,6 +123,24 @@
   text-align: center;
 }
 
+@if not target.$publish {
+  /* Quiet Transcluded Embeds */
+  .markdown-embed {
+    border: 0;
+    border-inline-start: 1px solid var(--wf-hairline);
+    padding-inline-start: 1rem;
+  }
+
+  .markdown-embed-link {
+    color: var(--text-muted);
+    transition: color var(--wf-motion-hover) var(--wf-ease);
+  }
+
+  .markdown-embed:hover .markdown-embed-link {
+    color: var(--text-normal);
+  }
+}
+
 @media print {
   .theme-dark .mermaid > svg {
     filter: invert(1) hue-rotate(180deg);

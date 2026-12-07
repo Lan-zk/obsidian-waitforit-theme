@@ -21,9 +21,8 @@ $print-guard: target.sel("", "body:not(.wf-print-single) ");
   }
 
   @if not target.$publish {
-    body::before,
-    body::after,
-    .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before,
+    .workspace::after,
+    .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"])::before,
     .workspace-ribbon,
     .workspace-tab-header-container,
     .view-header,

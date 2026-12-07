@@ -11,7 +11,7 @@ body {
   --tag-background-hover: transparent;
   --tag-border-width: 0px;
   @if not target.$publish {
-    --tag-border-color: var(--background-modifier-border);
+    --tag-border-color: var(--wf-hairline);
     --tag-border-color-hover: var(--text-muted);
   }
   --tag-radius: 0px;
@@ -22,7 +22,6 @@ body {
   --tag-color-hover: var(--text-normal);
 
   /* D-2c Default (A): Editorial Pen-Mark Checkbox (no strikethrough on completed) */
-  --checkbox-radius: 0px;
   --checkbox-size: 0.86rem;
   --checkbox-color: transparent;
   --checkbox-color-hover: transparent;
@@ -37,12 +36,12 @@ body {
     --indentation-guide-width: 1px;
     --indentation-guide-width-active: 1px;
     --indentation-guide-color: transparent;
-    --indentation-guide-color-active: var(--background-modifier-border);
+    --indentation-guide-color-active: var(--wf-hairline);
   }
   --list-bullet-size: 0.28em;
   --list-marker-color: var(--text-muted);
   --hr-thickness: 1px;
-  --hr-color: var(--background-modifier-border);
+  --hr-color: var(--wf-hairline);
 }
 
 @if not target.$publish {
@@ -63,7 +62,7 @@ body {
   }
 
   body.wf-list-guides-always {
-    --indentation-guide-color: var(--background-modifier-border);
+    --indentation-guide-color: var(--wf-hairline);
   }
 }
 
@@ -74,7 +73,7 @@ body {
 }
 
 #{target.sel(".markdown-rendered a.tag:hover", ".markdown-rendered a.tag:hover, .cm-s-obsidian span.cm-hashtag:hover")} {
-  text-decoration: underline 1px var(--background-modifier-border);
+  text-decoration: underline 1px var(--wf-hairline);
   text-underline-offset: 0.18em;
 }
 
@@ -148,8 +147,13 @@ body {
   /* 3. List Indentation Guides (hover reveal on Reading View & Live Preview) */
   .markdown-rendered.show-indentation-guide :is(ul, ol):hover,
   .markdown-source-view.mod-cm6 .HyperMD-list-line:hover {
-    --indentation-guide-color: var(--background-modifier-border);
+    --indentation-guide-color: var(--wf-hairline);
   }
+}
+
+.markdown-rendered ol > li::marker {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
 }
 
 /* 4. Centered Short Hairline Horizontal Rule (`---`) */

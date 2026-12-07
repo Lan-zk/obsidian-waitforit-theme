@@ -79,7 +79,7 @@ body .plugin-tasks-query-result :is(.task-extras, .tasks-backlink, .tasks-edit, 
   font-family: var(--wf-font-ui);
   font-size: 0.76rem;
   font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 body .plugin-tasks-query-result .tasks-count {
@@ -88,7 +88,7 @@ body .plugin-tasks-query-result .tasks-count {
   border-top: 1px solid var(--wf-hairline);
   font-family: var(--wf-font-mono);
   font-size: 0.74rem;
-  color: var(--text-faint);
+  color: var(--text-muted);
   text-align: end;
 }
 

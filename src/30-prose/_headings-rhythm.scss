@@ -25,6 +25,26 @@
   font-style: var(--inline-title-style);
   line-height: var(--inline-title-line-height);
   letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.markdown-rendered :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.markdown-rendered h1 { margin: 2.1rem 0 0.55rem; }
+.markdown-rendered h2 { margin: 1.85rem 0 0.45rem; }
+.markdown-rendered h3 { margin: 1.5rem 0 0.35rem; }
+.markdown-rendered :is(h4, h5, h6) { margin: 1.25rem 0 0.3rem; }
+
+.markdown-rendered .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--wf-hairline);
+  font-family: var(--wf-font-marginalia);
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--text-muted);
 }
 
 #{target.sel(".markdown-rendered h1", ".markdown-rendered h1, .HyperMD-header-1")} {

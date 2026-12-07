@@ -40,7 +40,7 @@ body {
 /* Continuous Sheet: remove heavy chrome fills while keeping hairline dividers subtle */
 .workspace-tab-header-container {
   background-color: transparent;
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wf-hairline);
 }
 
 /* Window frame drag safety (macOS traffic lights + Windows frameless buttons + popouts) */
@@ -60,11 +60,11 @@ body {
 }
 
 .workspace-ribbon.mod-left {
-  border-right: 1px solid var(--background-modifier-border);
+  border-right: 1px solid var(--wf-hairline);
 }
 
 /* Translucent Window Fallback (`is-translucent`): protect note legibility */
-body.is-translucent .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"]) {
+body.is-translucent .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"]) {
   background-color: color-mix(in oklch, var(--wf-paper) 92%, transparent);
 }
 
@@ -106,8 +106,29 @@ body.is-translucent .workspace-leaf-content:is([data-type="markdown"], [data-typ
 
 /* Stacked Tabs (`T4-05`): clean paper spines without drop shadows */
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header {
-  border-inline-end: 1px solid var(--background-modifier-border);
+  border-inline-end: 1px solid var(--wf-hairline);
   background-color: var(--background-primary);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active {
+  border-inline-start: 2px solid var(--wf-ink);
+  font-weight: 500;
+}
+
+/* View header & status bar refinement */
+.view-header-title {
+  font-family: var(--wf-font-ui);
+  font-weight: 500;
+  color: var(--text-normal);
+}
+
+.view-header-breadcrumb {
+  font-family: var(--wf-font-ui);
+  color: var(--text-muted);
+}
+
+.status-bar {
+  padding-inline: 0.75rem;
 }
 
 /* Left & Right Sidebars: dim inactive rows while keeping `.is-active` row >= 78% legible */
@@ -119,6 +140,7 @@ body.is-translucent .workspace-leaf-content:is([data-type="markdown"], [data-typ
 :is(.mod-left-split, .mod-right-split) .tree-item-self.is-active {
   opacity: var(--wf-chrome-active-opacity);
   background-color: transparent;
+  box-shadow: inset 2px 0 0 var(--wf-ink);
   color: var(--text-normal);
   font-weight: 500;
   transition: opacity var(--wf-motion-chrome, 240ms) var(--wf-ease);
@@ -140,6 +162,6 @@ body.wf-focus-mode.wf-focus-mode .workspace-tab-header-container {
 }
 
 body.wf-focus-mode.wf-focus-mode .workspace-tab-header-container:is(:hover, :focus-within) {
-  border-bottom-color: var(--background-modifier-border);
+  border-bottom-color: var(--wf-hairline);
   opacity: 1;
 }

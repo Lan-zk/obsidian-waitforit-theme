@@ -3,10 +3,14 @@
  * Crisp global keyboard focus rings and `prefers-reduced-motion` / `forced-colors` guards.
  */
 /* Global Keyboard Focus Ring (zero-radius hairline) */
-:is(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"]), .clickable-icon, .workspace-tab-header, .tree-item-self):focus-visible {
-  outline: var(--wf-focus-width, 1px) solid var(--text-normal);
+:is(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"]), .clickable-icon, .workspace-tab-header, .tree-item-self, .vertical-tab-nav-item):focus-visible {
+  outline: var(--wf-focus-width, 1.5px) solid var(--text-normal);
   outline-offset: var(--wf-focus-offset, 2px);
   box-shadow: none;
+}
+
+:is(.workspace-tab-header, .tree-item-self, .vertical-tab-nav-item, .suggestion-item):focus-visible {
+  outline-offset: -2px;
 }
 
 /* Accessibility: Reduced Motion & Forced Colors */

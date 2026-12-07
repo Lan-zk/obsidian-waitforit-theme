@@ -28,12 +28,16 @@
   padding-inline-end: 0;
   text-decoration: underline dotted color-mix(in oklch, var(--wf-ink) 62%, transparent) 1px;
   text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color var(--wf-motion-hover) var(--wf-ease);
 }
 
 #{target.sel(".markdown-rendered a.internal-link", ".markdown-rendered a.internal-link, .cm-s-obsidian .cm-hmd-internal-link .cm-underline")} {
   color: var(--text-normal);
   text-decoration: underline solid color-mix(in oklch, var(--wf-ink) 42%, transparent) 1px;
   text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color var(--wf-motion-hover) var(--wf-ease);
 }
 
 #{target.sel(".markdown-rendered a.external-link::after", ".markdown-rendered a.external-link::after, .cm-s-obsidian span.cm-link:not(.cm-formatting)::after")} {
@@ -45,6 +49,12 @@
   line-height: 1;
   color: var(--text-muted);
   margin-inline-start: 0.06em;
+  transition: transform var(--wf-motion-hover) var(--wf-ease), color var(--wf-motion-hover) var(--wf-ease);
+}
+
+#{target.sel(".markdown-rendered a.external-link:hover::after", ".markdown-rendered a.external-link:hover::after, .cm-s-obsidian span.cm-link:not(.cm-formatting):hover::after")} {
+  color: var(--wf-ink);
+  transform: translate(1px, -1px);
 }
 
 /* 3. Hover states */

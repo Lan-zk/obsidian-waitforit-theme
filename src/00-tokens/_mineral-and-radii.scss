@@ -45,7 +45,7 @@ body {
 .theme-light {
   /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
   --color-red: oklch(52% 0.075 28deg);
-  --color-orange: oklch(58% 0.07 58deg);
+  --color-orange: oklch(52% 0.07 58deg);
   --color-yellow: oklch(64% 0.068 85deg);
   --color-green: oklch(54% 0.062 155deg);
   --color-cyan: oklch(55% 0.055 205deg);
@@ -120,5 +120,10 @@ body {
     --wf-search-match-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
     --wf-search-match-line: var(--wf-ink);
     --wf-menu-shadow: none;
+    --wf-chrome-idle-opacity: 1;
+    --wf-chrome-active-opacity: 1;
+    --wf-motion-hover: 0ms;
+    --wf-motion-chrome: 0ms;
+    --wf-motion-theme: 0ms;
   }
 }

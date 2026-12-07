@@ -97,10 +97,16 @@ body {
   transition: opacity var(--wf-motion-theme) var(--wf-ease);
 }
 
+/* True E-Ink: disable radial veil and paper grain to prevent dithering/ghosting */
+body.e-ink .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"])::before,
+body.e-ink .workspace::after {
+  display: none;
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .app-container,
-  .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"])::before,
+  .workspace-leaf-content:is([data-type="markdown"], [data-type="waitforit-book-reader"], [data-type="waitforit-bookshelf"])::before,
   .workspace::after {
     transition: none;
   }

@@ -66,8 +66,8 @@ function buildHeader(manifest) {
   ].join("\n");
 }
 
-function stripInternalCssComments(css, { keepStylelint = true } = {}) {
-  return css
+function stripInternalCssComments(css, { keepStylelint = true, compactVars = false } = {}) {
+  let out = css
     .replace(/\/\*[\s\S]*?\*\//g, (block) => {
       if (block.startsWith("/*!")) return block;
       if (keepStylelint && /^\/\*\s*stylelint-/.test(block)) return block;
@@ -75,6 +75,10 @@ function stripInternalCssComments(css, { keepStylelint = true } = {}) {
     })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+  if (compactVars) {
+    out = out.replace(/(--[\w-]+)\s*:\s*([^;}]+)/g, (_m, name, val) => `${name}:${val.trim().replace(/\s*,\s*/g, ",")}`);
+  }
+  return out;
 }
 
 export function buildOnce() {
@@ -114,7 +118,7 @@ export function buildOnce() {
       style: "compressed",
       loadPaths,
     }).css,
-    { keepStylelint: false }
+    { keepStylelint: false, compactVars: true }
   );
 
   const parts = [header, compiled];
@@ -142,7 +146,7 @@ export function buildOnce() {
         style: "compressed",
         loadPaths,
       }).css,
-      { keepStylelint: false }
+      { keepStylelint: false, compactVars: true }
     );
     fs.writeFileSync(OUT_PUBLISH, `${header}\n\n${publishCompiled}\n`, "utf8");
   }

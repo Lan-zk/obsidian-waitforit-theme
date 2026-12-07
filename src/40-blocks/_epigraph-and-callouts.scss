@@ -7,7 +7,6 @@
 
 body {
   --blockquote-border-thickness: 1px;
-  --blockquote-border-color: var(--background-modifier-border);
   --blockquote-background-color: transparent;
   --callout-border-width: 0px;
   --callout-padding: 0.25rem 0 0.25rem 1rem;
@@ -26,7 +25,7 @@ body {
   margin-block: 1.25rem;
   margin-inline: 0;
   padding: 0.1rem 0 0.1rem 1.15rem;
-  border-inline-start: 1px solid var(--background-modifier-border);
+  border-inline-start: 1px solid var(--wf-hairline);
 }
 
 /* 2. Tufte Lead-in Small Caps (`<span class="newthought">`) */
@@ -76,7 +75,7 @@ body {
   color: var(--text-muted);
 }
 
-.markdown-rendered .callout[data-callout="epigraph"] > .callout-title > .callout-icon {
+.markdown-rendered .callout:is([data-callout="epigraph"], [data-callout="math"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="proof"]) > .callout-title > .callout-icon {
   display: none;
 }
 
@@ -118,10 +117,6 @@ body {
 
 .markdown-rendered .callout:is([data-callout="math"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="proof"]) {
   --wf-callout-ink: var(--text-normal);
-}
-
-.markdown-rendered .callout:is([data-callout="math"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="proof"]) > .callout-title > .callout-icon {
-  display: none;
 }
 
 .markdown-rendered .callout:is([data-callout="theorem"], [data-callout="lemma"]) > .callout-content {

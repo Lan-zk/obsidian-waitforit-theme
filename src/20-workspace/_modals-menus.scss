@@ -18,8 +18,8 @@
 .popover,
 .hover-popover,
 .suggestion-container {
-  background-color: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
+  background-color: var(--modal-background);
+  border: 1px solid var(--modal-border-color);
   border-radius: 0;
   box-shadow: var(--wf-menu-shadow);
 }
@@ -28,6 +28,10 @@
   font-family: var(--wf-font-prose);
   font-weight: 400;
   letter-spacing: -0.005em;
+}
+
+:is(.modal-close-button, .menu-item, .modal button:not(.clickable-icon)) {
+  transition: background-color var(--wf-motion-hover) var(--wf-ease), color var(--wf-motion-hover) var(--wf-ease), border-color var(--wf-motion-hover) var(--wf-ease);
 }
 
 .modal-close-button {
@@ -43,31 +47,38 @@
 .prompt input.prompt-input {
   background-color: transparent;
   border: 0;
-  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--wf-hairline);
   border-radius: 0;
   box-shadow: none;
   font-family: var(--wf-font-ui);
 }
 
 .prompt-instructions {
-  border-top: 1px solid var(--background-modifier-border);
-  color: var(--text-faint);
+  border-top: 1px solid var(--wf-hairline);
+  color: var(--text-muted);
   font-family: var(--wf-font-ui);
   font-size: 0.74rem;
 }
 
 .prompt-instruction-command {
   font-family: var(--wf-font-mono);
-  color: var(--text-muted);
+  color: var(--text-normal);
 }
 
 .suggestion-item {
   border-radius: 0;
   font-family: var(--wf-font-ui);
+  padding: 0.42rem 0.75rem;
 }
 
 .suggestion-item.is-selected {
   background-color: var(--background-modifier-hover);
+  box-shadow: inset 2px 0 0 var(--wf-ink);
+  color: var(--text-normal);
+}
+
+.suggestion-highlight {
+  font-weight: 600;
   color: var(--text-normal);
 }
 
@@ -81,11 +92,26 @@
 .modal kbd {
   font-family: var(--wf-font-mono);
   font-size: 0.72rem;
+  padding: 0.1rem 0.35rem;
   background-color: var(--background-primary-alt);
   color: var(--text-muted);
   border: 1px solid var(--wf-hairline);
   border-radius: 0;
   box-shadow: none;
+}
+
+/* Settings navigation, unboxed rows, search, buttons & sliders */
+.mod-settings .vertical-tab-header {
+  background-color: var(--background-secondary);
+  border-inline-end: 1px solid var(--wf-hairline);
+}
+
+.mod-settings .vertical-tab-header-group-title {
+  font-family: var(--wf-font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .vertical-tab-nav-item {
@@ -95,7 +121,66 @@
 
 .vertical-tab-nav-item.is-active {
   background-color: var(--background-modifier-hover);
+  box-shadow: inset 2px 0 0 var(--wf-ink);
   color: var(--text-normal);
+  font-weight: 500;
+}
+
+.mod-settings .setting-item {
+  border-top-color: var(--wf-hairline);
+}
+
+.mod-settings .setting-item-heading {
+  font-family: var(--wf-font-prose);
+  border-bottom: 1px solid var(--wf-hairline);
+}
+
+:is(.search-input-container input[type="search"], .modal :is(input[type="text"], input[type="search"], input[type="number"], textarea), .modal button:not(.clickable-icon)) {
+  background-color: var(--background-primary);
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--wf-font-ui);
+}
+
+:is(.search-input-container input[type="search"], .modal :is(input[type="text"], input[type="search"], input[type="number"], textarea)):focus {
+  border-color: var(--wf-ink);
+  box-shadow: none;
+}
+
+.search-input-clear-button {
+  color: var(--text-muted);
+  background-color: transparent;
+}
+
+.modal button:not(.clickable-icon) {
+  color: var(--text-normal);
+}
+
+.modal button:not(.clickable-icon):hover {
+  background-color: var(--background-modifier-hover);
+  border-color: var(--text-muted);
+}
+
+.modal button.mod-cta {
+  background-color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.modal button.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+  border-color: var(--interactive-accent-hover);
+}
+
+.modal button.mod-warning {
+  color: var(--text-error);
+  border-color: color-mix(in oklch, var(--text-error) 55%, transparent);
+}
+
+.modal input[type="range"] {
+  background-color: var(--wf-hairline);
+  border-radius: 0;
 }
 
 .menu {
@@ -116,6 +201,10 @@
 .menu-item.selected:not(.is-disabled, .is-label) {
   background-color: var(--background-modifier-hover);
   color: var(--text-normal);
+}
+
+.menu-item.is-warning {
+  color: var(--text-error);
 }
 
 .menu-item-icon {
@@ -194,7 +283,7 @@
   font-size: 0.64rem;
   letter-spacing: 0.04em;
   background-color: transparent;
-  color: var(--text-faint);
+  color: var(--text-muted);
   border: 1px solid var(--wf-hairline);
   border-radius: 0;
 }

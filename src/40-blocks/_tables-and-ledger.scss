@@ -27,8 +27,8 @@ body {
     --metadata-border-width: 0px;
     --metadata-border-radius: 0px;
     --metadata-divider-width: 1px;
-    --metadata-divider-color: var(--background-modifier-border);
-    --metadata-divider-color-hover: var(--background-modifier-border);
+    --metadata-divider-color: var(--wf-hairline);
+    --metadata-divider-color-hover: var(--wf-hairline);
     --metadata-divider-color-focus: var(--text-muted);
     --metadata-property-radius: 0px;
     --metadata-property-radius-hover: 0px;
@@ -38,15 +38,29 @@ body {
     --metadata-label-font: var(--wf-font-ui);
     --metadata-label-text-color: var(--text-muted);
     --metadata-input-font: var(--wf-font-prose);
+    --pill-radius: 0px;
+    --pill-background: transparent;
+    --pill-border-width: 1px;
+    --pill-border-color: var(--wf-hairline);
+    --pill-color: var(--text-normal);
+    --pill-padding-x: 0.42em;
+    --pill-padding-y: 0.08em;
   }
 }
 
 /* 1. Booktabs Three-Rule Tables (Reading View & Live Preview) */
 #{target.sel(".markdown-rendered table", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) table")} {
+  margin-block: 1.35rem;
   border-collapse: collapse;
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #{target.sel(".markdown-rendered tbody tr:hover", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) tbody tr:hover")} {
+    background-color: color-mix(in oklch, var(--wf-ink) 2.5%, transparent);
+  }
 }
 
 #{target.sel(".markdown-rendered :is(th, td)", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) :is(th, td)")} {
@@ -73,7 +87,7 @@ body {
   .metadata-container {
     margin-block: 0.25rem 1.65rem;
     padding-block: 0.4rem;
-    border-block: 1px solid var(--background-modifier-border);
+    border-block: 1px solid var(--wf-hairline);
     background: transparent;
   }
 

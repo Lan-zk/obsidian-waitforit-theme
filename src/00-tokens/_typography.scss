@@ -2,6 +2,8 @@
  * 00-tokens/_typography.scss
  * Tufte three-voice Latin + Songti/Kaiti CJK font stacks, synthesis rules, and type scale.
  */
+@use "build-target" as target;
+
 body {
   --wf-font-prose-cjk: "Chill Jinshu Song", "Noto Serif SC", "LXGW Neo ZhiSong", "Songti SC", "Source Han Serif SC", "STSong", "SimSun";
   --wf-font-kaiti-cjk: "LXGW WenKai Screen", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi";
@@ -26,7 +28,6 @@ body {
   font-synthesis-style: none;
   font-synthesis-weight: auto;
 
-  --file-line-width: 41rem;
   --line-height-normal: 1.72;
   --line-height-tight: 1.32;
   --p-spacing: 1.15rem;
@@ -60,34 +61,42 @@ body {
   --h4-size: 1.04rem;
   --h4-weight: 400;
   --h4-style: normal;
-  --h4-variant: small-caps;
+  @if not target.$publish {
+    --h4-variant: small-caps;
+  }
 
   --h5-font: var(--wf-font-prose);
   --h5-size: 0.95rem;
   --h5-weight: 400;
   --h5-style: normal;
-  --h5-variant: small-caps;
+  @if not target.$publish {
+    --h5-variant: small-caps;
+  }
 
   --h6-font: var(--wf-font-prose);
   --h6-size: 0.88rem;
   --h6-weight: 400;
   --h6-style: normal;
-  --h6-variant: small-caps;
+  @if not target.$publish {
+    --h6-variant: small-caps;
+  }
   --h6-color: var(--text-muted);
 
-  /* Monochrome link tokens */
-  --link-color: var(--text-normal);
-  --link-color-hover: var(--text-normal);
-  --link-external-color: var(--text-normal);
-  --link-external-color-hover: var(--text-normal);
-  --link-unresolved-color: var(--text-muted);
-  --link-unresolved-opacity: 1;
-  --link-unresolved-decoration-style: dashed;
-  --link-unresolved-decoration-color: color-mix(in oklch, var(--wf-ink) 40%, transparent);
-  --link-decoration: underline;
-  --link-decoration-hover: underline;
-  --link-decoration-color: color-mix(in oklch, var(--wf-ink) 42%, transparent);
-  --link-external-decoration: underline dotted;
-  --link-external-decoration-hover: underline solid;
-  --link-decoration-thickness: 1px;
+  @if not target.$publish {
+    /* Monochrome link tokens */
+    --link-color: var(--text-normal);
+    --link-color-hover: var(--text-normal);
+    --link-external-color: var(--text-normal);
+    --link-external-color-hover: var(--text-normal);
+    --link-unresolved-color: var(--text-muted);
+    --link-unresolved-opacity: 1;
+    --link-unresolved-decoration-style: dashed;
+    --link-unresolved-decoration-color: color-mix(in oklch, var(--wf-ink) 40%, transparent);
+    --link-decoration: underline;
+    --link-decoration-hover: underline;
+    --link-decoration-color: color-mix(in oklch, var(--wf-ink) 42%, transparent);
+    --link-external-decoration: underline dotted;
+    --link-external-decoration-hover: underline solid;
+    --link-decoration-thickness: 1px;
+  }
 }
