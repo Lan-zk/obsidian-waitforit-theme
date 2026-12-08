@@ -2,6 +2,21 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.3.0] — 2026-12-08「全局编辑美学重构、WCAG 对比度与真 E-Ink 模式」
+
+### Added
+
+- Added `PRODUCT.md` and `DESIGN.md` establishing the Waitforit product positioning, editorial design principles, and cross-surface visual baseline.
+
+### Changed
+
+- Performed an editorial UI/UX polish across workspace chrome, modals, settings, tooltips, prose typography, callouts/blocks, and Obsidian Publish parity.
+- Upgraded muted and faint ink contrast toward WCAG AA, unified `:focus-visible` focus rings across interactive controls, and hardened true E-Ink mode (zero paper grain, shadows, or transitions).
+
+### Fixed
+
+- Fixed `wf-no-grain` selector specificity, print `.workspace::after` artifact, and Bookshelf paper veil coverage while keeping `theme.css` (`<= 225 KB`) and `publish.css` (`<= 32 KB`) within budget.
+
 ## [1.2.1] — 2026-12-06「移动端书架顶栏修复与跨端自动化门禁」
 
 ### Fixed
