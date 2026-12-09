@@ -2,6 +2,24 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.4.0] — 2026-12-09「CSS 预算瘦身、9 个官方代码片段生态、精选预设与生态兼容」
+
+### Added
+
+- Expanded official snippets in `src/snippets/` → `snippets/` from 4 to 9: added `wf-embed-and-media`, `wf-literary-and-cjk` (`cjk-indent`, `poem`, `justified`, paper-and-ink `cloze`), `wf-editorial-callouts` (`[!infobox]`, `[!timeline]`, `code-line-number`), `wf-table-helpers`, and `wf-reading-atmosphere`, plus `[!blank]` / `dw2`–`dw3` / multi-column lists in `wf-multi-column`, Publish `@view-transition` / `index-list` in `wf-publish-enhance`, and snippet-local `/* @settings */` in `wf-paper-tints` (`scripts/build.mjs`).
+- Added bilingual `presets/README.md` and 2 curated Style Settings presets (`presets/05-academic-density.json`, `presets/06-drafting-calm.json`).
+- Added pure-variable `--nn-theme-*` skinning for Notebook Navigator (`src/50-plugins/_community-ecosystem.scss`) and basic hairline/zero-radius styling for Obsidian Web Viewer (`src/50-plugins/_core-views-and-pdf.scss`).
+- Added `ROADMAP.md` unifying the Theme + Companion release roadmap.
+
+### Changed
+
+- Reclaimed ~4.5 KiB by factoring repeated `.markdown-preview-view` / `.markdown-source-view` selector chains (`src/30-prose/_marginalia.scss`, `src/40-blocks/_fullwidth-media.scss`, `src/60-utilities/_cssclasses.scss`) and tightening `src/style-settings.css` prose (`theme.css` `220.63 KiB / 225 KiB`, `publish.css` `30.49 KiB / 32 KiB`).
+- Synced `README.md` / `README-zh.md` links to `PRODUCT.md`, `DESIGN.md`, and `ROADMAP.md`, and added `npm run test` + `SHA256SUMS.txt` upload to `.github/workflows/ci.yml`.
+
+### Fixed
+
+- Added `sup { line-height: 0; }`, heading/marginalia inline `code` scaling + iOS `-webkit-text-size-adjust: 100%`, `.mermaid svg { max-width: 100%; height: auto; }`, full `#blend` / `#invert` / `#invertW` media filter parity, dark-mode `--wf-night-bright` hover ink lift, and Bases mobile embed/header-hover fixes.
+
 ## [1.3.0] — 2026-12-08「全局编辑美学重构、WCAG 对比度与真 E-Ink 模式」
 
 ### Added
