@@ -1,3 +1,39 @@
+/* @settings
+name: Waitforit Paper Tints
+id: waitforit-paper-tints
+settings:
+  - id: wf-tint-light
+    title: Light paper tint
+    title.zh: 浅色纸面
+    type: class-select
+    allowEmpty: false
+    default: wf-tint-light-default
+    options:
+      - label: Theme default
+        label.zh: 主题默认
+        value: wf-tint-light-default
+      - label: Warm Xuan
+        label.zh: 暖宣纸
+        value: wf-tint-warm-xuan
+      - label: Bamboo
+        label.zh: 淡竹
+        value: wf-tint-bamboo
+
+  - id: wf-tint-dark
+    title: Dark paper tint
+    title.zh: 深色纸面
+    type: class-select
+    allowEmpty: false
+    default: wf-tint-dark-default
+    options:
+      - label: Theme default
+        label.zh: 主题默认
+        value: wf-tint-dark-default
+      - label: Night Slate
+        label.zh: 夜石青
+        value: wf-tint-night-slate
+*/
+
 /*
  * Waitforit Official Snippet — Extended Paper Tints
  * Per-note `cssclasses` (Reading View & Live Preview):

@@ -2,6 +2,22 @@
  * 50-plugins/_community-ecosystem.scss
  * Lightweight paper-and-ink skins (`ECO-02`): Style Settings, Tasks, Omnisearch, Kanban, Excalidraw.
  */
+@use "../00-tokens/build-target" as target;
+
+// Notebook Navigator declares its defaults on body. Match both theme modes to override them.
+@if not target.$publish {
+  body.theme-light,
+  body.theme-dark {
+    --nn-theme-nav-bg: var(--wf-paper);
+    --nn-theme-list-bg: var(--wf-paper);
+    --nn-theme-mobile-bg: var(--wf-paper);
+    --nn-theme-foreground: var(--wf-ink);
+    --nn-theme-nav-separator-color: var(--wf-hairline);
+    --nn-theme-nav-indent-guide-color: var(--wf-hairline);
+    --nn-theme-navitem-border-radius: 0;
+    --nn-theme-file-border-radius: 0;
+  }
+}
 
 /* Floating panels & zero-radius interactive items */
 body .excalidraw-wrapper .excalidraw .Island {

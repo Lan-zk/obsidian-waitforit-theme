@@ -813,6 +813,25 @@ await withChrome(async ({ openPage }) => {
   const cssRaw = fs.readFileSync(path.join(ROOT, "theme.css"), "utf8");
   assert.ok(!cssRaw.includes("@charset"), "Bundled theme.css must not emit illegal mid-file @charset declarations");
 
+  // M4. Notebook Navigator variables are part of the Obsidian theme only.
+  const notebookNavigatorTokens = [...cssRaw.matchAll(/(--nn-theme-[\w-]+)\s*:\s*([^;}]+)[;}]/g)];
+  assert.deepEqual(
+    Object.fromEntries(notebookNavigatorTokens.map(([, name, value]) => [name, value.trim()])),
+    {
+      "--nn-theme-nav-bg": "var(--wf-paper)",
+      "--nn-theme-list-bg": "var(--wf-paper)",
+      "--nn-theme-mobile-bg": "var(--wf-paper)",
+      "--nn-theme-foreground": "var(--wf-ink)",
+      "--nn-theme-nav-separator-color": "var(--wf-hairline)",
+      "--nn-theme-nav-indent-guide-color": "var(--wf-hairline)",
+      "--nn-theme-navitem-border-radius": "0",
+      "--nn-theme-file-border-radius": "0",
+    },
+    "Notebook Navigator must use Waitforit paper-and-ink tokens and square corners",
+  );
+  const publishCss = fs.readFileSync(path.join(ROOT, "publish.css"), "utf8");
+  assert.doesNotMatch(publishCss, /--nn-theme-/, "Notebook Navigator variables must not ship in publish.css");
+
   const auditMarginPage = await openPage(MARGIN_URL, { width: 1600, height: 900 });
   const auditMargin = await auditMarginPage.evaluate(() => {
     const sizer = document.getElementById("rv-sizer");
@@ -1023,7 +1042,20 @@ await withChrome(async ({ openPage }) => {
   assert.equal(auditSpec.phoneVeilSizeX, "96%", "Phone markdown veil size-x must widen to 96%");
   assert.equal(auditSpec.phoneTitleSize, "1.65rem", "Phone inline-title-size must tighten to 1.65rem");
 
-  console.log(`[test:1.0.0] Style Settings (${settingIds.length}/35 items) default equivalence & 4 presets OK`);
+  const presetDir = path.join(ROOT, "presets");
+  const presetFiles = fs.readdirSync(presetDir).filter((file) => file.endsWith(".json"));
+  const schemaIds = new Set(Array.from(styleSettingsCss.matchAll(/^  - id: (.+)$/gm), (match) => match[1]));
+  assert.equal(presetFiles.length, 6);
+  for (const file of presetFiles) {
+    const preset = JSON.parse(fs.readFileSync(path.join(presetDir, file), "utf8"));
+    for (const key of Object.keys(preset)) {
+      const [section, id, mode] = key.split("@@");
+      assert.equal(section, "waitforit-settings", file);
+      assert.ok(schemaIds.has(id) && mode === undefined, `${file} contains an unknown preset key ${key}`);
+    }
+  }
+
+  console.log(`[test:1.0.0] Style Settings (${settingIds.length}/35 items) default equivalence & ${presetFiles.length} presets OK`);
 
   // 7. 1.2.0 Math/Theorem/Proof Callouts, :not(.override), .bases-plain & Official Snippets
   const v12Page = await openPage(SPECIMEN_URL, { width: 1200, height: 900 });
@@ -1202,5 +1234,266 @@ await withChrome(async ({ openPage }) => {
   }
 
   console.log("[test:1.2.0] Math/Proof, :not(.override), .bases-plain, Bookshelf & 4 Official Snippets OK");
+  const polishPage = await openPage(SPECIMEN_URL, { width: 390, height: 844 });
+  const paperTints = fs.readFileSync(path.join(ROOT, "snippets", "wf-paper-tints.css"), "utf8");
+  assert.match(paperTints, /\/\* @settings[\s\S]+id: wf-tint-light[\s\S]+id: wf-tint-dark/);
+  assert.equal(bsThemeCss.match(/\/\* @settings/g)?.length, 1, "Theme must only include its own Style Settings block");
+  assert.ok(!bsThemeCss.includes("waitforit-paper-tints"), "Paper tint controls must be snippet-local");
+
+  const polish = await polishPage.evaluate((tintCss) => {
+    const sheet = document.createElement("style");
+    sheet.textContent = tintCss;
+    document.head.append(sheet);
+    document.body.classList.add("is-phone", "wf-tint-warm-xuan", "wf-tint-night-slate");
+    const fixture = document.createElement("section");
+    fixture.id = "polish-fixture";
+    fixture.className = "markdown-rendered";
+    fixture.style.width = "200px";
+    fixture.innerHTML = `
+      <p>Footnote<sup>1</sup></p>
+      <h2><code>Heading</code></h2>
+      <div data-callout="margin"><p><code>Margin</code></p></div>
+      <div class="mermaid"><svg width="400" height="100" viewBox="0 0 400 100"></svg></div>
+      <img src="about:blank#blend"><span class="image-embed" src="Example.png#invert"><img></span>
+      <img src="about:blank#invertW">
+      <a class="internal-link">Link</a><a class="internal-link is-unresolved">Unresolved</a>
+      <div class="tree-item-self">Nav</div>
+      <div class="webviewer-address"><input></div>
+      <div class="bases-embed" style="width: 500px"><div class="bases-thead"><div class="bases-td">Header</div></div></div>
+    `;
+    document.body.append(fixture);
+    const css = (selector) => getComputedStyle(fixture.querySelector(selector));
+    const ratio = (selector, parent) => parseFloat(css(selector).fontSize) / parseFloat(css(parent).fontSize);
+    const lightBlend = css('img[src$="#blend"]').mixBlendMode;
+    const lightInvert = css('img[src$="#invertW"]').filter;
+    const lightTint = getComputedStyle(document.body).getPropertyValue("--wf-paper").trim();
+    document.body.classList.replace("theme-light", "theme-dark");
+    const darkTint = getComputedStyle(document.body).getPropertyValue("--wf-paper").trim();
+    return {
+      superscript: css("sup").lineHeight,
+      headingCode: ratio("h2 code", "h2"),
+      marginCode: ratio("[data-callout] code", "[data-callout] p"),
+      textSizeAdjust: css("h2 code").webkitTextSizeAdjust,
+      mermaidWidth: css(".mermaid svg").width,
+      mermaidHeight: css(".mermaid svg").height,
+      lightBlend,
+      lightInvert,
+      lightTint,
+      darkBlend: css('img[src$="#blend"]').mixBlendMode,
+      darkInvert: css(".image-embed img").filter,
+      darkInvertBlend: css(".image-embed img").mixBlendMode,
+      darkInvertW: css('img[src$="#invertW"]').filter,
+      darkTint,
+      webRadius: css(".webviewer-address input").borderRadius,
+      webBorder: css(".webviewer-address input").borderTopWidth,
+      basesWidth: css(".bases-embed").width,
+      basesTransform: css(".bases-embed").getPropertyValue("--bases-embed-transform").trim(),
+    };
+  }, paperTints);
+
+  const hover = {};
+  for (const [id, selector] of Object.entries({
+    link: ".internal-link.is-unresolved",
+    nav: ".tree-item-self",
+    bases: ".bases-td",
+  })) {
+    const target = `#polish-fixture ${selector}`;
+    await polishPage.forceHover(target);
+    hover[id] = await polishPage.evaluate((query) => {
+      const element = document.querySelector(query);
+      const css = getComputedStyle(element);
+      return {
+        hovered: element.matches(":hover"),
+        color: css.color,
+        underline: css.textDecorationStyle,
+        headerColor: css.getPropertyValue("--bases-table-header-color").trim(),
+        normal: css.getPropertyValue("--text-normal").trim(),
+      };
+    }, target);
+    assert.ok(hover[id].hovered, `Could not force hover on ${selector}`);
+  }
+  await polishPage.close();
+
+  assert.equal(polish.superscript, "0px");
+  assert.ok(Math.abs(polish.headingCode - 0.8) < 0.001);
+  assert.ok(Math.abs(polish.marginCode - 0.88) < 0.001);
+  assert.equal(polish.textSizeAdjust, "100%");
+  assert.deepEqual([polish.mermaidWidth, polish.mermaidHeight], ["200px", "50px"]);
+  assert.deepEqual([polish.lightBlend, polish.darkBlend, polish.darkInvertBlend], ["multiply", "screen", "screen"]);
+  assert.match(polish.lightInvert, /invert/);
+  assert.match(polish.darkInvert, /invert/);
+  assert.equal(polish.darkInvertW, "none");
+  assert.deepEqual([polish.lightTint, polish.darkTint], ["#f6f1e5", "#232527"]);
+  assert.deepEqual([polish.webRadius, polish.webBorder], ["0px", "1px"]);
+  assert.deepEqual([polish.basesWidth, polish.basesTransform], ["200px", "none"]);
+  assert.deepEqual([hover.link.color, hover.nav.color, hover.link.underline], ["rgb(244, 242, 238)", "rgb(244, 242, 238)", "dashed"]);
+  assert.equal(hover.bases.headerColor, hover.bases.normal);
+  console.log("[test:1.3.0] Footnotes, inline code, Mermaid, media filters, hover ink, Web Viewer, Bases & snippet settings OK");
+  const snippetDir = path.join(ROOT, "snippets");
+  const compiledSnippets = fs.readdirSync(snippetDir).filter((name) => name.endsWith(".css")).sort();
+  const snippetSources = fs.readdirSync(path.join(ROOT, "src", "snippets"))
+    .filter((name) => !name.startsWith("_") && name.endsWith(".scss"))
+    .map((name) => name.replace(/\.scss$/, ".css"))
+    .sort();
+  assert.deepEqual(compiledSnippets, snippetSources, "Each official snippet source must have a compiled stylesheet");
+
+  const m3Page = await openPage(SPECIMEN_URL, { width: 1440, height: 960 });
+  const m3 = await m3Page.evaluate((styles) => {
+    for (const css of styles) {
+      const style = document.createElement("style");
+      style.textContent = css;
+      document.head.append(style);
+    }
+
+    const sample = document.createElement("section");
+    sample.innerHTML = `
+      <section id="m3-leaf" style="width: 76rem">
+        <div class="workspace-leaf-content" data-type="markdown">
+          <div id="m3-pane" class="view-content" style="width: 100%; height: 450px">
+            <div id="m3-reading" class="markdown-reading-view" style="height: 100%">
+              <div style="height: 100%; overflow: auto" class="markdown-preview-view markdown-rendered cjk-indent justified three-column-list img-grid table-numbers table-tiny table-nowrap-first row-lines col-lines cloze wf-inverted-selection">
+                <div class="markdown-preview-sizer markdown-preview-section">
+                  <div class="el-h2"><h2>正文</h2></div>
+                  <div class="el-p"><p id="m3-opening">章节首段。</p></div>
+                  <div class="el-p"><p id="m3-prose">两字缩进。<mark id="m3-cloze"><del tabindex="0">词语</del></mark></p></div>
+                  <div class="el-div"><div class="callout" data-callout="epigraph"></div></div>
+                  <div class="el-p"><p id="m3-after-epigraph">题辞后首段。</p></div>
+                  <div class="el-blockquote"><blockquote>引文</blockquote></div>
+                  <div class="el-p"><p id="m3-after-quote">引文后首段。</p></div>
+                  <div class="el-ul"><ul id="m3-list"><li>A</li><li>B</li><li>C</li></ul></div>
+                  <div class="el-p"><p id="m3-after-list">列表后首段。</p></div>
+                  <div class="el-div">
+                    <div id="m3-columns" class="callout" data-callout="multi-column">
+                      <div class="callout-content">
+                        <div class="callout" data-callout="blank"><div class="callout-title">A</div></div>
+                        <div class="callout" data-callout="blank-container" data-callout-metadata="dw2"><div class="callout-title">B</div></div>
+                        <div class="callout" data-callout="blank" data-callout-metadata="dw3"><div class="callout-title">C</div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="markdown-embed internal-embed" alt="clean no-title no-h1 nlk" id="m3-embed">
+                    <div class="markdown-embed-title">Title</div><a class="markdown-embed-link" href="#">Source</a>
+                    <div class="markdown-embed-content"><h1>Hidden heading</h1><h2>Visible heading</h2></div>
+                  </div>
+                  <div class="el-p"><p id="m3-plates"><span class="image-embed"><img alt="A"></span><br><span class="image-embed"><img alt="B"></span></p></div>
+                  <div class="el-div"><div class="callout" data-callout="grid"><div class="callout-content"><p id="m3-callout-plates"><img alt="A"><br><img alt="B"></p></div></div></div>
+                  <div id="m3-frame" class="iframe-wrapper" style="width: 320px"><iframe title="Frame"></iframe></div>
+                  <div id="m3-info-wrapper" class="el-div"><div id="m3-info" class="callout" data-callout="infobox"><div class="callout-content">
+                    <table id="m3-table"><thead><tr><th>Year</th><th>Place</th></tr></thead>
+                      <tbody><tr><td>1901</td><td>A</td></tr><tr><td>1902</td><td>B</td></tr></tbody></table>
+                  </div></div></div>
+                  <div class="callout" data-callout="timeline"><div class="callout-content"><ol id="m3-timeline"><li><span class="list-bullet"></span>1901</li></ol></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="embed-strict"><div id="m3-strict" class="markdown-embed">
+        <div class="markdown-embed-title">Title</div><a class="markdown-embed-link" href="#">Source</a>
+      </div></div>
+      <div class="markdown-rendered poem"><p id="m3-poem" style="font-size: 20px">First line<br>Second line</p></div>
+      <div class="markdown-rendered two-column-list"><ol id="m3-two"><li>A</li><li>B</li></ol></div>
+      <div class="markdown-source-view is-live-preview code-line-number">
+        <div class="cm-content">
+          <div class="cm-line HyperMD-codeblock HyperMD-codeblock-begin">Fence</div>
+          <div id="m3-line" class="cm-line HyperMD-codeblock">Code</div>
+          <div id="m3-end" class="cm-line HyperMD-codeblock HyperMD-codeblock-end">Fence</div>
+        </div>
+      </div>
+      <div class="published-container"><div id="m3-publish" class="site-body-center-column">
+        <div class="markdown-rendered index-list"><ul><li id="m3-archive">1901</li></ul></div>
+      </div></div>
+    `;
+    document.body.append(sample);
+
+    const css = (selector, pseudo) => getComputedStyle(sample.querySelector(selector), pseudo);
+    const indent = (selector) => css(selector).textIndent;
+    const columns = [...sample.querySelectorAll("#m3-columns .callout")];
+    const widths = columns.map((column) => column.getBoundingClientRect().width);
+    const columnStyles = columns.map((column) => getComputedStyle(column));
+    const cloze = sample.querySelector("#m3-cloze del");
+    const masked = css("#m3-cloze del").color;
+    cloze.focus({ preventScroll: true });
+    const keyboardReveal = css("#m3-cloze del").color;
+    cloze.blur();
+
+    const result = {
+      blank: [columnStyles[0].borderInlineStartWidth, css("#m3-columns .callout-title").display],
+      weights: columnStyles.map((style) => style.flexGrow),
+      widthRatios: [widths[1] / widths[0], widths[2] / widths[0]],
+      lists: [css("#m3-two").columnCount, css("#m3-list").columnCount, css("#m3-list").columnRuleWidth],
+      embed: [css("#m3-embed").paddingInlineStart, css("#m3-embed").borderInlineStartWidth,
+        ...[".markdown-embed-title", ".markdown-embed-link", "h1", "h2"].map((part) => css(`#m3-embed ${part}`).display)],
+      strict: [css("#m3-strict").borderInlineStartWidth, css("#m3-strict .markdown-embed-title").display,
+        css("#m3-strict .markdown-embed-link").display],
+      plates: [css("#m3-plates").display, css("#m3-callout-plates").display, css("#m3-plates br").display,
+        css("#m3-plates img").borderRadius, css("#m3-plates img").borderTopWidth],
+      frame: [css("#m3-frame").height, css("#m3-frame iframe").height],
+      indentation: ["opening", "after-epigraph", "after-quote", "after-list"].map((part) => indent(`#m3-${part}`)),
+      prose: [parseFloat(indent("#m3-prose")) / parseFloat(css("#m3-prose").fontSize),
+        css("#m3-prose").textAlign, css("#m3-prose").hyphens],
+      poem: [css("#m3-poem").textAlign, css("#m3-poem").lineHeight],
+      masked,
+      keyboardReveal,
+      infobox: [css("#m3-info").float, css("#m3-info").borderTopWidth, css("#m3-info-wrapper").display, css("#m3-pane").width, css("#m3-pane").containerName],
+      timeline: [css("#m3-timeline").borderInlineStartWidth, css("#m3-timeline li", "::before").borderTopWidth],
+      code: [css("#m3-line", "::before").content, css("#m3-line", "::before").fontVariantNumeric, css("#m3-end", "::before").content],
+      table: [css("#m3-table").counterReset, css("#m3-table tbody td", "::before").content,
+        css("#m3-table tbody td", "::before").fontVariantNumeric, css("#m3-table tbody td").whiteSpace,
+        css("#m3-table tbody td + td").whiteSpace, css("#m3-table tbody td").borderInlineEndWidth,
+        css("#m3-table tbody td").borderBottomWidth, css("#m3-table th").borderTopWidth],
+      atmosphere: ["#m3-reading", "#m3-pane"].flatMap((part) => ["::before", "::after"].map((pseudo) => css(part, pseudo).backdropFilter)),
+      selection: css("#m3-prose", "::selection").backgroundColor,
+      publish: [css("#m3-publish").scrollPaddingBlockStart, css("#m3-archive").borderBottomWidth],
+      navigation: [...document.querySelectorAll("style")].some((style) =>
+        [...style.sheet.cssRules].some((rule) => rule.conditionText === "(prefers-reduced-motion: no-preference)" &&
+          [...rule.cssRules].some((entry) => entry.cssText.startsWith("@view-transition") && entry.cssText.includes("navigation: auto")))),
+    };
+
+    sample.querySelector("#m3-leaf").style.width = "320px";
+    result.narrow = [css("#m3-info").float, css("#m3-columns .callout-content").flexDirection,
+      Math.round(columns[0].getBoundingClientRect().width),
+      Math.round(sample.querySelector("#m3-columns .callout-content").getBoundingClientRect().width)];
+    document.body.classList.add("e-ink");
+    result.eink = css("#m3-pane", "::before").backdropFilter;
+    document.body.classList.remove("e-ink");
+    return result;
+  }, compiledSnippets.map((name) => fs.readFileSync(path.join(snippetDir, name), "utf8")));
+
+  assert.deepEqual(m3.blank, ["0px", "none"]);
+  assert.deepEqual(m3.weights, ["1", "2", "3"]);
+  assert.ok(m3.widthRatios.every((ratio, index) => Math.abs(ratio - index - 2) < 0.1));
+  assert.deepEqual(m3.lists, ["2", "3", "1px"]);
+  assert.deepEqual(m3.embed, ["0px", "0px", "none", "none", "none", "block"]);
+  assert.deepEqual(m3.strict, ["0px", "none", "none"]);
+  assert.deepEqual(m3.plates, ["grid", "grid", "none", "0px", "1px"]);
+  assert.deepEqual(m3.frame, ["180px", "180px"]);
+  assert.deepEqual(m3.indentation, ["0px", "0px", "0px", "0px"]);
+  assert.deepEqual(m3.prose, [2, "justify", "auto"]);
+  assert.deepEqual(m3.poem, ["center", "30px"]);
+  assert.equal(m3.masked, "rgba(0, 0, 0, 0)");
+  assert.notEqual(m3.keyboardReveal, m3.masked);
+  assert.deepEqual(m3.infobox.slice(0, 3), ["right", "1px", "inline"], `Infobox in ${m3.infobox[4]} at ${m3.infobox[3]}`);
+  assert.deepEqual(m3.timeline, ["1px", "1px"]);
+  assert.deepEqual(m3.code, ["counter(wf-code-line)", "tabular-nums", "none"]);
+  assert.deepEqual(m3.table, ["wf-table-row 0", "counter(wf-table-row)", "tabular-nums", "nowrap", "normal", "1px", "1px", "1px"]);
+  assert.deepEqual(m3.atmosphere, ["blur(1px)", "blur(2px)", "blur(4px)", "blur(8px)"]);
+  assert.notEqual(m3.selection, "rgba(0, 0, 0, 0)");
+  assert.equal(m3.eink, "none");
+  assert.deepEqual(m3.publish, ["32px", "1px"]);
+  assert.equal(m3.navigation, true);
+  assert.deepEqual(m3.narrow.slice(0, 2), ["none", "column"]);
+  assert.equal(m3.narrow[2], m3.narrow[3], "Narrow columns must use the full callout width");
+
+  await m3Page.forceHover("#m3-cloze");
+  assert.equal(await m3Page.evaluate(() => getComputedStyle(document.querySelector("#m3-cloze del")).color), m3.keyboardReveal);
+  await m3Page.setEmulatedMedia({ features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  assert.equal(await m3Page.evaluate(() => getComputedStyle(document.querySelector("#m3-pane"), "::before").backdropFilter), "none");
+  await m3Page.setEmulatedMedia({ media: "print" });
+  assert.equal(await m3Page.evaluate(() => getComputedStyle(document.querySelector("#m3-poem")).breakInside), "avoid");
+  await m3Page.close();
+  console.log(`[test:M3] ${compiledSnippets.length} compiled snippets, responsive layouts, interaction states & Publish rules OK`);
+
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

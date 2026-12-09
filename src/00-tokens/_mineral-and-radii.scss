@@ -42,6 +42,12 @@ body {
   --wf-hl-purple: var(--color-purple);
 }
 
+:is(.theme-light, .theme-dark) {
+  --text-error: var(--color-red);
+  --text-warning: var(--color-orange);
+  --text-success: var(--color-green);
+}
+
 .theme-light {
   /* Mineral Ink palette — strictly c <= 0.08 in OKLCH */
   --color-red: oklch(52% 0.075 28deg);
@@ -52,10 +58,6 @@ body {
   --color-blue: oklch(50% 0.058 245deg);
   --color-purple: oklch(52% 0.058 300deg);
   --color-pink: oklch(55% 0.062 350deg);
-
-  --text-error: var(--color-red);
-  --text-warning: var(--color-orange);
-  --text-success: var(--color-green);
 
   --text-selection: color-mix(in oklch, var(--wf-ink) 14%, transparent);
   /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */
@@ -77,10 +79,6 @@ body {
   --color-blue: oklch(70% 0.055 245deg);
   --color-purple: oklch(71% 0.055 300deg);
   --color-pink: oklch(72% 0.058 350deg);
-
-  --text-error: var(--color-red);
-  --text-warning: var(--color-orange);
-  --text-success: var(--color-green);
 
   --text-selection: color-mix(in oklch, var(--wf-ink) 16%, transparent);
   /* Plain ==highlights== render as a faint pencil-ink wash (未分类), distinct from keyed 🟡 */

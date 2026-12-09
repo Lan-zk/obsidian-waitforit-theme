@@ -1,6 +1,7 @@
 /* Waitforit Official Snippet: wf-multi-column */
 
-.markdown-rendered .callout[data-callout=multi-column] {
+.markdown-rendered .callout[data-callout=multi-column],
+.markdown-rendered .callout:is([data-callout=blank], [data-callout=blank-container]) {
   margin-block: 1.4rem;
   padding: 0;
   border: 0;
@@ -8,7 +9,8 @@
   box-shadow: none;
 }
 
-.markdown-rendered .callout[data-callout=multi-column] > .callout-title {
+.markdown-rendered .callout[data-callout=multi-column] > .callout-title,
+.markdown-rendered .callout:is([data-callout=blank], [data-callout=blank-container]) > .callout-title {
   display: none;
 }
 
@@ -25,9 +27,47 @@
   margin-block: 0;
 }
 
-@container wf-leaf (max-width: 37.99rem) {
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- inspect direct column children only */
+.markdown-rendered .callout[data-callout=multi-column] > .callout-content:where(:has(> .callout:is([data-callout-metadata~=dw2], [data-callout-metadata~=dw3]))) > .callout {
+  flex: 1 1 0;
+}
+
+.markdown-rendered .callout[data-callout=multi-column] > .callout-content > .callout[data-callout-metadata~=dw2] {
+  flex: 2 1 0;
+}
+
+.markdown-rendered .callout[data-callout=multi-column] > .callout-content > .callout[data-callout-metadata~=dw3] {
+  flex: 3 1 0;
+}
+
+.two-column-list :where(.markdown-preview-sizer, .markdown-rendered) > :where(.el-ul, .el-ol) > :is(ul, ol),
+.two-column-list:where(.markdown-rendered) > :is(ul, ol) {
+  columns: 2 8rem;
+  column-gap: 2rem;
+  column-rule: 1px solid var(--wf-hairline);
+}
+.two-column-list :where(.markdown-preview-sizer, .markdown-rendered) > :where(.el-ul, .el-ol) > :is(ul, ol) > li,
+.two-column-list:where(.markdown-rendered) > :is(ul, ol) > li {
+  break-inside: avoid;
+}
+
+.three-column-list :where(.markdown-preview-sizer, .markdown-rendered) > :where(.el-ul, .el-ol) > :is(ul, ol),
+.three-column-list:where(.markdown-rendered) > :is(ul, ol) {
+  columns: 3 8rem;
+  column-gap: 2rem;
+  column-rule: 1px solid var(--wf-hairline);
+}
+.three-column-list :where(.markdown-preview-sizer, .markdown-rendered) > :where(.el-ul, .el-ol) > :is(ul, ol) > li,
+.three-column-list:where(.markdown-rendered) > :is(ul, ol) > li {
+  break-inside: avoid;
+}
+
+@container wf-leaf (width < 38rem) {
+  .markdown-rendered .callout[data-callout=multi-column] > .callout-content {
+    flex-direction: column;
+  }
   .markdown-rendered .callout[data-callout=multi-column] > .callout-content > :is(.callout, blockquote, div) {
-    flex-basis: 100%;
+    width: 100%;
   }
 }
 @media print {

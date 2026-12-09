@@ -1,0 +1,93 @@
+/* Waitforit Official Snippet: wf-editorial-callouts */
+
+.markdown-rendered .callout[data-callout=infobox],
+.markdown-rendered .callout[data-callout=timeline] {
+  background: transparent;
+  border-radius: 0;
+}
+.markdown-rendered .callout[data-callout=infobox] > .callout-title > .callout-icon,
+.markdown-rendered .callout[data-callout=timeline] > .callout-title > .callout-icon {
+  display: none;
+}
+
+.markdown-rendered .callout[data-callout=infobox] {
+  box-sizing: border-box;
+  border: 1px solid var(--wf-hairline);
+  padding: 0.75em 1em;
+  display: block;
+}
+.markdown-rendered .callout[data-callout=infobox] > .callout-title {
+  color: var(--wf-ink);
+}
+.markdown-rendered .callout[data-callout=infobox] > .callout-content table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+@container wf-leaf (width >= 68.01rem) {
+  .markdown-rendered .callout[data-callout=infobox] {
+    float: right;
+    inline-size: min(42%, 17rem);
+    margin: 0 0 1em 1.5em;
+  }
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- inspect the direct callout wrapper only */
+  .markdown-preview-view .markdown-preview-sizer > div:has(> .callout[data-callout=infobox]) {
+    display: inline;
+  }
+}
+.markdown-rendered .callout[data-callout=timeline] {
+  border: 0;
+  padding-inline: 0;
+}
+.markdown-rendered .callout[data-callout=timeline] > .callout-content > :is(ol, ul) {
+  border-inline-start: 1px solid var(--wf-hairline);
+  padding-inline-start: 1em;
+  list-style: none;
+}
+.markdown-rendered .callout[data-callout=timeline] > .callout-content > :is(ol, ul) > li {
+  position: relative;
+  margin-block: 0.65em;
+}
+.markdown-rendered .callout[data-callout=timeline] > .callout-content > :is(ol, ul) > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1em;
+  inset-block-start: 0.8em;
+  inline-size: 0.5em;
+  border-block-start: 1px solid var(--wf-ink);
+}
+.markdown-rendered .callout[data-callout=timeline] > .callout-content > :is(ol, ul) > li > .list-bullet {
+  display: none;
+}
+
+.code-line-number.markdown-source-view.is-live-preview .cm-content,
+.code-line-number.markdown-source-view.is-live-preview .HyperMD-codeblock-begin {
+  counter-reset: wf-code-line;
+}
+.code-line-number.markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin, .HyperMD-codeblock-end) {
+  position: relative;
+  padding-inline-start: 4ch;
+}
+.code-line-number.markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin, .HyperMD-codeblock-end)::before {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 3ch;
+  color: var(--wf-faint-ink, var(--text-faint));
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  counter-increment: wf-code-line;
+  content: counter(wf-code-line);
+  pointer-events: none;
+}
+
+@media print {
+  .markdown-rendered .callout[data-callout=infobox] {
+    float: none;
+    inline-size: auto;
+    margin-inline: 0;
+    break-inside: avoid;
+  }
+  .markdown-rendered .callout[data-callout=timeline] > .callout-content > :is(ol, ul) > li {
+    break-inside: avoid;
+  }
+}

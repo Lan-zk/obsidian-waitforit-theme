@@ -96,7 +96,7 @@ $print-guard: target.sel("", "body:not(.wf-print-single) ");
 
   /* Fullwidth blocks span across both prose and right margin columns on A4 (`63% * 1.56 = 98.3%`) */
   #{$print-guard}#{$rv-print-scope}:is(.table-wide, .fullwidth, .wide, .cards):not(.override) :is(.el-table, table),
-  #{$print-guard}#{$rv-print-scope}:not(.override) :is(.callout[data-callout-metadata~="wide"], .callout[data-callout-metadata~="full"], .image-embed[src*="#full"], .image-embed[alt*="wide"]) {
+  #{$print-guard}#{$rv-print-scope}:not(.override) :is(.callout:is([data-callout-metadata~="wide"], [data-callout-metadata~="full"]), .image-embed:is([src*="#full"], [alt*="wide"])) {
     clear: both;
     width: 156%;
     max-width: none;

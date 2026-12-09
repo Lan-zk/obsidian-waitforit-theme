@@ -33,7 +33,7 @@
   - `41rem` 主正文栏在任意窗口宽度下均保持 **100% 居中**。
   - 当笔记窗格足够宽（`>= 68.01rem`）时，`> [!margin]` 标注块与 `.sidenote` 边注会在 **阅读视图（Reading View）与实时预览（Live Preview）** 中自动浮入右侧 `12.5rem` 边注轨道；点击边注编辑时自动退回正文流避免遮挡。
   - 在分栏、窄窗（`< 68rem`）与移动端下，边注自动折叠为端正楷书旁注或 `⊖ / ⊕` 交互抽屉（`> [!margin]+`）。
-- **双语书籍声部（`ET Book` + 中文书宋 / 端正楷书）**
+- **双语书籍字体（`ET Book` + 中文书宋 / 端正楷书）**
   - 在 `theme.css` 内离线内嵌干净的 **ET Book**（`size-adjust: 106%`）与 **Commit Mono** 拉丁 WOFF2 字体子集（`100%` 本地离线，`0` 外链）。
   - 强制禁用伪斜体（`font-synthesis-style: none`）并保留字重层级（`font-synthesis-weight: auto`）：`H2`/`H3`、引文与 `*强调*` 渲染纯正拉丁旧式斜体，中文则配以**端正楷书（不倾斜，保留粗体层级）**。
   - 启用中英文自动微距与标点挤压（`text-autospace: normal`、`text-spacing-trim: space-first`）。
@@ -47,7 +47,7 @@
   - [`snippets/`](./snippets/) 内置四款可选代码片段（源自 `src/snippets/`）：多栏 Callout 网格、语义复选框、扩展纸色调与 Publish 阅读增强。
 - **淡墨退隐界面与 A4 双栏讲义打印**
   - 非激活标签页、功能带与侧边栏自动退隐为淡墨余影（白昼 `30%` / 夜色 `38%`），当前焦点保持 `>= 78%` 清晰可读，悬停或键盘聚焦（`:focus-within`）时平滑恢复 `100%`。
-  - 内置 `@media print` 支持一键导出 A4 Tufte 双栏眉批讲义（也可在 Style Settings 中切换为居中单栏书稿）。
+  - 内置 `@media print` 支持一键导出 A4 Tufte 双栏边注讲义（也可在 Style Settings 中切换为居中单栏书稿）。
 
 ## 常用写作语法约定
 
@@ -57,7 +57,7 @@
 > [!margin]
 > 无编号边注：宽屏（>= 68.01rem）下自动浮于居中正文右侧；Live Preview 点击改字时自动回到正文流。
 
-> [!margin]+ 眉批 · 点击展开
+> [!margin]+ 边注 · 点击展开
 > 带 `+` 或 `-` 的可折叠边注：窄屏与手机端自动呈现 `⊖ / ⊕` 抽屉开关。
 ```
 
@@ -86,14 +86,16 @@
 
 ## 个性化配置（Style Settings 与预设）
 
-Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](https://github.com/mgmeyers/obsidian-style-settings)** 后可解锁 34 项双语（`EN / 中文`）配置项（开关、滑块、声部选择、颜料槽微调）以及 [`presets/`](./presets/) 中的 4 套可导入预设：
+Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](https://github.com/mgmeyers/obsidian-style-settings)** 后可解锁 34 项双语（`EN / 中文`）配置项（开关、滑块、字体选择、颜料槽微调）以及 [预设指南](./presets/README.md)中的 6 套可导入预设：
 
 | 预设文件 | 风格说明 |
 | :--- | :--- |
-| [`01-kaiti-marginalia-default.json`](./presets/01-kaiti-marginalia-default.json) | **默认搭配**：书宋正文 + 文楷眉批（与未装插件开箱默认一致） |
+| [`01-kaiti-marginalia-default.json`](./presets/01-kaiti-marginalia-default.json) | **默认搭配**：书宋正文 + 文楷边注（与未装插件开箱默认一致） |
 | [`02-songti-marginalia.json`](./presets/02-songti-marginalia.json) | **学术校勘**：书宋正文 + 小号书宋边注，适合严肃文献札记 |
-| [`03-wenkai-manuscript.json`](./presets/03-wenkai-manuscript.json) | **温润手稿**：正文与眉批全篇采用文楷字体 |
-| [`04-eink-monochrome.json`](./presets/04-eink-monochrome.json) | **墨水屏专版**：关闭纸纹与纸纱、零彩色高对比、界面常驻清晰 |
+| [`03-wenkai-manuscript.json`](./presets/03-wenkai-manuscript.json) | **温润手稿**：正文与边注全篇采用文楷字体 |
+| [`04-eink-monochrome.json`](./presets/04-eink-monochrome.json) | **墨水屏专版**：关闭纸纹与背景渐变、零彩色高对比、界面常驻清晰 |
+| [`05-academic-density.json`](./presets/05-academic-density.json) | 学术密排，正文加宽、图注留在图下、代码彩色高亮、标签加细框 |
+| [`06-drafting-calm.json`](./presets/06-drafting-calm.json) | 沉浸写作，专注模式、文楷正文与边注、三点分隔线 |
 
 > **关于主题强调色（Accent Color）**：Waitforit 采用单色纸墨层级与低饱和矿物墨（`OKLCH c <= 0.08`）表达语义，为避免高饱和霓虹色破坏纸面静谧感，主题有意忽略 Obsidian 自定义强调色选择器。
 
@@ -108,7 +110,7 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 
 ### 配置优先级契约（主题 ↔ 伴侣插件）
 
-主题 Style Settings 是正文、眉批、E-Ink 与专注状态的唯一基准。Waitforit Companion 仅在用户主动选择非 `default` 字体预设时覆写对应声部；保持 `default` 即完整沿用主题的 ET Book + 书宋/文楷字体栈。其动效与着色器会尊重 `body.e-ink`、`body.wf-focus-mode` 与 `prefers-reduced-motion: reduce`。
+主题 Style Settings 是正文、边注、E-Ink 与专注状态的唯一基准。Waitforit Companion 仅在用户主动选择非 `default` 字体预设时覆写对应字体；保持 `default` 即完整沿用主题的 ET Book + 书宋/文楷字体栈。其动效与着色器会尊重 `body.e-ink`、`body.wf-focus-mode` 与 `prefers-reduced-motion: reduce`。
 
 ## 插件兼容与 Obsidian Publish
 
@@ -142,11 +144,11 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 npm ci
 npm run check          # Dart Sass 编译 + stylelint + 体积/契约门禁 + 离线样式断言
 npm run shots          # 重新生成样张、移动端与 512x288 screenshot.png 预览图
-npm run release 1.2.0  # 在 dist/release/ 暂存发布文件与 SHA256SUMS.txt
+npm run release 1.3.0  # 在 dist/release/ 暂存发布文件与 SHA256SUMS.txt
 ```
 
 ## 文档与开源协议
 
-- [领域术语表](./GLOSSARY.md) · [架构决策记录（ADR）](./docs/adr/) · [双仓 Token 与类名契约](./docs/06-companion-theme-contract.md) · [更新日志](./CHANGELOG.md)
+- [产品说明](./PRODUCT.md) · [设计规范](./DESIGN.md) · [路线图](./ROADMAP.md) · [更新日志](./CHANGELOG.md)
 - [致谢与内嵌字体许可（`ET Book` MIT & `Commit Mono` OFL-1.1）](./CREDITS.md)
 - 基于 [MIT License](./LICENSE) 开源。

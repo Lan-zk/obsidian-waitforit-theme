@@ -7,8 +7,19 @@
  */
 @use "../00-tokens/build-target" as target;
 
+$margin-callout: target.sel(
+  '.markdown-preview-view .callout[data-callout="margin"]',
+  ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]'
+);
+$readable: target.sel(".markdown-preview-view", ":is(.markdown-preview-view, .markdown-source-view.mod-cm6)");
+$nested: target.sel(":is(.hover-popover, .popover, .markdown-embed)", ":is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node)");
+$wide-callout: target.sel(
+  '.markdown-preview-view.is-readable-line-width .callout[data-callout="margin"]',
+  ':is(.markdown-preview-view.is-readable-line-width, .markdown-source-view.is-readable-line-width:where(.mod-cm6) :where(.cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered)) .callout[data-callout="margin"]'
+);
+
 /* 1. Shared base typography for Margin Note callouts (narrow / book reader / editing default) */
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"]', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]')} {
+#{$margin-callout} {
   margin-block: 0.55rem 0.95rem;
   padding: 0.15rem 0 0.15rem 0.9rem;
   border: 0;
@@ -22,20 +33,20 @@
   color: var(--text-muted);
 }
 
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"] .callout-content > p:first-child', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:first-child')} {
+#{$margin-callout} .callout-content > p:first-child {
   margin-top: 0;
 }
 
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"] .callout-content > p:last-child', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"] .callout-content > p:last-child')} {
+#{$margin-callout} .callout-content > p:last-child {
   margin-bottom: 0;
 }
 
 /* Hide default callout title on non-foldable [!margin]; turn foldable [!margin]+/- into `⊕ / ⊖` chip */
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"]:not(.is-collapsible) > .callout-title')} {
+#{$margin-callout}:not(.is-collapsible) > .callout-title {
   display: none;
 }
 
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible > .callout-title', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title')} {
+#{$margin-callout}.is-collapsible > .callout-title {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
@@ -47,11 +58,11 @@
   cursor: pointer;
 }
 
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold)', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title > :is(.callout-icon, .callout-fold)')} {
+#{$margin-callout}.is-collapsible > .callout-title > :is(.callout-icon, .callout-fold) {
   display: none;
 }
 
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible > .callout-title::before', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible > .callout-title::before')} {
+#{$margin-callout}.is-collapsible > .callout-title::before {
   content: "\2296"; /* ⊖ when expanded */
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
@@ -59,7 +70,7 @@
   color: var(--text-normal);
 }
 
-#{target.sel('.markdown-preview-view .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before', ':is(.markdown-preview-view, .markdown-source-view.mod-cm6, .wf-reader-content) .callout[data-callout="margin"].is-collapsible.is-collapsed > .callout-title::before')} {
+#{$margin-callout}.is-collapsible.is-collapsed > .callout-title::before {
   content: "\2295"; /* ⊕ when collapsed */
 }
 
@@ -104,8 +115,7 @@
   }
 }
 
-.sidenote,
-.marginnote {
+:is(.sidenote, .marginnote) {
   display: none;
   font-family: var(--wf-font-marginalia);
   font-size: 0.86rem;
@@ -114,8 +124,7 @@
   color: var(--text-muted);
 }
 
-.wf-margin-check:checked + .sidenote,
-.wf-margin-check:checked + .marginnote {
+.wf-margin-check:checked + :is(.sidenote, .marginnote) {
   display: block;
   margin-block: 0.45rem 0.8rem;
   padding-inline-start: 0.9rem;
@@ -124,11 +133,12 @@
 
 /* 3. Wide Leaf (`>= 68.01rem`): float Marginalia into natural right Margin Track */
 @container wf-leaf (min-width: 68.01rem) {
-  #{target.sel(".markdown-preview-view.is-readable-line-width", ".markdown-preview-view.is-readable-line-width, .markdown-source-view.mod-cm6.is-readable-line-width")} {
+  #{$readable}.is-readable-line-width {
     --wf-effective-margin: min(
       var(--wf-margin-width),
       calc((100cqi - var(--wf-main-width, 41rem)) / 2 - var(--wf-margin-gap, 1.75rem) - 1rem)
     );
+    --wf-margin-offset: calc(-1 * (var(--wf-effective-margin) + var(--wf-margin-gap)));
   }
 
   /* Reading View: dissolve .el-div wrapper so consecutive notes share float context */
@@ -137,17 +147,17 @@
     display: inline;
   }
 
-  .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"] {
+  #{$wide-callout} {
     float: right;
     clear: right;
-    width: var(--wf-effective-margin, var(--wf-margin-width));
-    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin);
+    margin-inline: 0 var(--wf-margin-offset);
     margin-block: 0.15rem 0.9rem;
     padding: 0;
     border: 0;
   }
 
-  .markdown-preview-view.is-readable-line-width .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title {
+  #{$wide-callout}.is-collapsible:not(.is-collapsed) > .callout-title {
     display: none;
   }
 
@@ -173,44 +183,33 @@
     }
 
     .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout="margin"] {
-      float: right;
-      clear: right;
       position: relative;
       z-index: 4;
-      width: var(--wf-effective-margin, var(--wf-margin-width));
-      margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
-      margin-block: 0.15rem 0.9rem;
-      padding: 0;
-      border: 0;
-    }
-
-    .markdown-source-view.mod-cm6.is-readable-line-width .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout[data-callout="margin"].is-collapsible:not(.is-collapsed) > .callout-title {
-      display: none;
     }
   }
 
   /* Inline .sidenote / .marginnote float into right Margin Track on wide leaves */
-  #{target.sel(".markdown-preview-view.is-readable-line-width .wf-margin-toggle:not(.sidenote-number)", ".markdown-preview-view.is-readable-line-width .wf-margin-toggle:not(.sidenote-number), .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle:not(.sidenote-number)")} {
+  #{$readable}.is-readable-line-width .wf-margin-toggle:not(.sidenote-number) {
     display: none;
   }
 
-  #{target.sel(".markdown-preview-view.is-readable-line-width .wf-margin-toggle.sidenote-number", ".markdown-preview-view.is-readable-line-width .wf-margin-toggle.sidenote-number, .markdown-source-view.mod-cm6.is-readable-line-width .wf-margin-toggle.sidenote-number")} {
+  #{$readable}.is-readable-line-width .wf-margin-toggle.sidenote-number {
     font-size: 0;
     cursor: default;
   }
 
-  #{target.sel(".markdown-preview-view.is-readable-line-width .sidenote, .markdown-preview-view.is-readable-line-width .marginnote", ".markdown-preview-view.is-readable-line-width .sidenote, .markdown-preview-view.is-readable-line-width .marginnote, .markdown-source-view.mod-cm6.is-readable-line-width .sidenote, .markdown-source-view.mod-cm6.is-readable-line-width .marginnote")} {
+  #{$readable}.is-readable-line-width :is(.sidenote, .marginnote) {
     display: block;
     float: right;
     clear: right;
-    width: var(--wf-effective-margin, var(--wf-margin-width));
-    margin-inline: 0 calc(-1 * (var(--wf-effective-margin, var(--wf-margin-width)) + var(--wf-margin-gap)));
+    width: var(--wf-effective-margin);
+    margin-inline: 0 var(--wf-margin-offset);
     margin-block: 0.1rem 0.85rem;
     padding: 0;
     border: 0;
   }
 
-  #{target.sel(".markdown-preview-view.is-readable-line-width .sidenote::before", ".markdown-preview-view.is-readable-line-width .sidenote::before, .markdown-source-view.mod-cm6.is-readable-line-width .sidenote::before")} {
+  #{$readable}.is-readable-line-width .sidenote::before {
     content: counter(wf-sidenote) ".\00a0";
     font-family: var(--wf-font-prose);
     font-size: 0.82em;
@@ -224,7 +223,7 @@
   }
 
   /* 4. Nested Render Isolation: embeds, hover popovers, and Canvas cards never float outside */
-  #{target.sel(':is(.hover-popover, .popover, .markdown-embed) .callout.callout[data-callout="margin"]', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .callout.callout[data-callout="margin"], :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .cm-embed-block.cm-callout:not(.cm-active, :focus-within) > .markdown-rendered > .callout.callout[data-callout="margin"]')} {
+  #{$nested} .callout.callout[data-callout="margin"] {
     float: none;
     clear: none;
     width: 100%;
@@ -234,7 +233,7 @@
     border-inline-start: 1px solid var(--wf-hairline);
   }
 
-  #{target.sel(':is(.hover-popover, .popover, .markdown-embed) :is(.sidenote.sidenote, .marginnote.marginnote)', ':is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .sidenote.sidenote, :is(.hover-popover, .popover, .markdown-embed, .internal-embed, .canvas-node) .marginnote.marginnote')} {
+  #{$nested} :is(.sidenote.sidenote, .marginnote.marginnote) {
     float: none;
     clear: none;
     width: 100%;

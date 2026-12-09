@@ -13,8 +13,8 @@ settings:
   - id: wf-focus-mode
     title: Focus Mode
     title.zh: 专注模式
-    description: Hide sidebars, ribbon, and status bar; reveal top tab bar only on hover.
-    description.zh: 隐藏功能区、左右侧栏与状态栏，鼠标移到顶部时再显示标签栏。
+    description: Hide sidebars, ribbon and status bar. Hover at top for tabs.
+    description.zh: 隐藏侧栏、功能区和状态栏。悬停顶部显示标签。
     type: class-toggle
     addCommand: true
     default: false
@@ -22,16 +22,16 @@ settings:
   - id: wf-chrome-solid
     title: Always Show Solid Chrome
     title.zh: 始终清晰显示顶栏与侧栏
-    description: Disable Bare Chrome idle fading on tabs, ribbon, and sidebars.
-    description.zh: 关闭空闲时顶栏与侧栏自动变淡的效果。
+    description: Keep inactive controls at full opacity.
+    description.zh: 闲置时也清晰显示界面控件。
     type: class-toggle
     default: false
 
   - id: e-ink
     title: E-Ink Zero-Chroma Mode
     title.zh: 墨水屏黑白模式
-    description: Map all Mineral Ink semantic accents to pure monochrome ink.
-    description.zh: 将彩色高亮和强调色改为黑白灰，适配墨水屏阅读。
+    description: Use monochrome accents.
+    description.zh: 强调色改用黑白灰。
     type: class-toggle
     addCommand: true
     default: false
@@ -39,16 +39,16 @@ settings:
   - id: wf-no-grain
     title: Disable Paper Grain Texture
     title.zh: 关闭纸张纹理
-    description: Remove the subtle 120px tiled paper grain overlay.
-    description.zh: 移除背景的细微纸张颗粒纹理。
+    description: Use smooth paper.
+    description.zh: 使用无纹理纸面。
     type: class-toggle
     default: false
 
   - id: wf-no-veil
     title: Disable Radial Paper Veil
     title.zh: 使用纯平背景色
-    description: Render a flat uniform paper background without radial illumination.
-    description.zh: 关闭书页中心的柔和渐变，改为均匀纯色背景。
+    description: Remove the center glow.
+    description.zh: 移除纸面中央的渐变。
     type: class-toggle
     default: false
 
@@ -62,8 +62,8 @@ settings:
   - id: wf-main-width
     title: Main Column Width (rem)
     title.zh: 正文宽度（rem）
-    description: Width of the permanently centered prose column when Readable Line Length is on.
-    description.zh: 开启「缩减行宽」时居中正文的宽度（默认 41rem）。
+    description: Applies with Readable Line Length on.
+    description.zh: 适用于开启「缩减行宽」的笔记。
     type: variable-number-slider
     default: 41
     min: 34
@@ -74,8 +74,8 @@ settings:
   - id: wf-margin-width
     title: Outer Margin Track Width (rem)
     title.zh: 右侧边注宽度（rem）
-    description: Width of floating `[!margin]` and `.sidenote` notes on wide leaves.
-    description.zh: 宽窗口下右侧边注的列宽（默认 12.5rem）。
+    description: Applies on wide panes.
+    description.zh: 适用于宽窗格。
     type: variable-number-slider
     default: 12.5
     min: 10
@@ -86,8 +86,8 @@ settings:
   - id: wf-margin-gap
     title: Prose-to-Margin Gap (rem)
     title.zh: 正文与边注间距（rem）
-    description: Horizontal breathing space between centered prose and outer marginalia.
-    description.zh: 正文右缘与边注之间的留白间距（默认 1.75rem）。
+    description: Gap from prose to notes.
+    description.zh: 正文与边注的间距。
     type: variable-number-slider
     default: 1.75
     min: 1
@@ -98,8 +98,8 @@ settings:
   - id: wf-fullwidth-max
     title: Fullwidth Breakout Max Width (rem)
     title.zh: 宽幅内容最大宽度（rem）
-    description: Maximum span for `table-wide`, `#full` images, and `|wide` callouts.
-    description.zh: 宽表格、宽图（#full）与宽栏（|wide）展开的最大宽度（默认 68rem）。
+    description: Caps wide tables, images and callouts.
+    description.zh: 限制宽表格、图片和提示框的宽度。
     type: variable-number-slider
     default: 68
     min: 54
@@ -110,8 +110,8 @@ settings:
   - id: wf-cards-min-width
     title: Cards Grid Minimum Width (rem)
     title.zh: 卡片视图最小列宽（rem）
-    description: Minimum column width when `cssclasses: cards` renders a table as a card grid.
-    description.zh: 为笔记启用 `cssclasses: cards` 时，每张卡片的最小宽度（默认 13rem）。
+    description: "Applies to notes with `cssclasses: cards`."
+    description.zh: "适用于带有 `cssclasses: cards` 的笔记。"
     type: variable-number-slider
     default: 13
     min: 10
@@ -122,8 +122,8 @@ settings:
   - id: wf-sec-typography
     title: Typography & CJK Voices
     title.zh: 字体与排版
-    description: Theme voices are the base. Waitforit Companion only overrides a voice when you pick a non-default preset there.
-    description.zh: 这里设置主题默认字体；Waitforit Companion 仅在你手动选择了其他预设时才会覆盖。
+    description: Companion inherits these fonts unless a preset overrides them.
+    description.zh: Companion 默认沿用这些字体，另选预设后覆盖。
     type: heading
     level: 1
     collapsed: false
@@ -131,8 +131,8 @@ settings:
   - id: wf-voice-prose
     title: CJK Prose Voice
     title.zh: 中文字体
-    description: Choose classic Songti book serif or warm upright Kaiti manuscript voice.
-    description.zh: 选择默认宋体，或全文使用楷体。
+    description: Songti or WenKai.
+    description.zh: 宋体或文楷。
     type: class-select
     allowEmpty: false
     default: wf-prose-default
@@ -145,8 +145,8 @@ settings:
   - id: wf-voice-marginalia
     title: Marginalia Voice
     title.zh: 边注与图注字体
-    description: Choose upright Kaiti commentary or small Songti scholarly notes.
-    description.zh: 选择楷体边注或小号宋体边注。
+    description: WenKai or small Songti.
+    description.zh: 文楷或小号宋体。
     type: class-select
     allowEmpty: false
     default: wf-marginalia-default
@@ -159,8 +159,8 @@ settings:
   - id: line-height-normal
     title: Prose Line Height
     title.zh: 正文行高
-    description: Balanced line height for mixed Latin ET Book and CJK Songti prose.
-    description.zh: 中英文混排正文的行距（默认 1.72）。
+    description: Spacing between prose lines.
+    description.zh: 正文行间距。
     type: variable-number-slider
     default: 1.72
     min: 1.5
@@ -170,8 +170,8 @@ settings:
   - id: wf-no-autospace
     title: Disable CJK-Latin Autospace & Punctuation Trim
     title.zh: 关闭中英文间距与标点挤压
-    description: Turn off native `text-autospace` and `text-spacing-trim`.
-    description.zh: 关闭浏览器原生中英文自动间距和连续全角标点挤压。
+    description: Disable mixed-script spacing and punctuation trimming.
+    description.zh: 关闭混排间距和标点挤压。
     type: class-toggle
     default: false
 
@@ -185,56 +185,56 @@ settings:
   - id: wf-syntax-mineral
     title: Mineral Ink Code Syntax Coloring
     title.zh: 代码块彩色高亮
-    description: Switch fenced code blocks from Duo-Ink monochrome to low-chroma Mineral Ink.
-    description.zh: 将代码块从默认黑白改为低饱和彩色高亮。
+    description: Use colored syntax in code blocks.
+    description.zh: 代码块采用彩色语法高亮。
     type: class-toggle
     default: false
 
   - id: wf-tag-stamp
     title: Hairline Stamp Inline Tags
     title.zh: 行内标签显示细边框
-    description: Frame `#tag` with a 1px zero-radius hairline border.
-    description.zh: 为行内 #tag 添加直角细边框。
+    description: Add a square hairline around tags.
+    description.zh: 为标签添加直角细框。
     type: class-toggle
     default: false
 
   - id: wf-task-strike
     title: Strikethrough Completed Tasks
     title.zh: 已完成任务显示删除线
-    description: Use solid ink checkboxes and strikethrough text on `[x]` completed items.
-    description.zh: 为已完成任务 [x] 添加实心勾选与删除线。
+    description: Fill checkboxes and strike completed tasks.
+    description.zh: 填实勾选框并划掉已完成任务。
     type: class-toggle
     default: false
 
   - id: wf-list-guides-always
     title: Always Show List Indentation Guides
     title.zh: 始终显示列表缩进线
-    description: Keep 1px vertical list guides visible even when not hovering.
-    description.zh: 不悬停时也持续显示多级列表的竖向缩进线。
+    description: Show list guides without hover.
+    description.zh: 始终显示列表缩进线。
     type: class-toggle
     default: false
 
   - id: wf-hr-asterism
     title: Asterism Horizontal Rules (· · ·)
     title.zh: 分隔线改为三点（· · ·）
-    description: Render Markdown `---` breaks as centered `·   ·   ·` literary asterisms.
-    description.zh: 将 --- 分隔线显示为居中的三点符号。
+    description: Replace rules with three centered dots.
+    description.zh: 用居中三点替代分隔线。
     type: class-toggle
     default: false
 
   - id: wf-print-single
     title: Single-Column Centered PDF Export
     title.zh: 导出 PDF 使用单列居中布局
-    description: Print A4 pages as a centered single column with inline marginalia instead of two-column handout.
-    description.zh: 导出 A4 PDF 时改为单列居中排版，边注放在段落下方。
+    description: Print one A4 column with inline notes.
+    description.zh: A4 单栏打印，边注随正文排列。
     type: class-toggle
     default: false
 
   - id: wf-caption-inline
     title: Inline Image Captions (Disable Margin Captions)
     title.zh: 图注保留在图片下方
-    description: Keep italic captions inline beneath figures instead of floating into the right margin.
-    description.zh: 让图片说明居中显示在图片下方，不移到右侧边栏（也可通过 cssclasses: wf-caption-inline 单篇开启）。
+    description: Keep captions below images. Per note, use `wf-caption-inline`.
+    description.zh: 图注留在图下。单篇可用 `wf-caption-inline`。
     type: class-toggle
     default: false
 
@@ -248,8 +248,8 @@ settings:
   - id: wf-hl-strength
     title: Highlight Ink Strength (%)
     title.zh: 高亮底色深浅（%）
-    description: Wash strength of native six-color `==🔴highlights==` over paper; plain ==highlights== follow --text-highlight-bg instead.
-    description.zh: 六色高亮（==🔴== 等）的底色深浅（默认 24，越大越深）；普通高亮默认保持浅灰底色。
+    description: Adjust six-color highlight opacity.
+    description.zh: 调节六色高亮的不透明度。
     type: variable-number-slider
     default: 24
     min: 10
@@ -260,16 +260,16 @@ settings:
   - id: wf-hl-plain-yellow
     title: Warm Mineral Yellow for Plain Highlights
     title.zh: 普通高亮使用暖黄色
-    description: Color plain `==highlights==` with the Yellow Pigment Slot instead of the two-pass faint pencil-ink wash.
-    description.zh: 将未带颜色符号的普通 ==高亮== 显示为暖黄色，替代默认浅灰。
+    description: Use yellow for plain highlights.
+    description.zh: 普通高亮使用黄色。
     type: class-toggle
     default: false
 
   - id: wf-hl-red
     title: Red Pigment Slot (🔴)
     title.zh: 红色高亮（🔴）
-    description: Mineral pigment for red highlights. Keep edits within the same hue neighborhood (vermilion yes, cyan no) — the emoji is the color promise stored in the file.
-    description.zh: 调整对应高亮的浅色和深色配色，建议保持同一色系。
+    description: Keep the original hue.
+    description.zh: 保留原有色系。
     type: variable-themed-color
     format: hex
     opacity: false
@@ -279,8 +279,8 @@ settings:
   - id: wf-hl-orange
     title: Orange Pigment Slot (🟠)
     title.zh: 橙色高亮（🟠）
-    description: Mineral pigment for orange highlights. Keep edits within the same hue neighborhood.
-    description.zh: 调整对应高亮的浅色和深色配色，建议保持同一色系。
+    description: Keep the original hue.
+    description.zh: 保留原有色系。
     type: variable-themed-color
     format: hex
     opacity: false
@@ -290,8 +290,8 @@ settings:
   - id: wf-hl-yellow
     title: Yellow Pigment Slot (🟡)
     title.zh: 黄色高亮（🟡）
-    description: Mineral pigment for yellow highlights. Keep edits within the same hue neighborhood.
-    description.zh: 调整对应高亮的浅色和深色配色，建议保持同一色系。
+    description: Keep the original hue.
+    description.zh: 保留原有色系。
     type: variable-themed-color
     format: hex
     opacity: false
@@ -301,8 +301,8 @@ settings:
   - id: wf-hl-green
     title: Green Pigment Slot (🟢)
     title.zh: 绿色高亮（🟢）
-    description: Mineral pigment for green highlights. Keep edits within the same hue neighborhood.
-    description.zh: 调整对应高亮的浅色和深色配色，建议保持同一色系。
+    description: Keep the original hue.
+    description.zh: 保留原有色系。
     type: variable-themed-color
     format: hex
     opacity: false
@@ -312,8 +312,8 @@ settings:
   - id: wf-hl-blue
     title: Blue Pigment Slot (🔵)
     title.zh: 蓝色高亮（🔵）
-    description: Mineral pigment for blue highlights. Keep edits within the same hue neighborhood.
-    description.zh: 调整对应高亮的浅色和深色配色，建议保持同一色系。
+    description: Keep the original hue.
+    description.zh: 保留原有色系。
     type: variable-themed-color
     format: hex
     opacity: false
@@ -323,8 +323,8 @@ settings:
   - id: wf-hl-purple
     title: Purple Pigment Slot (🟣)
     title.zh: 紫色高亮（🟣）
-    description: Mineral pigment for purple highlights. Keep edits within the same hue neighborhood.
-    description.zh: 调整对应高亮的浅色和深色配色，建议保持同一色系。
+    description: Keep the original hue.
+    description.zh: 保留原有色系。
     type: variable-themed-color
     format: hex
     opacity: false

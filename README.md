@@ -87,7 +87,7 @@ Place a color emoji immediately after `==` (with no space):
 
 ## Customization (Style Settings & Presets)
 
-Waitforit works **100% out of the box without any plugins**. Installing **[Style Settings](https://github.com/mgmeyers/obsidian-style-settings)** unlocks 34 bilingual (`EN / 中文`) schema entries (section headings, toggles, sliders, voice selectors, and pigment pickers) plus 4 importable presets in [`presets/`](./presets/):
+Waitforit works **100% out of the box without any plugins**. Installing **[Style Settings](https://github.com/mgmeyers/obsidian-style-settings)** unlocks 34 bilingual (`EN / 中文`) schema entries (section headings, toggles, sliders, voice selectors, and pigment pickers) plus 6 importable presets in the [preset guide](./presets/README.md):
 
 | Preset File | Description |
 | :--- | :--- |
@@ -95,6 +95,8 @@ Waitforit works **100% out of the box without any plugins**. Installing **[Style
 | [`02-songti-marginalia.json`](./presets/02-songti-marginalia.json) | **Scholarly**: Songti prose + smaller Songti marginalia for critical editions |
 | [`03-wenkai-manuscript.json`](./presets/03-wenkai-manuscript.json) | **Manuscript**: Warm WenKai calligraphy across both prose and marginalia |
 | [`04-eink-monochrome.json`](./presets/04-eink-monochrome.json) | **E-Ink**: Zero grain, zero veil, zero chroma, always-solid chrome |
+| [`05-academic-density.json`](./presets/05-academic-density.json) | Academic density with wider prose, inline captions, Mineral Ink syntax, and framed tags |
+| [`06-drafting-calm.json`](./presets/06-drafting-calm.json) | Calm drafting with Focus Mode, WenKai prose and notes, and asterism rules |
 
 > **Design Note on Accent Color**: Waitforit uses a monochrome paper-and-ink hierarchy with low-chroma Mineral Ink (`OKLCH c <= 0.08`) and intentionally ignores Obsidian's custom neon accent color picker.
 
@@ -143,11 +145,11 @@ Pair this theme with **[Waitforit Companion](https://github.com/Lan-zk/obsidian-
 npm ci
 npm run check          # Dart Sass build + stylelint + budget/contract gates + style assertions
 npm run shots          # Regenerate specimen, mobile, and 512x288 screenshot.png previews
-npm run release 1.2.0  # Stage release artifacts and SHA256SUMS.txt in dist/release/
+npm run release 1.3.0  # Stage release artifacts and SHA256SUMS.txt in dist/release/
 ```
 
 ## Documentation & License
 
-- [Domain Glossary](./GLOSSARY.md) · [Architecture Decision Records](./docs/adr/) · [Companion Theme Contract](./docs/06-companion-theme-contract.md) · [Changelog](./CHANGELOG.md)
+- [Product](./PRODUCT.md) · [Design](./DESIGN.md) · [Roadmap](./ROADMAP.md) · [Changelog](./CHANGELOG.md)
 - [Credits & Bundled Font Licenses (`ET Book` MIT & `Commit Mono` OFL-1.1)](./CREDITS.md)
 - Released under the [MIT License](./LICENSE).

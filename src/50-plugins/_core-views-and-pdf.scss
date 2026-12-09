@@ -86,3 +86,8 @@ body {
 .pdf-container {
   font-family: var(--wf-font-ui);
 }
+
+.webviewer-address input {
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+}

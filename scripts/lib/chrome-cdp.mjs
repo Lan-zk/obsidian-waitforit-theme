@@ -114,6 +114,13 @@ export async function withChrome(fn) {
         }
         return res.result.value;
       },
+      async forceHover(selector) {
+        await send("DOM.enable", {}, sessionId);
+        await send("CSS.enable", {}, sessionId);
+        const { root } = await send("DOM.getDocument", {}, sessionId);
+        const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector }, sessionId);
+        await send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["hover"] }, sessionId);
+      },
       async setEmulatedMedia({ media = "", features = [] } = {}) {
         await send("Emulation.setEmulatedMedia", { media, features }, sessionId);
       },

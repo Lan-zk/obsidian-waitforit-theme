@@ -77,3 +77,13 @@ body {
 .block-language-dataview .table-view-table > tbody > tr:last-child > td {
   border-bottom: 1.5px solid var(--text-normal);
 }
+
+.bases-thead .bases-td:hover {
+  --bases-table-header-color: var(--text-normal);
+}
+
+.is-phone :is(.bases-embed, .cm-lang-base) {
+  --bases-embed-width: 100%;
+  --bases-embed-transform: none;
+  max-width: 100%;
+}

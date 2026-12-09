@@ -5,6 +5,24 @@
  */
 @use "../00-tokens/build-target" as target;
 
+/* Preserve line spacing around footnotes and scale code with its text. */
+sup {
+  line-height: 0;
+}
+
+code {
+  /* stylelint-disable-next-line property-no-vendor-prefix -- WKWebView orientation changes */
+  -webkit-text-size-adjust: 100%;
+}
+
+:is(h1, h2, h3) {
+  --wf-code-em: 0.8em;
+}
+
+:is(.sidenote, .marginnote, [data-callout="margin"]) {
+  --wf-code-em: 0.88em;
+}
+
 body {
   --code-background: transparent;
   --code-border-width: 0px;
@@ -127,7 +145,7 @@ body {
   border-radius: 0;
   background-color: color-mix(in oklch, var(--wf-ink) 4.5%, transparent);
   font-family: var(--wf-font-mono);
-  font-size: 0.85em;
+  font-size: var(--wf-code-em, 0.85em);
   color: var(--text-normal);
 }
 

@@ -5,6 +5,12 @@
  */
 @use "../00-tokens/build-target" as target;
 
+$image-view: ".is-readable-line-width:is(.img-wide, .fullwidth):not(.override)";
+$image-content: target.sel(
+  ".markdown-preview-view#{$image-view}",
+  ":is(.markdown-preview-view#{$image-view}, .markdown-source-view.mod-cm6#{$image-view} .cm-content)"
+);
+
 @container wf-leaf (min-width: 50rem) {
   /* Reading View wide tables & cards grids (Q15) */
   .markdown-preview-view.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .el-table {
@@ -12,7 +18,7 @@
     position: relative;
     width: var(--wf-fullwidth);
     max-width: none;
-    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+    inset-inline-start: var(--wf-fullwidth-offset);
     overflow-x: auto;
   }
 
@@ -32,7 +38,7 @@
       position: relative;
       width: var(--wf-fullwidth);
       max-width: none;
-      inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+      inset-inline-start: var(--wf-fullwidth-offset);
     }
 
     .markdown-source-view.mod-cm6.is-readable-line-width:is(.table-wide, .fullwidth, .wide, .cards):not(.override) .cm-embed-block.cm-table-widget > .table-wrapper {
@@ -47,16 +53,16 @@
   }
 
   /* Per-note wide images */
-  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .cm-content .image-embed")} {
+  #{$image-content} .image-embed {
     display: block;
     clear: both;
     position: relative;
     width: var(--wf-fullwidth);
     max-width: none;
-    inset-inline-start: calc((100% - var(--wf-fullwidth)) / 2);
+    inset-inline-start: var(--wf-fullwidth-offset);
   }
 
-  #{target.sel(".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed img", ".markdown-preview-view.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .image-embed img, .markdown-source-view.mod-cm6.is-readable-line-width:is(.img-wide, .fullwidth):not(.override) .cm-content .image-embed img")} {
+  #{$image-content} .image-embed img {
     width: 100%;
     max-width: none;
   }

@@ -1,0 +1,50 @@
+/* Waitforit Official Snippet: wf-table-helpers */
+
+:is(.table-small.markdown-rendered, .table-small :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) {
+  font-size: 85%;
+}
+
+:is(.table-tiny.markdown-rendered, .table-tiny :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) {
+  font-size: 75%;
+}
+
+:is(.table-numbers.markdown-rendered, .table-numbers :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) {
+  counter-reset: wf-table-row;
+}
+
+:is(.table-numbers.markdown-rendered, .table-numbers :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) > :is(thead, tbody) > tr > :is(th, td):first-child {
+  position: relative;
+  padding-inline-start: 3.5em;
+}
+
+:is(.table-numbers.markdown-rendered, .table-numbers :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) > tbody > tr {
+  counter-increment: wf-table-row;
+}
+:is(.table-numbers.markdown-rendered, .table-numbers :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) > tbody > tr > :is(th, td):first-child::before {
+  position: absolute;
+  inset-inline-start: 0.5em;
+  inline-size: 2em;
+  color: var(--wf-muted-ink, var(--text-muted));
+  content: counter(wf-table-row);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  pointer-events: none;
+}
+
+:is(.table-nowrap.markdown-rendered, .table-nowrap :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) :is(th, td) {
+  --table-white-space: nowrap;
+  white-space: nowrap;
+}
+
+:is(.table-nowrap-first.markdown-rendered, .table-nowrap-first :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child {
+  --table-white-space: nowrap;
+  white-space: nowrap;
+}
+
+:is(.row-lines.markdown-rendered, .row-lines :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) > tbody > tr:not(:last-child) > :is(th, td) {
+  border-block-end: 1px solid var(--wf-hairline);
+}
+
+:is(.col-lines.markdown-rendered, .col-lines :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) > :is(thead, tbody, tfoot) > tr > :is(th, td):not(:last-child) {
+  border-inline-end: 1px solid var(--wf-hairline);
+}

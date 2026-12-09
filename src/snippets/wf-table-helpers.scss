@@ -1,0 +1,71 @@
+// cssclasses can sit on the rendered view itself or above a Live Preview table widget.
+@mixin note-tables($class) {
+  :is(.#{$class}.markdown-rendered, .#{$class} :is(.markdown-rendered, .cm-table-widget)) table:not(.calendar) {
+    @content;
+  }
+}
+
+@include note-tables(table-small) {
+  font-size: 85%;
+}
+
+@include note-tables(table-tiny) {
+  font-size: 75%;
+}
+
+@include note-tables(table-numbers) {
+  counter-reset: wf-table-row;
+}
+
+// Reserve a gutter in the first column while preserving the cell's own alignment and wrapping.
+@include note-tables(table-numbers) {
+  & > :is(thead, tbody) > tr > :is(th, td):first-child {
+    position: relative;
+    padding-inline-start: 3.5em;
+  }
+}
+
+@include note-tables(table-numbers) {
+  & > tbody > tr {
+    counter-increment: wf-table-row;
+
+    > :is(th, td):first-child::before {
+      position: absolute;
+      inset-inline-start: 0.5em;
+      inline-size: 2em;
+      color: var(--wf-muted-ink, var(--text-muted));
+      content: counter(wf-table-row);
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+      pointer-events: none;
+    }
+  }
+}
+
+@include note-tables(table-nowrap) {
+  :is(th, td) {
+    --table-white-space: nowrap;
+
+    white-space: nowrap;
+  }
+}
+
+@include note-tables(table-nowrap-first) {
+  > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child {
+    --table-white-space: nowrap;
+
+    white-space: nowrap;
+  }
+}
+
+@include note-tables(row-lines) {
+  & > tbody > tr:not(:last-child) > :is(th, td) {
+    border-block-end: 1px solid var(--wf-hairline);
+  }
+}
+
+@include note-tables(col-lines) {
+  & > :is(thead, tbody, tfoot) > tr > :is(th, td):not(:last-child) {
+    border-inline-end: 1px solid var(--wf-hairline);
+  }
+}

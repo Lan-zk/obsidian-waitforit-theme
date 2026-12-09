@@ -30,3 +30,27 @@
     display: none;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 180ms;
+  }
+}
+.published-container :is(.site-body-center-column, .publish-renderer) {
+  scroll-padding-block: 2rem;
+}
+
+.published-container :is(.index-list.markdown-rendered > ul, .index-list :is(.markdown-preview-sizer, .markdown-rendered) > ul, .index-list :is(.markdown-preview-sizer, .markdown-rendered) > .el-ul > ul) {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.published-container :is(.index-list.markdown-rendered > ul, .index-list :is(.markdown-preview-sizer, .markdown-rendered) > ul, .index-list :is(.markdown-preview-sizer, .markdown-rendered) > .el-ul > ul) > li {
+  border-block-end: 1px solid var(--wf-hairline);
+  padding-block: 0.6em;
+  font-variant-numeric: tabular-nums;
+}
+.published-container :is(.index-list.markdown-rendered > ul, .index-list :is(.markdown-preview-sizer, .markdown-rendered) > ul, .index-list :is(.markdown-preview-sizer, .markdown-rendered) > .el-ul > ul) > li > .list-bullet {
+  display: none;
+}

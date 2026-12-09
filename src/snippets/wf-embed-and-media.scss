@@ -1,0 +1,80 @@
+$note-embed: '.markdown-embed';
+
+.embed-strict #{$note-embed},
+.internal-embed.markdown-embed[alt~="clean"],
+.internal-embed[alt~="clean"] > .markdown-embed {
+  --embed-padding: 0;
+  --embed-max-height: none;
+
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.embed-strict #{$note-embed},
+.internal-embed[alt~="no-title"] {
+  & :is(.markdown-embed-title, .inline-title) {
+    display: none;
+  }
+}
+
+.embed-strict #{$note-embed},
+.internal-embed[alt~="nlk"] {
+  & .markdown-embed-link {
+    display: none;
+  }
+}
+
+.internal-embed[alt~="no-h1"] .markdown-embed-content h1 {
+  display: none;
+}
+
+$plate-grid: '.callout[data-callout="grid"] > .callout-content';
+
+// Markdown wraps a run of image embeds in a paragraph. Only image-led paragraphs become grids.
+/* stylelint-disable selector-pseudo-class-disallowed-list -- inspect direct image children in plate paragraphs only */
+#{$plate-grid},
+#{$plate-grid} > p:has(> :is(img, .image-embed):first-child),
+:is(.img-grid.markdown-rendered, .img-grid :is(.markdown-preview-sizer > .el-p, .markdown-rendered)) > p:has(> :is(img, .image-embed):first-child) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+
+#{$plate-grid} > p:has(> :is(img, .image-embed):first-child) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+#{$plate-grid} > p > br,
+:is(.img-grid.markdown-rendered, .img-grid :is(.markdown-preview-sizer > .el-p, .markdown-rendered)) > p:has(> :is(img, .image-embed):first-child) > br {
+  display: none;
+}
+
+/* stylelint-enable selector-pseudo-class-disallowed-list */
+
+:is(.img-grid, #{$plate-grid}) :is(.image-embed, figure) {
+  min-width: 0;
+  margin: 0;
+}
+
+:is(.img-grid, #{$plate-grid}) img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+}
+
+.iframe-wrapper {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+
+  > iframe {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+}

@@ -1,3 +1,5 @@
+$multi-column: '.markdown-rendered .callout[data-callout="multi-column"]';
+
 /*
  * Waitforit Official Snippet — Multi-Column Editorial Callout
  * Usage:
@@ -7,7 +9,8 @@
  *   >> [!info] Column Two
  *   >> Prose here
  */
-.markdown-rendered .callout[data-callout="multi-column"] {
+#{$multi-column},
+.markdown-rendered .callout:is([data-callout="blank"], [data-callout="blank-container"]) {
   margin-block: 1.4rem;
   padding: 0;
   border: 0;
@@ -15,31 +18,61 @@
   box-shadow: none;
 }
 
-.markdown-rendered .callout[data-callout="multi-column"] > .callout-title {
+#{$multi-column} > .callout-title,
+.markdown-rendered .callout:is([data-callout="blank"], [data-callout="blank-container"]) > .callout-title {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout="multi-column"] > .callout-content {
+#{$multi-column} > .callout-content {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
   gap: 1.15rem 1.35rem;
 }
 
-.markdown-rendered .callout[data-callout="multi-column"] > .callout-content > :is(.callout, blockquote, div) {
+#{$multi-column} > .callout-content > :is(.callout, blockquote, div) {
   flex: 1 1 13.5rem;
   min-width: 0;
   margin-block: 0;
 }
 
-@container wf-leaf (max-width: 37.99rem) {
-  .markdown-rendered .callout[data-callout="multi-column"] > .callout-content > :is(.callout, blockquote, div) {
-    flex-basis: 100%;
+// Give weighted children the same zero basis so the ratio applies to the whole row.
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- inspect direct column children only */
+#{$multi-column} > .callout-content:where(:has(> .callout:is([data-callout-metadata~="dw2"], [data-callout-metadata~="dw3"]))) > .callout {
+  flex: 1 1 0;
+}
+
+@each $weight in 2, 3 {
+  #{$multi-column} > .callout-content > .callout[data-callout-metadata~="dw#{$weight}"] {
+    flex: $weight 1 0;
+  }
+}
+
+@each $class, $count in (two-column-list: 2, three-column-list: 3) {
+  .#{$class} :where(.markdown-preview-sizer, .markdown-rendered) > :where(.el-ul, .el-ol) > :is(ul, ol),
+  .#{$class}:where(.markdown-rendered) > :is(ul, ol) {
+    columns: $count 8rem;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--wf-hairline);
+
+    > li {
+      break-inside: avoid;
+    }
+  }
+}
+
+@container wf-leaf (width < 38rem) {
+  #{$multi-column} > .callout-content {
+    flex-direction: column;
+
+    > :is(.callout, blockquote, div) {
+      width: 100%;
+    }
   }
 }
 
 @media print {
-  .markdown-rendered .callout[data-callout="multi-column"] > .callout-content > :is(.callout, blockquote, div) {
+  #{$multi-column} > .callout-content > :is(.callout, blockquote, div) {
     break-inside: avoid;
   }
 }

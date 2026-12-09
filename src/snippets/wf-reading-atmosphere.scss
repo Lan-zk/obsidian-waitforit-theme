@@ -1,0 +1,79 @@
+$reading-pane: '.workspace-leaf-content[data-type="markdown"] > .view-content';
+$reading-view: '#{$reading-pane} > .markdown-reading-view';
+$scroller: ':is(.markdown-preview-view, .markdown-source-view .cm-scroller, .wf-reading-scroller)';
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* stylelint-disable selector-pseudo-class-disallowed-list -- match only the two direct reading-pane descendants */
+  :where(body:not(.e-ink)) {
+    // Each wrapper supplies two layers over the scrollport without intercepting the pointer.
+    :is(#{$reading-pane}:where(:has(> .markdown-reading-view > .markdown-preview-view)), #{$reading-view}, .wf-reading-edges) {
+      position: relative;
+
+      &::before,
+      &::after {
+        content: "";
+      }
+    }
+
+    :is(#{$reading-pane}:where(:has(> .markdown-reading-view > .markdown-preview-view)), #{$reading-view}, .wf-reading-edges)::before,
+    :is(#{$reading-pane}:where(:has(> .markdown-reading-view > .markdown-preview-view)), #{$reading-view}, .wf-reading-edges)::after,
+    .wf-reading-edges > .wf-reading-edge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: var(--wf-reading-layer);
+      backdrop-filter: blur(var(--wf-reading-blur));
+      mask-image: linear-gradient(
+        to bottom,
+        #000,
+        #000 var(--wf-reading-solid),
+        transparent var(--wf-reading-clear),
+        transparent calc(100% - var(--wf-reading-clear)),
+        #000 calc(100% - var(--wf-reading-solid)),
+        #000
+      );
+    }
+
+    @each $selector, $layer, $blur, $solid, $clear in (
+      (':is(#{$reading-view}, .wf-reading-edges)::before', 1, 1px, 14px, 28px),
+      (':is(#{$reading-view}, .wf-reading-edges)::after', 2, 2px, 9px, 21px),
+      ('#{$reading-pane}::before, .wf-reading-edges > .wf-reading-edge:first-of-type', 3, 4px, 4px, 14px),
+      ('#{$reading-pane}::after, .wf-reading-edges > .wf-reading-edge:last-of-type', 4, 8px, 0px, 7px)
+    ) {
+      #{$selector} {
+        --wf-reading-layer: #{$layer};
+        --wf-reading-blur: #{$blur};
+        --wf-reading-solid: #{$solid};
+        --wf-reading-clear: #{$clear};
+      }
+    }
+  }
+  /* stylelint-enable selector-pseudo-class-disallowed-list */
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #{$scroller} {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar {
+      width: 3px;
+      height: 3px;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-thumb {
+      background: transparent;
+    }
+
+    &:hover::-webkit-scrollbar-thumb {
+      background: var(--wf-hairline);
+    }
+  }
+}
+
+:where(body:not(.e-ink)) :is(.wf-inverted-selection.markdown-rendered, .wf-inverted-selection .markdown-rendered, .wf-inverted-selection .cm-content)::selection,
+:where(body:not(.e-ink)) :is(.wf-inverted-selection.markdown-rendered, .wf-inverted-selection .markdown-rendered, .wf-inverted-selection .cm-content) ::selection {
+  color: var(--wf-paper);
+  background-color: var(--wf-ink);
+}

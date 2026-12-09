@@ -1,0 +1,108 @@
+$infobox: '.markdown-rendered .callout[data-callout="infobox"]';
+$timeline: '.markdown-rendered .callout[data-callout="timeline"]';
+
+#{$infobox},
+#{$timeline} {
+  background: transparent;
+  border-radius: 0;
+
+  > .callout-title > .callout-icon {
+    display: none;
+  }
+}
+
+#{$infobox} {
+  box-sizing: border-box;
+  border: 1px solid var(--wf-hairline);
+  padding: 0.75em 1em;
+  display: block;
+
+  > .callout-title {
+    color: var(--wf-ink);
+  }
+
+  > .callout-content table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@container wf-leaf (width >= 68.01rem) {
+  #{$infobox} {
+    float: right;
+    inline-size: min(42%, 17rem);
+    margin: 0 0 1em 1.5em;
+  }
+
+  // Obsidian's block wrapper can otherwise contain the float on its own.
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- inspect the direct callout wrapper only */
+  .markdown-preview-view .markdown-preview-sizer > div:has(> .callout[data-callout="infobox"]) {
+    display: inline;
+  }
+}
+
+#{$timeline} {
+  border: 0;
+  padding-inline: 0;
+
+  > .callout-content > :is(ol, ul) {
+    border-inline-start: 1px solid var(--wf-hairline);
+    padding-inline-start: 1em;
+    list-style: none;
+
+    > li {
+      position: relative;
+      margin-block: 0.65em;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: -1em;
+        inset-block-start: 0.8em;
+        inline-size: 0.5em;
+        border-block-start: 1px solid var(--wf-ink);
+      }
+
+      > .list-bullet {
+        display: none;
+      }
+    }
+  }
+}
+
+.code-line-number.markdown-source-view.is-live-preview {
+  .cm-content,
+  .HyperMD-codeblock-begin {
+    counter-reset: wf-code-line;
+  }
+
+  .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin, .HyperMD-codeblock-end) {
+    position: relative;
+    padding-inline-start: 4ch;
+
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      inline-size: 3ch;
+      color: var(--wf-faint-ink, var(--text-faint));
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+      counter-increment: wf-code-line;
+      content: counter(wf-code-line);
+      pointer-events: none;
+    }
+  }
+}
+
+@media print {
+  #{$infobox} {
+    float: none;
+    inline-size: auto;
+    margin-inline: 0;
+    break-inside: avoid;
+  }
+
+  #{$timeline} > .callout-content > :is(ol, ul) > li {
+    break-inside: avoid;
+  }
+}

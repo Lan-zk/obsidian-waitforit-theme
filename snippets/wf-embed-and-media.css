@@ -1,0 +1,70 @@
+/* Waitforit Official Snippet: wf-embed-and-media */
+
+.embed-strict .markdown-embed,
+.internal-embed.markdown-embed[alt~=clean],
+.internal-embed[alt~=clean] > .markdown-embed {
+  --embed-padding: 0;
+  --embed-max-height: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.embed-strict .markdown-embed :is(.markdown-embed-title, .inline-title),
+.internal-embed[alt~=no-title] :is(.markdown-embed-title, .inline-title) {
+  display: none;
+}
+
+.embed-strict .markdown-embed .markdown-embed-link,
+.internal-embed[alt~=nlk] .markdown-embed-link {
+  display: none;
+}
+
+.internal-embed[alt~=no-h1] .markdown-embed-content h1 {
+  display: none;
+}
+
+/* stylelint-disable selector-pseudo-class-disallowed-list -- inspect direct image children in plate paragraphs only */
+.callout[data-callout=grid] > .callout-content,
+.callout[data-callout=grid] > .callout-content > p:has(> :is(img, .image-embed):first-child),
+:is(.img-grid.markdown-rendered, .img-grid :is(.markdown-preview-sizer > .el-p, .markdown-rendered)) > p:has(> :is(img, .image-embed):first-child) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.callout[data-callout=grid] > .callout-content > p:has(> :is(img, .image-embed):first-child) {
+  grid-column: 1/-1;
+  margin: 0;
+}
+
+.callout[data-callout=grid] > .callout-content > p > br,
+:is(.img-grid.markdown-rendered, .img-grid :is(.markdown-preview-sizer > .el-p, .markdown-rendered)) > p:has(> :is(img, .image-embed):first-child) > br {
+  display: none;
+}
+
+/* stylelint-enable selector-pseudo-class-disallowed-list */
+:is(.img-grid, .callout[data-callout=grid] > .callout-content) :is(.image-embed, figure) {
+  min-width: 0;
+  margin: 0;
+}
+
+:is(.img-grid, .callout[data-callout=grid] > .callout-content) img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+}
+
+.iframe-wrapper {
+  inline-size: 100%;
+  aspect-ratio: 16/9;
+}
+.iframe-wrapper > iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}

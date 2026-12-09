@@ -66,10 +66,13 @@ function buildHeader(manifest) {
   ].join("\n");
 }
 
-function stripInternalCssComments(css, { keepStylelint = true, compactVars = false } = {}) {
+function stripInternalCssComments(css, { keepStylelint = true, keepSettings = false, compactVars = false } = {}) {
   let out = css
     .replace(/\/\*[\s\S]*?\*\//g, (block) => {
       if (block.startsWith("/*!")) return block;
+      if (keepSettings && /^\/\*\s*@settings\b/.test(block)) {
+        return block;
+      }
       if (keepStylelint && /^\/\*\s*stylelint-/.test(block)) return block;
       return "";
     })
@@ -177,7 +180,7 @@ export function buildOnce() {
             style: "expanded",
             loadPaths,
           }).css,
-          { keepStylelint: true }
+          { keepSettings: true }
         );
         fs.writeFileSync(
           path.join(SNIPPETS_OUT_DIR, `${name}.css`),

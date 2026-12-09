@@ -21,23 +21,20 @@
   }
 }
 
-/* 2. Base link styles (Reading View <a> + Live Preview inner .cm-underline) */
-#{target.sel(".markdown-rendered a.external-link", ".markdown-rendered a.external-link, .cm-s-obsidian .cm-link .cm-underline, .cm-s-obsidian .cm-url .cm-underline")} {
+/* 2. Base link styles in Reading View and Live Preview */
+#{target.sel(".markdown-rendered a:is(.external-link, .internal-link)", ".markdown-rendered a:is(.external-link, .internal-link), .cm-s-obsidian :is(.cm-link, .cm-url, .cm-hmd-internal-link) .cm-underline")} {
   color: var(--text-normal);
-  background-image: none;
-  padding-inline-end: 0;
-  text-decoration: underline dotted color-mix(in oklch, var(--wf-ink) 62%, transparent) 1px;
+  text-decoration: underline var(--wf-underline-style, solid) color-mix(in oklch, var(--wf-ink) var(--wf-underline-ink, 42%), transparent) 1px;
   text-underline-offset: 0.2em;
   text-decoration-skip-ink: auto;
   transition: text-decoration-color var(--wf-motion-hover) var(--wf-ease);
 }
 
-#{target.sel(".markdown-rendered a.internal-link", ".markdown-rendered a.internal-link, .cm-s-obsidian .cm-hmd-internal-link .cm-underline")} {
-  color: var(--text-normal);
-  text-decoration: underline solid color-mix(in oklch, var(--wf-ink) 42%, transparent) 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-skip-ink: auto;
-  transition: text-decoration-color var(--wf-motion-hover) var(--wf-ease);
+#{target.sel(".markdown-rendered a.external-link", ".markdown-rendered a.external-link, .cm-s-obsidian :is(.cm-link, .cm-url) .cm-underline")} {
+  --wf-underline-style: dotted;
+  --wf-underline-ink: 62%;
+  background-image: none;
+  padding-inline-end: 0;
 }
 
 #{target.sel(".markdown-rendered a.external-link::after", ".markdown-rendered a.external-link::after, .cm-s-obsidian span.cm-link:not(.cm-formatting)::after")} {
@@ -57,29 +54,18 @@
   transform: translate(1px, -1px);
 }
 
-/* 3. Hover states */
-#{target.sel(".markdown-rendered a.external-link:hover", ".markdown-rendered a.external-link:hover, .cm-s-obsidian .cm-link:hover .cm-underline, .cm-s-obsidian .cm-url:hover .cm-underline")} {
-  color: var(--text-normal);
-  text-decoration-style: solid;
-  text-decoration-color: var(--wf-ink);
-}
-
-#{target.sel(".markdown-rendered a.internal-link:hover", ".markdown-rendered a.internal-link:hover, .cm-s-obsidian .cm-hmd-internal-link:hover .cm-underline")} {
-  color: var(--text-normal);
-  text-decoration-color: var(--wf-ink);
-}
-
-/* 4. Unresolved internal links (higher specificity) */
-#{target.sel(".markdown-rendered a.internal-link.is-unresolved", ".markdown-rendered a.internal-link.is-unresolved, .cm-s-obsidian .cm-hmd-internal-link.is-unresolved, .cm-s-obsidian .cm-hmd-internal-link .is-unresolved, .cm-s-obsidian .cm-hmd-internal-link.is-unresolved .cm-underline, .cm-s-obsidian .cm-hmd-internal-link .is-unresolved.cm-underline")} {
+/* Unresolved links retain their dashed underline on hover. */
+#{target.sel(".markdown-rendered a.internal-link.is-unresolved", ".markdown-rendered a.internal-link.is-unresolved, .cm-s-obsidian .cm-hmd-internal-link.is-unresolved, .cm-s-obsidian .cm-hmd-internal-link .is-unresolved, .cm-s-obsidian .cm-hmd-internal-link :where(.is-unresolved).cm-underline")} {
   color: var(--text-muted);
+  --wf-underline-style: dashed;
+  --wf-underline-ink: 44%;
 }
 
-#{target.sel(".markdown-rendered a.internal-link.is-unresolved", ".markdown-rendered a.internal-link.is-unresolved, .cm-s-obsidian .cm-hmd-internal-link.is-unresolved .cm-underline, .cm-s-obsidian .cm-hmd-internal-link .is-unresolved.cm-underline")} {
-  text-decoration: underline dashed color-mix(in oklch, var(--wf-ink) 44%, transparent) 1px;
-  text-underline-offset: 0.2em;
-}
-
-#{target.sel(".markdown-rendered a.internal-link.is-unresolved:hover", ".markdown-rendered a.internal-link.is-unresolved:hover, .cm-s-obsidian .cm-hmd-internal-link.is-unresolved:hover .cm-underline, .cm-s-obsidian .cm-hmd-internal-link .is-unresolved.cm-underline:hover")} {
-  color: var(--text-normal);
+#{target.sel(".markdown-rendered a:is(.external-link, .internal-link):hover", ".markdown-rendered a:is(.external-link, .internal-link):hover, .cm-s-obsidian :is(.cm-link, .cm-url, .cm-hmd-internal-link):hover .cm-underline")} {
+  color: var(--text-accent-hover);
   text-decoration-color: var(--wf-ink);
+}
+
+#{target.sel(".markdown-rendered a.external-link:hover", ".markdown-rendered a.external-link:hover, .cm-s-obsidian :is(.cm-link, .cm-url):hover .cm-underline")} {
+  text-decoration-style: solid;
 }

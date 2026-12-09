@@ -9,9 +9,14 @@
   color: inherit;
 }
 
+mark {
+  --wf-mark-ink: initial;
+  --wf-keyed-wash: initial;
+}
+
 mark,
 .markdown-rendered mark {
-  background-color: var(--text-highlight-bg);
+  background-color: var(--wf-keyed-wash, var(--text-highlight-bg));
   color: var(--text-normal);
   border-radius: 0;
   padding-inline: 0.12em;
@@ -22,11 +27,16 @@ mark,
  * Obsidian 1.14+ native six-color highlights (`==🔴text==` emoji syntax).
  * Reading view emits `mark[data-highlight="red"]`.
  */
+/* Resolve each keyed mark locally so nested marks retain their own pigment. */
 @each $name in ("red", "orange", "yellow", "green", "blue", "purple") {
-  mark[data-highlight="#{$name}"],
-  .markdown-rendered mark[data-highlight="#{$name}"] {
-    background-color: color-mix(in oklch, var(--wf-hl-#{$name}) var(--wf-hl-strength), transparent);
+  mark[data-highlight="#{$name}"] {
+    --wf-mark-ink: var(--wf-hl-#{$name});
   }
+}
+
+mark[data-highlight],
+.markdown-rendered mark[data-highlight] {
+  --wf-keyed-wash: color-mix(in oklch, var(--wf-mark-ink) var(--wf-hl-strength), transparent);
 }
 
 /* Editorial ink underline for <u> annotations across Reading View */

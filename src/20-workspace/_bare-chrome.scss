@@ -150,6 +150,10 @@ body.is-translucent .workspace-leaf-content:is([data-type="markdown"], [data-typ
   opacity: 1;
 }
 
+.theme-dark .tree-item-self:hover {
+  color: var(--text-accent-hover);
+}
+
 /* 2. Focus Mode (`body.wf-focus-mode`, `T4-03`): pure Sheet & Prose, top bar reveals on hover */
 body.wf-focus-mode :is(.workspace-ribbon, .mod-left-split, .mod-right-split, .status-bar, .view-header) {
   display: none;

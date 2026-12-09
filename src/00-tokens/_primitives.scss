@@ -29,6 +29,8 @@ body {
 
   --wf-paper: #faf9f6;
   --wf-ink: #353431;
+  --wf-night-bright: initial;
+  --wf-image-blend: multiply;
   --wf-muted-ink: rgb(25 24 22 / 0.64);
   --wf-faint-ink: rgb(25 24 22 / 0.38);
   --wf-hairline: rgb(39 37 34 / 0.16);
@@ -40,11 +42,16 @@ body {
   }
 }
 
+.theme-dark:where(:not(.e-ink)) {
+  --wf-night-bright: #f4f2ee;
+}
+
 .theme-dark {
   color-scheme: dark;
 
   --wf-paper: #262523;
   --wf-ink: rgb(238 236 231 / 0.86);
+  --wf-image-blend: screen;
   --wf-muted-ink: rgb(238 236 231 / 0.58);
   --wf-faint-ink: rgb(238 236 231 / 0.36);
   --wf-hairline: rgb(244 242 238 / 0.15);
