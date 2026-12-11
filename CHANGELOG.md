@@ -2,6 +2,13 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.4.1] — 2026-12-11「纸墨细线滚动条与墨水屏滚动条对比度优化」
+
+### Changed
+
+- Added semantic Obsidian scrollbar tokens (`--scrollbar-bg`, `--scrollbar-thumb-bg`, `--scrollbar-active-thumb-bg`) in `src/00-tokens/_obsidian-map.scss` and global `body:not(.native-scrollbars)` 0px-radius paper-and-ink hairline scrollbars in `src/20-workspace/_bare-chrome.scss`.
+- Added high-contrast monochrome scrollbar overrides for `body.e-ink` in `src/00-tokens/_mineral-and-radii.scss`.
+
 ## [1.4.0] — 2026-12-09「CSS 预算瘦身、9 个官方代码片段生态、精选预设与生态兼容」
 
 ### Added

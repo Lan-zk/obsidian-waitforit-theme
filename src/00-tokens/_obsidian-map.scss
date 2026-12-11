@@ -24,6 +24,9 @@
     --prompt-border-color: var(--wf-hairline);
     --input-shadow: none;
     --input-shadow-hover: none;
+    --scrollbar-bg: transparent;
+    --scrollbar-thumb-bg: color-mix(in oklch, var(--wf-ink) 16%, transparent);
+    --scrollbar-active-thumb-bg: color-mix(in oklch, var(--wf-ink) 38%, transparent);
   }
 }
 

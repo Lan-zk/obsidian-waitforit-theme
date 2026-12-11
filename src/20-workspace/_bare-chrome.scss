@@ -169,3 +169,29 @@ body.wf-focus-mode.wf-focus-mode .workspace-tab-header-container:is(:hover, :foc
   border-bottom-color: var(--wf-hairline);
   opacity: 1;
 }
+
+/* Global paper-and-ink hairline scrollbars (skip when native OS scrollbars are enabled) */
+body:not(.native-scrollbars) ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+
+body:not(.native-scrollbars) :is(::-webkit-scrollbar-track, ::-webkit-scrollbar-corner) {
+  background-color: transparent;
+}
+
+body:not(.native-scrollbars) ::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-bg);
+  border: 2px solid transparent;
+  border-radius: 0;
+  background-clip: content-box;
+}
+
+body:not(.native-scrollbars) ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-active-thumb-bg);
+}
+
+body:not(.native-scrollbars) ::-webkit-scrollbar-thumb:active {
+  background-color: var(--wf-ink);
+}

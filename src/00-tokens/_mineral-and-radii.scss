@@ -123,5 +123,7 @@ body {
     --wf-motion-hover: 0ms;
     --wf-motion-chrome: 0ms;
     --wf-motion-theme: 0ms;
+    --scrollbar-thumb-bg: color-mix(in oklch, var(--wf-ink) 45%, transparent);
+    --scrollbar-active-thumb-bg: var(--wf-ink);
   }
 }
