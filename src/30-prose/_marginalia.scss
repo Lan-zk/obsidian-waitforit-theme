@@ -209,7 +209,7 @@ $wide-callout: target.sel(
     border: 0;
   }
 
-  #{$readable}.is-readable-line-width .sidenote::before {
+  #{$readable}.is-readable-line-width .sidenote:not(.wf-ai-citation-aside)::before {
     content: counter(wf-sidenote) ".\00a0";
     font-family: var(--wf-font-prose);
     font-size: 0.82em;

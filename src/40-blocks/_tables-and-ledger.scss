@@ -50,11 +50,16 @@ body {
 
 /* 1. Booktabs Three-Rule Tables (Reading View & Live Preview) */
 #{target.sel(".markdown-rendered table", ":is(.markdown-rendered, .cm-s-obsidian .cm-table-widget) table")} {
+  width: 100%;
   margin-block: 1.35rem;
   border-collapse: collapse;
   font-family: var(--wf-font-ui);
   font-size: 0.92rem;
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+#{target.sel(".markdown-rendered .el-table", ":is(.markdown-rendered .el-table, .cm-s-obsidian .cm-table-widget > .table-wrapper)")} {
+  overflow-x: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {

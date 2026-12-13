@@ -17,6 +17,12 @@ body {
   --canvas-background: transparent;
   --canvas-dot-pattern: var(--wf-hairline);
   --canvas-card-label-color: var(--text-muted);
+  --canvas-color-1: var(--color-red);
+  --canvas-color-2: var(--color-orange);
+  --canvas-color-3: var(--color-yellow);
+  --canvas-color-4: var(--color-green);
+  --canvas-color-5: var(--color-cyan);
+  --canvas-color-6: var(--color-purple);
 
   /* PDF Viewer clean framing */
   --pdf-background: var(--background-secondary);
@@ -41,7 +47,50 @@ body {
   padding-block: 0.15rem;
 }
 
-.canvas-node.is-focused .canvas-node-container {
+.canvas-node.is-focused .canvas-node-container,
+.canvas-node.is-selected .canvas-node-container {
+  border-color: var(--wf-ink);
+  box-shadow: 0 0 0 1px var(--wf-ink);
+}
+
+.canvas-node-label,
+.canvas-group-label {
+  font-family: var(--wf-font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  background-color: var(--background-primary);
+  border-radius: 0;
+}
+
+.canvas-group-container {
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  background-color: var(--background-secondary);
+  box-shadow: none;
+}
+
+.canvas-display-path {
+  stroke: var(--wf-hairline);
+  stroke-width: 1.5px;
+}
+
+.canvas-edge.is-selected .canvas-display-path,
+.canvas-edge:hover .canvas-display-path {
+  stroke: var(--wf-ink);
+}
+
+.canvas-path-label {
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  background-color: var(--background-primary);
+  font-family: var(--wf-font-ui);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+body.e-ink :is(.canvas-node-container, .canvas-group-container, .canvas-controls-group, .canvas-card-menu, .canvas-path-label) {
+  box-shadow: none;
   border-color: var(--wf-ink);
 }
 

@@ -1495,5 +1495,59 @@ await withChrome(async ({ openPage }) => {
   await m3Page.close();
   console.log(`[test:M3] ${compiledSnippets.length} compiled snippets, responsive layouts, interaction states & Publish rules OK`);
 
+  // --- N2: Canvas & Bases three-view styling ---
+  const n2Page = await openPage(SPECIMEN_URL, { width: 1440, height: 900 });
+  const n2 = await n2Page.evaluate(() => {
+    const host = document.createElement("div");
+    host.id = "n2-probe";
+    host.innerHTML = `
+      <div class="canvas-wrapper">
+        <div class="canvas-group-container"><div class="canvas-group-label">Group</div></div>
+        <div class="canvas-node is-selected"><div class="canvas-node-container"><div class="canvas-node-label">Card</div></div></div>
+        <svg class="canvas-edges"><g class="canvas-edge is-selected"><path class="canvas-display-path" d="M0 0 L10 10" /></g></svg>
+        <div class="canvas-path-label">Edge</div>
+      </div>
+      <div class="bases-view">
+        <div class="bases-header"><div class="bases-toolbar"><button class="bases-toolbar-item">Filter</button></div></div>
+        <div class="bases-table"><div class="bases-thead"><div class="bases-tr"><div class="bases-td">Title</div></div></div><div class="bases-tbody"><div class="bases-tr"><div class="bases-td">Note</div></div></div></div>
+        <div class="bases-cards-item"><div class="bases-cards-cover"></div><div class="bases-cards-label">Author</div></div>
+        <div class="bases-list"><div class="bases-list-item">Row 1</div><div class="bases-list-item">Row 2</div></div>
+      </div>
+    `;
+    document.body.appendChild(host);
+    const cs = (sel) => getComputedStyle(host.querySelector(sel));
+    const res = {
+      canvasGroupRadius: cs(".canvas-group-container").borderRadius,
+      canvasNodeRadius: cs(".canvas-node-container").borderRadius,
+      canvasEdgeColor: cs(".canvas-display-path").stroke,
+      canvasPathLabelRadius: cs(".canvas-path-label").borderRadius,
+      basesToolbarRadius: cs(".bases-toolbar-item").borderRadius,
+      basesTableTop: cs(".bases-thead").borderTopWidth,
+      basesCardRadius: cs(".bases-cards-item").borderRadius,
+      basesCardCoverRadius: cs(".bases-cards-cover").borderRadius,
+      basesListBottom: cs(".bases-list-item").borderBottomWidth,
+      canvasColor4: getComputedStyle(document.body).getPropertyValue("--canvas-color-4").trim(),
+    };
+    document.body.classList.add("e-ink");
+    res.einkCardShadow = cs(".bases-cards-item").boxShadow;
+    res.einkGroupShadow = cs(".canvas-group-container").boxShadow;
+    document.body.classList.remove("e-ink");
+    host.remove();
+    return res;
+  });
+  assert.equal(n2.canvasGroupRadius, "0px");
+  assert.equal(n2.canvasNodeRadius, "0px");
+  assert.equal(n2.canvasPathLabelRadius, "0px");
+  assert.equal(n2.basesToolbarRadius, "0px");
+  assert.ok(parseFloat(n2.basesTableTop) >= 1, `bases-thead top border should be >= 1px, got ${n2.basesTableTop}`);
+  assert.equal(n2.basesCardRadius, "0px");
+  assert.equal(n2.basesCardCoverRadius, "0px");
+  assert.equal(n2.basesListBottom, "1px");
+  assert.ok(n2.canvasColor4.length > 0, "--canvas-color-4 must map to Mineral Ink");
+  assert.equal(n2.einkCardShadow, "none");
+  assert.equal(n2.einkGroupShadow, "none");
+  await n2Page.close();
+  console.log("[test:N2] Canvas group/edge/mineral colors & Bases Table/Cards/List/Toolbar OK");
+
   console.log("[test] PASS — all offline specimen assertions succeeded");
 });

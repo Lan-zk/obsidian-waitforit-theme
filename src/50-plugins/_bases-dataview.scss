@@ -15,13 +15,58 @@ body {
   --bases-cards-cover-background: var(--background-primary-alt);
 }
 
-/* 1. Obsidian Bases — Flat Top-Hairline Cards & Clean Table View */
+/* 1. Obsidian Bases — Flat Top-Hairline Cards, Booktabs Table & Quiet List View */
 .bases-view {
   border-radius: 0;
 }
 
+.bases-header,
+.bases-toolbar {
+  border-radius: 0;
+  font-family: var(--wf-font-ui);
+  gap: 0.35rem;
+}
+
+.bases-toolbar-item,
+.bases-filter-pill {
+  border: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-family: var(--wf-font-ui);
+  font-size: 0.76rem;
+}
+
+.bases-toolbar-item:hover,
+.bases-filter-pill:hover {
+  border-color: var(--wf-ink);
+  color: var(--text-normal);
+}
+
+.bases-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--wf-font-ui);
+  font-size: 0.9rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bases-thead {
+  border-top: 1.5px solid var(--text-normal);
+  border-bottom: 1px solid var(--text-muted);
+}
+
 .bases-tbody {
   background-color: transparent;
+  border-bottom: 1.5px solid var(--text-normal);
+}
+
+.bases-tbody .bases-tr {
+  border-bottom: 1px solid var(--wf-hairline);
+}
+
+.bases-tbody .bases-tr:last-child {
+  border-bottom: 0;
 }
 
 .bases-cards-item {
@@ -34,6 +79,11 @@ body {
   transition: border-color var(--wf-motion-hover) var(--wf-ease);
 }
 
+.bases-cards-cover {
+  border-radius: 0;
+  border: 1px solid var(--wf-hairline);
+}
+
 .bases-cards-item:hover {
   border-top-color: var(--text-muted);
 }
@@ -42,6 +92,37 @@ body {
   font-family: var(--wf-font-ui);
   font-size: 0.76rem;
   color: var(--text-muted);
+}
+
+.bases-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bases-list-item,
+.bases-list-entry {
+  padding: 0.5rem 0.15rem;
+  border: 0;
+  border-bottom: 1px solid var(--wf-hairline);
+  border-radius: 0;
+  font-family: var(--wf-font-ui);
+}
+
+.bases-list-item:last-child,
+.bases-list-entry:last-child {
+  border-bottom: 0;
+}
+
+.bases-empty {
+  padding: 1.5rem 0;
+  font-family: var(--wf-font-marginalia);
+  color: var(--text-muted);
+  border-top: 1px solid var(--wf-hairline);
+}
+
+body.e-ink :is(.bases-cards-item, .bases-toolbar-item, .bases-filter-pill) {
+  transition: none;
+  box-shadow: none;
 }
 
 /* `cssclasses: [bases-plain]` suppresses toolbar headers inside embedded Bases blocks */

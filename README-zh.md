@@ -44,7 +44,7 @@
   - 无色普通 `==高亮==` 默认呈现铅笔淡墨底色，与带色彩标记的 🟡 主旨高亮形成两遍阅读区分。
 - **公式与证明 Callout + 官方 Snippets**
   - 为 `[!math]`、`[!theorem]`、`[!lemma]`、`[!proof]` 提供同一套无框矿物墨样式，定理/引理正文采用拉丁斜体，证明末尾自动落 QED 证毕符号。
-  - [`snippets/`](./snippets/) 内置四款可选代码片段（源自 `src/snippets/`）：多栏 Callout 网格、语义复选框、扩展纸色调与 Publish 阅读增强。
+  - [`snippets/`](./snippets/README.md) 内置九款可选代码片段（源自 `src/snippets/`）：多栏网格、转嵌与图版、文学与中文排版、学术信息卡与年表、表格辅助、阅读氛围、语义复选框、扩展纸色调与 Publish 阅读增强。
 - **淡墨退隐界面与 A4 双栏讲义打印**
   - 非激活标签页、功能带与侧边栏自动退隐为淡墨余影（白昼 `30%` / 夜色 `38%`），当前焦点保持 `>= 78%` 清晰可读，悬停或键盘聚焦（`:focus-within`）时平滑恢复 `100%`。
   - 内置 `@media print` 支持一键导出 A4 Tufte 双栏边注讲义（也可在 Style Settings 中切换为居中单栏书稿）。
@@ -101,12 +101,17 @@ Waitforit **零插件即可 100% 开箱使用**。安装 **[Style Settings](http
 
 ### 官方 CSS 代码片段
 
-可选片段位于 [`snippets/`](./snippets/README.md)，由 `src/snippets/` 编译并继承主题设计令牌；按需复制到仓库 `.obsidian/snippets/` 并在 **设置 → 外观 → CSS 代码片段** 中启用：
+可选片段位于 [`snippets/`](./snippets/README.md)，由 `src/snippets/` 编译并继承主题设计令牌；按需复制到仓库 `.obsidian/snippets/` 并在 **设置 → 外观 → CSS 代码片段** 中启用（完整 9 项说明见 [`snippets/README.md`](./snippets/README.md)）：
 
-- `wf-multi-column.css` — `> [!multi-column]` 多栏 Callout 网格
+- `wf-multi-column.css` — `> [!multi-column]` 多栏网格、`[!blank]`、`dw2`/`dw3` 权重与多栏列表
+- `wf-embed-and-media.css` — 转嵌控制（`clean`/`no-title`/`no-h1`/`nlk`）、`embed-strict`、`img-grid`/`[!grid]` 与 `.iframe-wrapper`
+- `wf-literary-and-cjk.css` — `cjk-indent`、`poem`、`justified` 与纸墨复习遮罩 `cloze`
+- `wf-editorial-callouts.css` — `[!infobox]`、`[!timeline]` 与 `code-line-number`
+- `wf-table-helpers.css` — `table-small`、`table-tiny`、`table-numbers`、`table-nowrap`、`row-lines`、`col-lines`
+- `wf-reading-atmosphere.css` — 阅读视图边缘渐进虚化、3px 悬停细滚动条与 `wf-inverted-selection`
 - `wf-semantic-checkboxes.css` — 四种额外几何复选框状态（`[<]`、`[*]`、`[i]`、`["]`）
 - `wf-paper-tints.css` — 扩展宣纸 / 淡竹 / 夜石纸色调（`cssclasses: [tint-warm-xuan]` 等）
-- `wf-publish-enhance.css` — Publish 侧栏降噪、目录高亮与 `:target` 脚注定位（需追加至 Publish 根目录 `publish.css`）
+- `wf-publish-enhance.css` — Publish 侧栏降噪、目录高亮、`@view-transition`、`index-list` 与 `:target` 脚注定位（需追加至 Publish 根目录 `publish.css`）
 
 ### 配置优先级契约（主题 ↔ 伴侣插件）
 

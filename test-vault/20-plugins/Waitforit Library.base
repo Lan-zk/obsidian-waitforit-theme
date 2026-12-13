@@ -1,0 +1,21 @@
+views:
+  - type: cards
+    name: Library Cards
+    order:
+      - file.name
+      - wf-shelf
+      - wf-status
+      - author
+  - type: table
+    name: Library Table
+    order:
+      - file.name
+      - wf-shelf
+      - wf-status
+      - author
+      - file.mtime
+  - type: list
+    name: Library List
+    order:
+      - file.name
+      - wf-status

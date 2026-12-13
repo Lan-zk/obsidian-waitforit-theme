@@ -13,3 +13,8 @@ views:
       - author
       - edition
       - status
+  - type: list
+    name: Specimen Index
+    order:
+      - file.name
+      - status

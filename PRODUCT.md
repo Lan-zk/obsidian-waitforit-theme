@@ -22,7 +22,7 @@ Waitforit unifies Obsidian's reading and writing workspace (`obsidian-waitforit-
 
 ## Operating Context
 
-- Obsidian `1.14+` Reading View, Live Preview (CodeMirror 6), popout windows, Obsidian Publish (`publish.css`), A4 PDF print export (`@media print`), and Style Settings (`34` controls, `4` presets).
+- Obsidian `1.14+` Reading View, Live Preview (CodeMirror 6), popout windows, Obsidian Publish (`publish.css`), A4 PDF print export (`@media print`), Style Settings (`34` controls, `6` presets), and `9` official CSS snippets (`snippets/`).
 - Companion plugin workflows: Paginated Book Reader (`1P`/`2P` spreads with curl or cover slide), Multi-Format Bookshelf (`MD`, `Folder`, `MOC`, `PDF`, `EPUB`, `TXT`), Wave Ink-Rail Outline, PDF-style Reading & Book Annotations, Editorial HTML Book Export, and a `24 fps` WebGL2 Meadow backdrop.
 
 ## Capabilities and Constraints
@@ -40,7 +40,7 @@ Waitforit unifies Obsidian's reading and writing workspace (`obsidian-waitforit-
 ## Evidence on Hand
 
 - Visual specimen & regression harness: `harness/` (`specimen.html`, `blocks.html`, `probe-margin.html`, `market-preview.html`, `harness/output/*.png`) and `screenshot.png`.
-- Style Settings presets & official snippets: `presets/` (`01`–`04`) and `src/snippets/` -> `snippets/`.
+- Style Settings presets & official snippets: `presets/` (`01`–`06`) and `src/snippets/` -> `snippets/` (9 official snippets).
 - Test vault & sibling Companion repo: `test-vault/` and `../obsidian-waitforit-companion`.
 
 ## Product Principles

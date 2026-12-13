@@ -2,6 +2,24 @@
 
 All notable changes to **Waitforit** are documented in this file.
 
+## [1.5.0] — 2026-12-13「字体再瘦身、Canvas 与 Bases 三视图精修及等宽 Booktabs 表格」
+
+### Added
+
+- Completed Canvas paper-and-ink styling in `src/50-plugins/_core-views-and-pdf.scss`: `0px` group containers and labels, Mineral Ink `--canvas-color-1..6` node accents, orthogonal/curved path & label rules, focused/selected borders, and `body.e-ink` fallback.
+- Completed Obsidian Bases three-view styling in `src/50-plugins/_bases-dataview.scss`: Booktabs Table, top-hairline Cards, hairline List view, `0px` toolbar/filter pills, empty state, and `body.e-ink` fallback.
+- Added `test-vault/20-plugins/Waitforit Library.base`, `test-vault/10-stress/ai-longform.md`, `test-vault/QA-MATRIX.md`, and `[test:N2]` style assertions in `scripts/test-styles.mjs`; expanded `test-vault/00-specimen/board.canvas` and `test-vault/20-plugins/catalog.base`.
+
+### Changed
+
+- Re-subsetted embedded ET Book and Commit Mono WOFF2 fonts (`scripts/subset-fonts.py`, `scripts/encode-assets.mjs`) while preserving D1-A CJK punctuation yield (`theme.css` `221.49 KB → 215.58 KB / 225 KB`).
+- Aligned default Booktabs tables to `width: 100%` matching the centered `41rem` prose column with `overflow-x: auto` wrapper fallback (`src/40-blocks/_tables-and-ledger.scss`).
+- Synced `README.md`, `README-zh.md`, `PRODUCT.md`, and `ROADMAP.md` (9 official snippets, 6 curated presets, N1–N4 evolution completion).
+
+### Fixed
+
+- Excluded Companion AI citation asides (`.sidenote:not(.wf-ai-citation-aside)::before`) from the numbered `0.` sidenote counter prefix in `src/30-prose/_marginalia.scss`.
+
 ## [1.4.1] — 2026-12-11「纸墨细线滚动条与墨水屏滚动条对比度优化」
 
 ### Changed

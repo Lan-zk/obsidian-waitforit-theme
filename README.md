@@ -44,7 +44,7 @@ English | [简体中文](./README-zh.md)
   - Plain `==highlights==` render as a faint pencil-ink wash by default (visually separating unclassified first-pass marks from keyed 🟡 highlights).
 - **Math & Theorem Callouts + Official Snippets**
   - Styles `[!math]`, `[!theorem]`, `[!lemma]`, and `[!proof]` in the same unboxed Mineral Ink rhythm, with italic statement bodies and a QED tombstone.
-  - Ships four opt-in snippets in [`snippets/`](./snippets/) compiled from `src/snippets/`: multi-column callout grids, semantic checkboxes, extended paper tints, and Publish reading enhancements.
+  - Ships nine opt-in snippets in [`snippets/`](./snippets/README.md) compiled from `src/snippets/`: multi-column callout grids, embed/media controls, literary/CJK helpers, editorial callouts, table helpers, reading atmosphere, semantic checkboxes, extended paper tints, and Publish reading enhancements.
 - **Quiet Bare Chrome & A4 Handout Print**
   - Inactive tabs, ribbon, and sidebars recede to a whisper (`30%` light / `38%` dark) while active items remain `>= 78%` legible, restoring to `100%` on hover or `:focus-within`.
   - Built-in `@media print` exports notes as an A4 Tufte two-column handout (or centered single-column manuscript via Style Settings).
@@ -102,12 +102,17 @@ Waitforit works **100% out of the box without any plugins**. Installing **[Style
 
 ### Official CSS Snippets
 
-Optional, copy-paste snippets live in [`snippets/`](./snippets/README.md). They are compiled from `src/snippets/` so they inherit the theme's tokens; enable only the ones you need in **Settings → Appearance → CSS snippets**:
+Optional, copy-paste snippets live in [`snippets/`](./snippets/README.md). They are compiled from `src/snippets/` so they inherit the theme's tokens; enable only the ones you need in **Settings → Appearance → CSS snippets** (see [`snippets/README.md`](./snippets/README.md) for the full 9-snippet reference):
 
-- `wf-multi-column.css` — editorial callout grids via `> [!multi-column]`
+- `wf-multi-column.css` — `> [!multi-column]` grids, `[!blank]`, `dw2`/`dw3` weights, and multi-column lists
+- `wf-embed-and-media.css` — embed modifiers (`clean`, `no-title`, `no-h1`, `nlk`), `embed-strict`, `img-grid` / `[!grid]`, and `.iframe-wrapper`
+- `wf-literary-and-cjk.css` — `cjk-indent`, `poem`, `justified`, and paper-and-ink `cloze`
+- `wf-editorial-callouts.css` — `[!infobox]`, `[!timeline]`, and `code-line-number`
+- `wf-table-helpers.css` — `table-small`, `table-tiny`, `table-numbers`, `table-nowrap`, `row-lines`, `col-lines`
+- `wf-reading-atmosphere.css` — Reading View progressive edge blur, 3px hover scrollbar, and `wf-inverted-selection`
 - `wf-semantic-checkboxes.css` — four extra geometric checkbox states (`[<]`, `[*]`, `[i]`, `["]`)
 - `wf-paper-tints.css` — extended Xuan / Bamboo / Night Slate paper tints (`cssclasses: [tint-warm-xuan]` etc.)
-- `wf-publish-enhance.css` — Publish column dimming, active outline indicator, and `:target` footnote highlight (append to root `publish.css`)
+- `wf-publish-enhance.css` — Publish column dimming, active outline indicator, `@view-transition`, `index-list`, and `:target` footnote highlight (append to root `publish.css`)
 
 ### Configuration Priority (Theme ↔ Companion)
 
